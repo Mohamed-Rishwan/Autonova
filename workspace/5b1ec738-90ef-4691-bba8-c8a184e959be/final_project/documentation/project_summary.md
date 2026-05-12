@@ -1,0 +1,3 @@
+# Project Overview
+
+This is a self-contained Python utility that performs a focused task without external dependencies. The code is organized as a single module or a small collection of modules that can be run directly with the standard CPython interpreter. Clone or download the repository, navigate to the project root, and execute the main Python file (`python <filename>.py`) to start the program; no installation or build step is required.

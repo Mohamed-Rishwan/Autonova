@@ -1,0 +1,101 @@
+{
+  "job_id": "a0da0d0e-9a41-45f4-b77e-797babbf8eef",
+  "functions": [
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui",
+      "file_path": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "language": "Python",
+      "name": "update_ui",
+      "class_name": "",
+      "line_start": 65,
+      "line_end": 67,
+      "parameters": [],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def update_ui():\n    round_tracker.config(text=f\"Valid Rounds: {valid_rounds_played}/{max_valid_rounds}\")\n    scoreboard.config(text=f\"👤 You: {player_score}    🤖 Computer: {computer_score}    🤝 Ties: {tie_score}\")"
+    },
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result",
+      "file_path": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "language": "Python",
+      "name": "show_final_result",
+      "class_name": "",
+      "line_start": 69,
+      "line_end": 74,
+      "parameters": [],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def show_final_result():\n    if player_score > computer_score:\n        result_text.config(text=\"🎉 You won the game!\", fg=\"#00FF00\")\n    else:\n        result_text.config(text=\"💻 Computer won the game!\", fg=\"#FF5555\")\n    restart_btn.pack(pady=15)"
+    },
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::play",
+      "file_path": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "language": "Python",
+      "name": "play",
+      "class_name": "",
+      "line_start": 76,
+      "line_end": 104,
+      "parameters": [
+        {
+          "name": "player_choice",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def play(player_choice):\n    global player_score, computer_score, tie_score, valid_rounds_played\n\n    if player_score == max_valid_rounds or computer_score == max_valid_rounds:\n        return\n\n    computer_choice = random.choice(choices)\n    emoji_display.config(\n        text=f\"You: {emoji_map[player_choice]}  VS  Computer: {emoji_map[computer_choice]}\"\n    )\n\n    if player_choice == computer_choice:\n        result_text.config(text=\"It's a tie!\", fg=\"#CCCC00\")\n        tie_score += 1\n    elif (player_choice == \"rock\" and computer_choice == \"scissor\") or \\\n         (player_choice == \"paper\" and computer_choice == \"rock\") or \\\n         (player_choice == \"scissor\" and computer_choice == \"paper\"):\n        result_text.config(text=\"You win this round!\", fg=\"#00FF00\")\n        player_score += 1\n        valid_rounds_played += 1\n    else:\n        result_text.config(text=\"Computer wins this round!\", fg=\"#FF5555\")\n        computer_score += 1\n        valid_rounds_played += 1\n\n    update_ui()\n\n    if player_score == max_valid_rounds or computer_score == max_valid_rounds:\n        show_final_result()"
+    },
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game",
+      "file_path": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "language": "Python",
+      "name": "restart_game",
+      "class_name": "",
+      "line_start": 106,
+      "line_end": 115,
+      "parameters": [],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def restart_game():\n    global player_score, computer_score, tie_score, valid_rounds_played\n    player_score = computer_score = tie_score = valid_rounds_played = 0\n    result_text.config(text=\"Choose your move!\", fg=\"#FFD700\")\n    emoji_display.config(text=\"\")\n    scoreboard.config(text=\"\")\n    round_tracker.config(text=\"\")\n    restart_btn.pack_forget()\n    game_frame.pack_forget()\n    mode_frame.pack(pady=40)"
+    },
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::start_game",
+      "file_path": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "language": "Python",
+      "name": "start_game",
+      "class_name": "",
+      "line_start": 117,
+      "line_end": 122,
+      "parameters": [
+        {
+          "name": "rounds",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def start_game(rounds):\n    global max_valid_rounds\n    max_valid_rounds = rounds\n    update_ui()\n    mode_frame.pack_forget()\n    game_frame.pack()"
+    }
+  ],
+  "total_count": 5,
+  "language_counts": {
+    "Python": 5
+  }
+}

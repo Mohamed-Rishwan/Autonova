@@ -1,0 +1,5 @@
+{
+  "app_routes.py": "Exposes the calculate_average endpoint for computing mean values from request data.",
+  "auth_utils.py": "Provides password hashing with validation and cryptographically secure session token creation.",
+  "db_manager.py": "Handles database lifecycle, connection pooling, user-status queries, and safe user deactivation."
+}

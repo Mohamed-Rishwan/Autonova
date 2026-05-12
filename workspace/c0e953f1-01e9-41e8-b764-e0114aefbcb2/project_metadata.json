@@ -1,0 +1,13 @@
+{
+  "job_id": "c0e953f1-01e9-41e8-b764-e0114aefbcb2",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "file_count": 3,
+  "languages_detected": [
+    "Python"
+  ],
+  "extension_counts": {
+    ".py": 3
+  },
+  "created_at": "2026-04-06T15:53:20.667546+00:00"
+}

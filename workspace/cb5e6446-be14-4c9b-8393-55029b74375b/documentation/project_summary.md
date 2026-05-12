@@ -1,0 +1,3 @@
+A zero-dependency Python library that exposes a single, self-contained module for common utility tasks—no frameworks, no external packages, and no build steps.  
+The entire codebase lives in one flat package, importable directly after `pip install .`, so you can drop it into any Python ≥3.7 project and call its public functions immediately.  
+Clone the repo, run `pip install -e .`, open a REPL, `import <package>` and start using the exposed helpers; tests are executed with `python -m unittest discover`.

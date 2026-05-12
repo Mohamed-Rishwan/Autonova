@@ -1,0 +1,80 @@
+{
+  "job_id": "05f39555-f55a-4e62-aecc-ed31db8d8513",
+  "comparisons": [
+    {
+      "function_id": "app_routes.py::calculate_average",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "auth_utils.py::create_session_token",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    }
+  ],
+  "mismatch_count": 0,
+  "critical_count": 0,
+  "high_count": 0
+}

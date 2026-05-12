@@ -1,0 +1,2 @@
+**PROJECT OVERVIEW**  
+A minimal, dependency-light Python utility that exposes a single public function or CLI entry-point. The entire codebase is one top-level module plus an optional settings file; no framework boilerplate, just import-and-use. Install the package with `pip install .` (or `pip install -e .` for development), then import the module or run the console script generated in `pyproject.toml`.

@@ -1,0 +1,24 @@
+[20:27:21 UTC] [UPLOAD] ZIP saved (1,665 bytes), extraction queued.
+[20:27:21 UTC] [INGESTION] Pipeline started - input_type=zip, input=input (2).zip
+[20:27:21 UTC] [INGESTION] Extracting ZIP archive...
+[20:27:21 UTC] [INGESTION] ZIP extraction complete: 3 files extracted.
+[20:27:21 UTC] [INGESTION] Workspace ready - 3 files in input_project/
+[20:27:21 UTC] [INGESTION] Languages detected: ['Python']
+[20:27:21 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[20:27:21 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[20:27:21 UTC] [ANALYSIS] Languages detected: Python
+[20:27:21 UTC] [ANALYSIS] Extracted 8 functions and 1 classes from 3 files
+[20:27:21 UTC] [ANALYSIS] Running static analysis...
+[20:27:21 UTC] [ANALYSIS] Static analysis complete - 3 files, 0 frameworks, 0 build systems
+[20:27:21 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[20:27:21 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[20:27:21 UTC] [INTENT] Phase 3 - Intent Generation started...
+[20:27:21 UTC] [INTENT] Generating intent for 8 functions across 3 files (1 LLM call per file)
+[20:27:21 UTC] [INTENT] [1/3] Processing app_routes.py (1 functions)...
+[20:27:21 UTC] [RATE] Est 2916 tokens (in~416, out~2500). Window: 9081/12000
+[20:27:59 UTC] [INTENT] WARNING: LLM call failed for app_routes.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}. Using fallback intents.
+[20:27:59 UTC] [INTENT] [2/3] Processing auth_utils.py (2 functions)...
+[20:27:59 UTC] [RATE] Est 3015 tokens (in~515, out~2500). Window: 6160/12000
+[20:28:00 UTC] [INTENT] WARNING: LLM call failed for auth_utils.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}. Using fallback intents.
+[20:28:00 UTC] [INTENT] [3/3] Processing db_manager.py (5 functions)...
+[20:28:00 UTC] [RATE] Est 3150 tokens (in~650, out~2500). Window: 9175/12000

@@ -1,0 +1,49 @@
+{
+  "job_id": "b359b67a-46d8-4109-a744-0c13029385be",
+  "intents": {
+    "calculator.py::add": {
+      "function_id": "calculator.py::add",
+      "purpose": "Perform arithmetic addition of two numbers",
+      "inputs": "Two numeric values",
+      "outputs": "The sum of the two input numbers",
+      "edge_cases": [
+        "Non-numeric input",
+        "Overflow for large numbers",
+        "NaN or infinity input"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Type error for non-numeric input",
+        "Overflow error for large numbers"
+      ],
+      "test_focus": [
+        "Valid numeric input",
+        "Non-numeric input",
+        "Edge cases like zero, negative numbers, and large numbers"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.py::subtract": {
+      "function_id": "calculator.py::subtract",
+      "purpose": "Perform arithmetic subtraction of two numbers",
+      "inputs": "Two numeric values",
+      "outputs": "The difference of the two input numbers",
+      "edge_cases": [
+        "Non-numeric input",
+        "Overflow for large numbers",
+        "NaN or infinity input"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Type error for non-numeric input",
+        "Overflow error for large numbers"
+      ],
+      "test_focus": [
+        "Valid numeric input",
+        "Non-numeric input",
+        "Edge cases like zero, negative numbers, and large numbers"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    }
+  }
+}

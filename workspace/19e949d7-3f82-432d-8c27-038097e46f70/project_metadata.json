@@ -1,0 +1,19 @@
+{
+  "job_id": "19e949d7-3f82-432d-8c27-038097e46f70",
+  "input_type": "zip",
+  "input_name": "calc.zip",
+  "file_count": 4,
+  "languages_detected": [
+    "C",
+    "Java",
+    "JavaScript",
+    "Python"
+  ],
+  "extension_counts": {
+    ".c": 1,
+    ".java": 1,
+    ".js": 1,
+    ".py": 1
+  },
+  "created_at": "2026-03-30T19:17:22.617276+00:00"
+}

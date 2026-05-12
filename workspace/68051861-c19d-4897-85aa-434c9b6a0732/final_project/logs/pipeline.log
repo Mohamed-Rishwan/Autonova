@@ -1,0 +1,96 @@
+[21:43:07 UTC] [UPLOAD] 1 files received (0 skipped), ingestion queued.
+[21:43:07 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[21:43:07 UTC] [INGESTION] Copying folder files to workspace...
+[21:43:07 UTC] [INGESTION] Folder ingestion complete: 1 files copied.
+[21:43:07 UTC] [INGESTION] Workspace ready - 1 files in input_project/
+[21:43:07 UTC] [INGESTION] Languages detected: ['Python']
+[21:43:07 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[21:43:07 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[21:43:07 UTC] [ANALYSIS] Languages detected: Python
+[21:43:07 UTC] [ANALYSIS] Extracted 0 functions and 0 classes from 0 files
+[21:43:07 UTC] [ANALYSIS] Running static analysis...
+[21:43:07 UTC] [ANALYSIS] Static analysis complete - 1 files, 0 frameworks, 0 build systems
+[21:43:07 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[21:43:07 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[21:43:07 UTC] [INTENT] Phase 3 - Intent Generation started...
+[21:43:07 UTC] [INTENT] No functions found in registry. Skipping intent generation.
+[21:43:07 UTC] [INTENT] Phase 3 complete. Generated 0 intents. Saved to intent_registry/intents.json
+[21:43:07 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[21:43:07 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[21:43:07 UTC] [BEHAVIOR] No functions in registry. Skipping behavior extraction.
+[21:43:07 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 0 functions. Saved to behavior_registry/behaviors.json
+[21:43:07 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[21:43:07 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[21:43:07 UTC] [COMPARE] Comparing 0 functions (intents: 0, behaviors: 0)
+[21:43:07 UTC] [COMPARE] Phase 5 complete. Compared 0 functions. Mismatches: 0 (critical: 0, high: 0). Saved to mismatch_registry/mismatches.json
+[21:43:07 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[21:43:07 UTC] [TESTGEN] Test generation started (model: llama-3.3-70b-versatile)...
+[21:43:07 UTC] [TESTGEN] Languages to test: ['Python']
+[21:43:07 UTC] [TESTGEN] No function registry found -- using whole-file fallback.
+[21:43:07 UTC] [TESTGEN] Fallback: 1 source files -> LLM (llama-3.3-70b-versatile)...
+[21:43:07 UTC] [RATE] Est 2711 tokens (in~211, out~2500). Window: 0/12000
+[21:43:08 UTC] [TESTGEN] Fallback error: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[21:43:08 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[21:43:08 UTC] [RUNNER] Test execution started...
+[21:43:08 UTC] [RUNNER] No tool profile. Using defaults.
+[21:43:08 UTC] [RUNNER] Language: Python | Framework: pytest
+[21:43:08 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[21:43:08 UTC] [RUNNER] [Python] Running tests...
+[21:43:09 UTC] [RUNNER] [Python] >> no tests ran in 0.06s
+[21:43:09 UTC] [RUNNER] [Python] >> /usr/local/lib/python3.12/site-packages/coverage/control.py:958: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.13.5/messages.html#warning-no-data-collected
+[21:43:09 UTC] [RUNNER] [Python] >>   self._warn("No data was collected.", slug="no-data-collected")
+[21:43:09 UTC] [RUNNER] [Python] passed=0, failed=0, cov=0.0%
+[21:43:09 UTC] [RUNNER] === Python ===
+[21:43:09 UTC] [RUNNER] no tests ran in 0.06s
+[21:43:09 UTC] [RUNNER] /usr/local/lib/python3.12/site-packages/coverage/control.py:958: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.13.5/messages.html#warning-no-data-collected
+[21:43:09 UTC] [RUNNER]   self._warn("No data was collected.", slug="no-data-collected")
+[21:43:09 UTC] [RUNNER] Results: passed=0, failed=0, total=0, coverage=0.0%, pass_rate=0.0%, failure_rate=0.0%, build=OK
+[21:43:09 UTC] [RUNNER] Saved: test_report.json
+[21:43:09 UTC] [RUNNER] Saved: coverage_report.json
+[21:43:09 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=0.0% > 5.0%). Entering improvement loop.
+[21:43:09 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[21:43:09 UTC] [IMPROVE] Improvement loop started (max 10 iterations).
+[21:43:09 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[21:43:10 UTC] [IMPROVE] Languages to improve: ['Python']
+[21:43:10 UTC] [IMPROVE] GEMINI_API_KEY not set -- will run tests but skip AI improvements.
+[21:43:10 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[21:43:11 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[21:43:11 UTC] [IMPROVE] i1: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[21:43:11 UTC] [IMPROVE] No tests found/executed (streak=1/2).
+[21:43:11 UTC] [IMPROVE] Cannot improve without Gemini API key. Stopping loop.
+[21:43:11 UTC] [IMPROVE] Final: coverage=0.0%, pass_rate=0.0%, improvement=0.0%
+[21:43:11 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[21:43:11 UTC] [SEC] Security analysis started (Groq LLM)...
+[21:43:11 UTC] [SEC] Scanning 1 files (Python)...
+[21:43:11 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[21:43:11 UTC] [SEC] Batch 1/1: 1 file(s)...
+[21:43:11 UTC] [RATE] Est 3095 tokens (in~595, out~2500). Window: 2711/12000
+[21:43:11 UTC] [SEC] Batch 1 Groq error: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[21:43:11 UTC] [SEC] Overall risk: SAFE
+[21:43:11 UTC] [SEC] Issues found: 0
+[21:43:11 UTC] [SEC] Batch 1 scan failed: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[21:43:11 UTC] [SEC] Report saved: security_report.json
+[21:43:11 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[21:43:11 UTC] [DEPLOY] Deployment readiness evaluation started...
+[21:43:11 UTC] [DEPLOY] Score: 47.5% -- NOT_READY
+[21:43:11 UTC] [DEPLOY]   [FAIL] Code Coverage (15%): 0/100 -- Code coverage: 0.0%. Coverage not measured or no tests found.
+[21:43:11 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- No security issues detected.
+[21:43:11 UTC] [DEPLOY]   [PASS] Dependency Health (10%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[21:43:11 UTC] [DEPLOY]   [PASS] Code Quality / Build (20%): 100/100 -- Build completed successfully.
+[21:43:11 UTC] [DEPLOY]   [FAIL] Documentation Completeness (10%): 0/100 -- No README or documentation directory found.
+[21:43:11 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- No tests were executed.
+[21:43:11 UTC] [DEPLOY]   [PASS] Configuration Files (5%): 50/100 -- No explicit config files detected.
+[21:43:11 UTC] [DEPLOY] Project is not deployment-ready (score 47.5%). Critical gaps: Code Coverage, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.
+[21:43:11 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[21:43:11 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[21:43:11 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[21:43:11 UTC] [DOCS] 0/0 functions need documentation.
+[21:43:11 UTC] [RATE] Est 591 tokens (in~91, out~500). Window: 5806/12000
+[21:43:12 UTC] [DOCS] Project summary error: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}. Continuing...
+[21:43:12 UTC] [DOCS] Test documentation generated (0 test files documented).
+[21:43:12 UTC] [DOCS] Iteration summary generated (1 iterations).
+[21:43:12 UTC] [DOCS] Documentation generation complete. 0 functions, 0 modules documented.
+[21:43:12 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[21:43:12 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 55.0%
+[21:43:12 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[21:43:12 UTC] [REPORT] Final report generation started...

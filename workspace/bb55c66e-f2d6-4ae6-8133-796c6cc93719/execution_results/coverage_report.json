@@ -1,0 +1,8 @@
+{
+  "job_id": "bb55c66e-f2d6-4ae6-8133-796c6cc93719",
+  "generated_at": "2026-05-09T15:44:07.343416+00:00",
+  "language": "Python",
+  "coverage_pct": 50.0,
+  "target_pct": 95.0,
+  "meets_target": false
+}

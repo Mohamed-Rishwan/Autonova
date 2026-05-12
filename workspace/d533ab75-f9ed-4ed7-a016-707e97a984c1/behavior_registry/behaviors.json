@@ -1,0 +1,39 @@
+{
+  "job_id": "d533ab75-f9ed-4ed7-a016-707e97a984c1",
+  "behaviors": {
+    "calculator.py::add": {
+      "function_id": "calculator.py::add",
+      "operators": [
+        "+"
+      ],
+      "return_statements": [
+        "return a + b"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "a",
+        "b"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a + b. Operators: +"
+    },
+    "calculator.py::subtract": {
+      "function_id": "calculator.py::subtract",
+      "operators": [
+        "-"
+      ],
+      "return_statements": [
+        "return a - b"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "a",
+        "b"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a - b. Operators: -"
+    }
+  }
+}

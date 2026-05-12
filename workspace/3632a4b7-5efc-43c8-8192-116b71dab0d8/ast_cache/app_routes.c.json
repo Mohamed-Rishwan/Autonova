@@ -1,0 +1,18 @@
+[
+  {
+    "function_id": "app_routes.c::main",
+    "file_path": "app_routes.c",
+    "language": "C",
+    "name": "main",
+    "class_name": "",
+    "line_start": 3,
+    "line_end": 22,
+    "parameters": [],
+    "return_type": "int",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "\nint main() {\n    char input[50];\n    double number;\n\n    printf(\"Enter a number: \");\n    scanf(\"%s\", input);\n\n    // Force conversion from string to double\n    number = atof(input); // atof converts string to float, but returns 0 if invalid\n\n    // To simulate Python-style error, we check:\n    if (number == 0 && input[0] != '0') {\n        printf(\"ValueError: could not convert string to float: '%s'\\n\", input);\n        return 1;\n    }\n\n    printf(\"Number: %f\\n\", number);\n    return 0;\n}"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "job_id": "a0da0d0e-9a41-45f4-b77e-797babbf8eef",
+  "comparisons": [
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::play",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (player_choice not in valid choices, Computer choice generation fails, Incomplete conditional logic for outcome determination), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (UI elements not properly initialized, Global variables not accessible, Packing/unpacking UI frames fails), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (Scores not calculated properly before calling, result_text widget not initialized), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::start_game",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (Rounds parameter not a valid positive integer, UI frames not properly initialized, update_ui() fails after start_game()), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (Global variables (valid_rounds, scores) not defined, UI widgets not properly initialized), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    }
+  ],
+  "mismatch_count": 5,
+  "critical_count": 0,
+  "high_count": 5
+}

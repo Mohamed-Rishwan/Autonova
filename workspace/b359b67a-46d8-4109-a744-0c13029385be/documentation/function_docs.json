@@ -1,0 +1,4 @@
+{
+  "calculator.py::add": "\"\"\"Return the sum of two numeric inputs.\n\nArgs:\n    a (int | float): First addend.\n    b (int | float): Second addend.\n\nReturns:\n    int | float: The arithmetic sum of `a` and `b`.\n\nRaises:\n    TypeError: If either argument is not a number.\n\nExample:\n    >>> add(3, 4)\n    7\n\"\"\"",
+  "calculator.py::subtract": "\"\"\"Return the difference between two numeric inputs.\n\nArgs:\n    a (int | float): The minuend.\n    b (int | float): The subtrahend.\n\nReturns:\n    int | float: The result of `a` minus `b`.\n\nRaises:\n    TypeError: If either argument is not a number.\n\nExample:\n    >>> subtract(10, 5)\n    5\n\"\"\""
+}

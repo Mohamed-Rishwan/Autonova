@@ -1,0 +1,318 @@
+[19:06:43 UTC] [UPLOAD] 4 files received (0 skipped), ingestion queued.
+[19:06:43 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[19:06:43 UTC] [INGESTION] Copying folder files to workspace...
+[19:06:43 UTC] [INGESTION] Folder ingestion complete: 4 files copied.
+[19:06:43 UTC] [INGESTION] Workspace ready - 4 files in input_project/
+[19:06:43 UTC] [INGESTION] Languages detected: ['C', 'Java', 'JavaScript', 'Python']
+[19:06:43 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[19:06:43 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[19:06:43 UTC] [ANALYSIS] Languages detected: Python, Java, C, JavaScript
+[19:06:43 UTC] [ANALYSIS] Extracted 12 functions and 1 classes from 4 files
+[19:06:43 UTC] [ANALYSIS] Running static analysis...
+[19:06:43 UTC] [ANALYSIS] Static analysis complete - 4 files, 0 frameworks, 0 build systems
+[19:06:43 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[19:06:43 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[19:06:43 UTC] [INTENT] Phase 3 - Intent Generation started...
+[19:06:43 UTC] [INTENT] Generating intent for 12 functions across 4 files (1 LLM call per file)
+[19:06:43 UTC] [INTENT] [1/4] Processing calculator.c (3 functions)...
+[19:06:43 UTC] [RATE] Est 2904 tokens (in~404, out~2500). Window: 0/12000
+[19:06:46 UTC] [RATE] Actual tokens: 824. Window: 824/12000
+[19:06:46 UTC] [INTENT] [1/4] Got 3 intents from calculator.c (824 tokens)
+[19:06:46 UTC] [INTENT] [2/4] Processing Calculator.java (3 functions)...
+[19:06:46 UTC] [RATE] Est 2978 tokens (in~478, out~2500). Window: 824/12000
+[19:06:48 UTC] [RATE] Actual tokens: 872. Window: 1696/12000
+[19:06:48 UTC] [INTENT] [2/4] Got 3 intents from Calculator.java (872 tokens)
+[19:06:48 UTC] [INTENT] [3/4] Processing calculator.js (3 functions)...
+[19:06:48 UTC] [RATE] Est 2929 tokens (in~429, out~2500). Window: 1696/12000
+[19:06:50 UTC] [RATE] Actual tokens: 882. Window: 2578/12000
+[19:06:50 UTC] [INTENT] [3/4] Got 3 intents from calculator.js (882 tokens)
+[19:06:50 UTC] [INTENT] [4/4] Processing calculator.py (3 functions)...
+[19:06:50 UTC] [RATE] Est 2856 tokens (in~356, out~2500). Window: 2578/12000
+[19:06:52 UTC] [RATE] Actual tokens: 831. Window: 3409/12000
+[19:06:52 UTC] [INTENT] [4/4] Got 3 intents from calculator.py (831 tokens)
+[19:06:52 UTC] [INTENT] Phase 3 complete. Generated 12 intents. Saved to intent_registry/intents.json
+[19:06:52 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[19:06:52 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[19:06:52 UTC] [BEHAVIOR] Extracting behavior for 12 functions...
+[19:06:52 UTC] [BEHAVIOR] Progress: 12/12 functions analyzed
+[19:06:52 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 12 functions. Saved to behavior_registry/behaviors.json
+[19:06:52 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[19:06:52 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[19:06:52 UTC] [COMPARE] Comparing 12 functions (intents: 12, behaviors: 12)
+[19:06:52 UTC] [COMPARE] Phase 5 complete. Compared 12 functions. Mismatches: 12 (critical: 0, high: 12). Saved to mismatch_registry/mismatches.json
+[19:06:52 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[19:06:52 UTC] [TESTGEN] Test generation started (model: llama-3.3-70b-versatile)...
+[19:06:52 UTC] [TESTGEN] Languages to test: ['Python', 'Java', 'C', 'JavaScript']
+[19:06:52 UTC] [TESTGEN] Target: Python | Framework: pytest
+[19:06:52 UTC] [TESTGEN] Function-by-function mode: 3 functions to cover.
+[19:06:52 UTC] [TESTGEN] calculator.py: 3 function(s)
+[19:06:52 UTC] [RATE] Est 2913 tokens (in~413, out~2500). Window: 3409/12000
+[19:06:54 UTC] [RATE] Actual tokens: 593. Window: 4002/12000
+[19:06:54 UTC] [TESTGEN] calculator.py batch (1 fns): 593 tokens
+[19:06:54 UTC] [RATE] Est 2915 tokens (in~415, out~2500). Window: 4002/12000
+[19:06:56 UTC] [RATE] Actual tokens: 625. Window: 4627/12000
+[19:06:56 UTC] [TESTGEN] calculator.py batch (1 fns): 625 tokens
+[19:06:56 UTC] [RATE] Est 2915 tokens (in~415, out~2500). Window: 4627/12000
+[19:06:57 UTC] [RATE] Actual tokens: 687. Window: 5314/12000
+[19:06:57 UTC] [TESTGEN] calculator.py batch (1 fns): 687 tokens
+[19:06:57 UTC] [TESTGEN] Generated: tests/test_generated.py (102 lines, 17 test functions, 3 source functions covered)
+[19:06:57 UTC] [TESTGEN] Test mapping saved: test_mapping.json (3 entries)
+[19:06:57 UTC] [TESTGEN] [Python] 3 functions with intent mismatches included.
+[19:06:57 UTC] [TESTGEN] Target: Java | Framework: junit
+[19:06:57 UTC] [TESTGEN] Function-by-function mode: 3 functions to cover.
+[19:06:57 UTC] [TESTGEN] Calculator.java: 3 function(s)
+[19:06:57 UTC] [RATE] Est 2905 tokens (in~405, out~2500). Window: 5314/12000
+[19:07:00 UTC] [RATE] Actual tokens: 1091. Window: 6405/12000
+[19:07:00 UTC] [TESTGEN] Calculator.java batch (1 fns): 1091 tokens
+[19:07:00 UTC] [RATE] Est 2900 tokens (in~400, out~2500). Window: 6405/12000
+[19:07:02 UTC] [RATE] Actual tokens: 1329. Window: 7734/12000
+[19:07:02 UTC] [TESTGEN] Calculator.java batch (1 fns): 1329 tokens
+[19:07:02 UTC] [RATE] Est 2887 tokens (in~387, out~2500). Window: 7734/12000
+[19:07:03 UTC] [RATE] Actual tokens: 671. Window: 8405/12000
+[19:07:03 UTC] [TESTGEN] Calculator.java batch (1 fns): 671 tokens
+[19:07:03 UTC] [TESTGEN] Generated: src/test/java/GeneratedTest.java (294 lines, 40 test functions, 3 source functions covered)
+[19:07:03 UTC] [TESTGEN] Test mapping saved: test_mapping.json (3 entries)
+[19:07:03 UTC] [TESTGEN] [Java] 3 functions with intent mismatches included.
+[19:07:03 UTC] [TESTGEN] Target: C | Framework: gcc_harness
+[19:07:03 UTC] [TESTGEN] Function-by-function mode: 3 functions to cover.
+[19:07:03 UTC] [TESTGEN] calculator.c: 3 function(s)
+[19:07:03 UTC] [RATE] Est 2920 tokens (in~420, out~2500). Window: 8405/12000
+[19:07:07 UTC] [RATE] Actual tokens: 1243. Window: 9648/12000
+[19:07:07 UTC] [TESTGEN] calculator.c batch (1 fns): 1243 tokens
+[19:07:07 UTC] [RATE] Est 2912 tokens (in~412, out~2500). Window: 9648/12000
+[19:07:07 UTC] [RATE] Budget reached: 9648/11800. Waiting 60s...
+[19:08:09 UTC] [RATE] Actual tokens: 741. Window: 741/12000
+[19:08:09 UTC] [TESTGEN] calculator.c batch (1 fns): 741 tokens
+[19:08:09 UTC] [RATE] Est 2900 tokens (in~400, out~2500). Window: 741/12000
+[19:08:10 UTC] [RATE] Actual tokens: 766. Window: 1507/12000
+[19:08:10 UTC] [TESTGEN] calculator.c batch (1 fns): 766 tokens
+[19:08:10 UTC] [TESTGEN] Generated: test_generated.c (275 lines, 21 test functions, 3 source functions covered)
+[19:08:10 UTC] [TESTGEN] Test mapping saved: test_mapping.json (3 entries)
+[19:08:10 UTC] [TESTGEN] [C] 3 functions with intent mismatches included.
+[19:08:10 UTC] [TESTGEN] Target: JavaScript | Framework: jest
+[19:08:10 UTC] [TESTGEN] Function-by-function mode: 3 functions to cover.
+[19:08:10 UTC] [TESTGEN] calculator.js: 3 function(s)
+[19:08:10 UTC] [RATE] Est 3037 tokens (in~537, out~2500). Window: 1507/12000
+[19:08:13 UTC] [RATE] Actual tokens: 1586. Window: 3093/12000
+[19:08:13 UTC] [TESTGEN] calculator.js batch (1 fns): 1586 tokens
+[19:08:13 UTC] [RATE] Est 3029 tokens (in~529, out~2500). Window: 3093/12000
+[19:08:15 UTC] [RATE] Actual tokens: 1356. Window: 4449/12000
+[19:08:15 UTC] [TESTGEN] calculator.js batch (1 fns): 1356 tokens
+[19:08:15 UTC] [RATE] Est 3019 tokens (in~519, out~2500). Window: 4449/12000
+[19:08:17 UTC] [RATE] Actual tokens: 842. Window: 5291/12000
+[19:08:17 UTC] [TESTGEN] calculator.js batch (1 fns): 842 tokens
+[19:08:17 UTC] [TESTGEN] Generated: generated.test.js (307 lines, 59 test functions, 3 source functions covered)
+[19:08:17 UTC] [TESTGEN] Test mapping saved: test_mapping.json (3 entries)
+[19:08:17 UTC] [TESTGEN] [JavaScript] 3 functions with intent mismatches included.
+[19:08:17 UTC] [TESTGEN] 137 test functions generated across 4 file(s)
+[19:08:17 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[19:08:17 UTC] [RUNNER] Test execution started...
+[19:08:17 UTC] [RUNNER] No tool profile. Using defaults.
+[19:08:17 UTC] [RUNNER] Language: Python | Framework: pytest
+[SETUP] Created tests\__init__.py for Python package import
+[19:08:18 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[19:08:18 UTC] [RUNNER] [Python] Running tests...
+[19:08:21 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_overflow[inf-2] - Failed: DID N...
+[19:08:21 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_overflow[2-inf] - Failed: DID N...
+[19:08:21 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_overflow[inf-inf] - Failed: DID...
+[19:08:21 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_type_error[a-2] - Failed: DID N...
+[19:08:21 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_type_error[2-b] - Failed: DID N...
+[19:08:21 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_type_error[a3-2] - Failed: DID ...
+[19:08:21 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_type_error[2-b4] - Failed: DID ...
+[19:08:21 UTC] [RUNNER] [Python] >> 13 failed, 23 passed in 1.03s
+[19:08:21 UTC] [RUNNER] [Python] passed=23, failed=13, cov=0.0%
+[SETUP] Auto-generated pom.xml for Java project
+[SETUP] Copied Calculator.java -> src/main/java/
+[19:08:21 UTC] [RUNNER] [Java] Image: autonova-java-runner
+[19:08:21 UTC] [RUNNER] [Java] Running tests...
+[19:09:07 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] /app/src/test/java/GeneratedTest.java:[83,55] <identifier> expected
+[19:09:07 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] -> [1m[Help 1][m
+[19:09:07 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] 
+[19:09:07 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] To see the full stack trace of the errors, re-run Maven with the [1m-e[m switch.
+[19:09:07 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] Re-run Maven using the [1m-X[m switch to enable full debug logging.
+[19:09:07 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] 
+[19:09:07 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] For more information about the errors and possible solutions, please read the following articles:
+[19:09:07 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] [1m[Help 1][m http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[19:09:07 UTC] [RUNNER] [Java] passed=0, failed=0, cov=0.0%
+[19:09:07 UTC] [RUNNER] [C] Image: autonova-c-runner
+[19:09:07 UTC] [RUNNER] [C] Running tests...
+[19:09:08 UTC] [RUNNER] [C] >>    88 | void test_multiply_overflow(void) {
+[19:09:08 UTC] [RUNNER] [C] >>       |      ^~~~~~~~~~~~~~~~~~~~~~
+[19:09:08 UTC] [RUNNER] [C] >> test_generated.c:157:6: error: redefinition of 'test_multiply_invalid_input'
+[19:09:08 UTC] [RUNNER] [C] >>   157 | void test_multiply_invalid_input(void) {
+[19:09:08 UTC] [RUNNER] [C] >>       |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+[19:09:08 UTC] [RUNNER] [C] >> test_generated.c:94:6: note: previous definition of 'test_multiply_invalid_input' with type 'void(void)'
+[19:09:08 UTC] [RUNNER] [C] >>    94 | void test_multiply_invalid_input(void) {
+[19:09:08 UTC] [RUNNER] [C] >>       |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+[19:09:08 UTC] [RUNNER] [C] passed=0, failed=0, cov=0.0%
+[SETUP] Auto-generated package.json with Jest
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[19:09:08 UTC] [RUNNER] [JavaScript] Image: autonova-node-runner
+[19:09:08 UTC] [RUNNER] [JavaScript] Running tests...
+[19:10:27 UTC] [RUNNER] [JavaScript] >>  calculator.js |     100 |      100 |     100 |     100 |                   
+[19:10:27 UTC] [RUNNER] [JavaScript] >> ---------------|---------|----------|---------|---------|-------------------
+[19:10:27 UTC] [RUNNER] [JavaScript] >> Test Suites: 1 failed, 1 total
+[19:10:27 UTC] [RUNNER] [JavaScript] >> Tests:       18 failed, 41 passed, 59 total
+[19:10:27 UTC] [RUNNER] [JavaScript] >> Snapshots:   0 total
+[19:10:27 UTC] [RUNNER] [JavaScript] >> Time:        11.42 s
+[19:10:27 UTC] [RUNNER] [JavaScript] >> Ran all test suites.
+[19:10:27 UTC] [RUNNER] [JavaScript] >> Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[19:10:27 UTC] [RUNNER] [JavaScript] passed=41, failed=18, cov=100.0%
+[19:10:27 UTC] [RUNNER]       294 |   test('handles non-numeric input for both parameters', () => {
+[19:10:27 UTC] [RUNNER]     > 295 |     expect(() => multiply('a', 'b')).toThrowError();
+[19:10:27 UTC] [RUNNER]           |                                      ^
+[19:10:27 UTC] [RUNNER]       296 |   });
+[19:10:27 UTC] [RUNNER]       297 |
+[19:10:27 UTC] [RUNNER]       298 |   test('handles overflow', () => {
+[19:10:27 UTC] [RUNNER]       at Object.toThrowError (generated.test.js:295:38)
+[19:10:27 UTC] [RUNNER]   ● multiply › handles overflow
+[19:10:27 UTC] [RUNNER]     expect(received).toThrowError()
+[19:10:27 UTC] [RUNNER]     Received function did not throw
+[19:10:27 UTC] [RUNNER]       298 |   test('handles overflow', () => {
+[19:10:27 UTC] [RUNNER]       299 |     const largeNumber = Number.MAX_SAFE_INTEGER;
+[19:10:27 UTC] [RUNNER]     > 300 |     expect(() => multiply(largeNumber, 2)).toThrowError();
+[19:10:27 UTC] [RUNNER]           |                                            ^
+[19:10:27 UTC] [RUNNER]       301 |   });
+[19:10:27 UTC] [RUNNER]       302 |
+[19:10:27 UTC] [RUNNER]       303 |   test('handles underflow', () => {
+[19:10:27 UTC] [RUNNER]       at Object.toThrowError (generated.test.js:300:44)
+[19:10:27 UTC] [RUNNER]   ● multiply › handles underflow
+[19:10:27 UTC] [RUNNER]     expect(received).toThrowError()
+[19:10:27 UTC] [RUNNER]     Received function did not throw
+[19:10:27 UTC] [RUNNER]       303 |   test('handles underflow', () => {
+[19:10:27 UTC] [RUNNER]       304 |     const smallNumber = Number.MIN_SAFE_INTEGER;
+[19:10:27 UTC] [RUNNER]     > 305 |     expect(() => multiply(smallNumber, 2)).toThrowError();
+[19:10:27 UTC] [RUNNER]           |                                            ^
+[19:10:27 UTC] [RUNNER]       306 |   });
+[19:10:27 UTC] [RUNNER]       307 | });
+[19:10:27 UTC] [RUNNER]       at Object.toThrowError (generated.test.js:305:44)
+[19:10:27 UTC] [RUNNER] ---------------|---------|----------|---------|---------|-------------------
+[19:10:27 UTC] [RUNNER] File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+[19:10:27 UTC] [RUNNER] ---------------|---------|----------|---------|---------|-------------------
+[19:10:27 UTC] [RUNNER] All files      |     100 |      100 |     100 |     100 |                   
+[19:10:27 UTC] [RUNNER]  calculator.js |     100 |      100 |     100 |     100 |                   
+[19:10:27 UTC] [RUNNER] ---------------|---------|----------|---------|---------|-------------------
+[19:10:27 UTC] [RUNNER] Test Suites: 1 failed, 1 total
+[19:10:27 UTC] [RUNNER] Tests:       18 failed, 41 passed, 59 total
+[19:10:27 UTC] [RUNNER] Snapshots:   0 total
+[19:10:27 UTC] [RUNNER] Time:        11.42 s
+[19:10:27 UTC] [RUNNER] Ran all test suites.
+[19:10:27 UTC] [RUNNER] Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[19:10:27 UTC] [RUNNER] Results: passed=64, failed=31, total=95, coverage=100.0%, pass_rate=67.4%, failure_rate=32.6%, build=FAIL
+[19:10:27 UTC] [RUNNER] Saved: test_report.json
+[19:10:27 UTC] [RUNNER] Saved: coverage_report.json
+[19:10:27 UTC] [RUNNER] Thresholds NOT met (cov=100.0% < 95.0% or fail=32.6% > 5.0%). Entering improvement loop.
+[19:10:27 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[19:10:27 UTC] [IMPROVE] Improvement loop started (max 10 iterations).
+[19:10:27 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[19:10:28 UTC] [IMPROVE] Languages to improve: ['Python', 'Java', 'C', 'JavaScript']
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[19:10:28 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[19:10:30 UTC] [IMPROVE] [Python] passed=23, failed=13, cov=0.0%
+[19:10:59 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[19:11:00 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[19:11:29 UTC] [IMPROVE] [JavaScript] passed=41, failed=18, cov=100.0%
+[19:11:29 UTC] [IMPROVE] i1: passed=64, failed=31, cov=100.0%, pass_rate=67.4%, fail=32.6%
+[19:11:29 UTC] [IMPROVE] Fixing Python (failed=13, cov=0.0%)...
+[19:11:29 UTC] [IMPROVE] Failing functions identified: add, subtract, multiply
+[19:11:29 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=unknown
+[19:11:29 UTC] [RATE] Est 4060 tokens (in~1560, out~2500). Window: 0/12000
+[19:11:31 UTC] [RATE] Actual tokens: 1901. Window: 1901/12000
+[19:11:31 UTC] [REFACTOR] Gemini response (1901 tokens, model=llama-3.3-70b-versatile)
+[19:11:31 UTC] [REFACTOR] Parsed 1 file change(s): calculator.py
+[19:11:31 UTC] [IMPROVE] [Python] Applied 1 file change(s): calculator.py
+[19:11:31 UTC] [IMPROVE] Fixing JavaScript (failed=18, cov=100.0%)...
+[19:11:31 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=assertion_error
+[19:11:31 UTC] [RATE] Est 4787 tokens (in~2287, out~2500). Window: 1901/12000
+[19:11:32 UTC] [RATE] Actual tokens: 2742. Window: 4643/12000
+[19:11:32 UTC] [REFACTOR] Gemini response (2742 tokens, model=llama-3.3-70b-versatile)
+[19:11:32 UTC] [REFACTOR] Parsed 1 file change(s): calculator.js
+[19:11:32 UTC] [IMPROVE] [JavaScript] Applied 1 file change(s): calculator.js
+[19:11:32 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[19:11:34 UTC] [IMPROVE] [Python] passed=35, failed=1, cov=0.0%
+[19:12:06 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[19:12:06 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[19:12:37 UTC] [IMPROVE] [JavaScript] passed=54, failed=5, cov=100.0%
+[19:12:37 UTC] [IMPROVE] i2: passed=89, failed=6, cov=100.0%, pass_rate=93.7%, fail=6.3%
+[19:12:37 UTC] [IMPROVE] Fixing Python (failed=1, cov=0.0%)...
+[19:12:37 UTC] [IMPROVE] Failing functions identified: add
+[19:12:37 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=unknown
+[19:12:37 UTC] [RATE] Est 3865 tokens (in~1365, out~2500). Window: 0/12000
+[19:12:38 UTC] [RATE] Actual tokens: 1745. Window: 1745/12000
+[19:12:38 UTC] [REFACTOR] Gemini response (1745 tokens, model=llama-3.3-70b-versatile)
+[19:12:38 UTC] [REFACTOR] Parsed 1 file change(s): calculator.py
+[19:12:38 UTC] [IMPROVE] [Python] Applied 1 file change(s): calculator.py
+[19:12:38 UTC] [IMPROVE] Fixing JavaScript (failed=5, cov=100.0%)...
+[19:12:38 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=assertion_error
+[19:12:38 UTC] [RATE] Est 4955 tokens (in~2455, out~2500). Window: 1745/12000
+[19:12:41 UTC] [RATE] Actual tokens: 4037. Window: 5782/12000
+[19:12:41 UTC] [REFACTOR] Gemini response (4037 tokens, model=llama-3.3-70b-versatile)
+[19:12:41 UTC] [REFACTOR] Parsed 2 file change(s): calculator.js, generated.test.js
+[19:12:41 UTC] [IMPROVE] [JavaScript] Applied 2 file change(s): calculator.js, generated.test.js
+[19:12:41 UTC] [IMPROVE] --- Iteration 3 (target: cov>=95.0%, fail<=5.0%) ---
+[19:12:43 UTC] [IMPROVE] [Python] passed=36, failed=0, cov=100.0%
+[19:13:14 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[19:13:14 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[19:13:28 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[19:13:28 UTC] [IMPROVE] i3: passed=36, failed=0, cov=100.0%, pass_rate=100.0%, fail=0.0%
+[19:13:28 UTC] [IMPROVE] Thresholds met at iteration 3! Coverage=100.0%, FailRate=0.0%
+[19:13:28 UTC] [IMPROVE] Final: coverage=100.0%, pass_rate=100.0%, improvement=60.0%
+[19:13:28 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[19:13:28 UTC] [SEC] Security analysis started (Groq LLM)...
+[19:13:28 UTC] [SEC] Scanning 2 files (Python)...
+[19:13:28 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[19:13:28 UTC] [SEC] Batch 1/1: 2 file(s)...
+[19:13:28 UTC] [RATE] Est 3916 tokens (in~1416, out~2500). Window: 5782/12000
+[19:13:29 UTC] [RATE] Actual tokens: 1613. Window: 7395/12000
+[19:13:29 UTC] [SEC] Batch 1 response (1613 tokens)
+[19:13:29 UTC] [SEC] Overall risk: SAFE
+[19:13:29 UTC] [SEC] Issues found: 0
+[19:13:29 UTC] [SEC] No security issues detected. The provided code is well-structured and follows best practices for input validation and error handling.
+[19:13:29 UTC] [SEC] Report saved: security_report.json
+[19:13:29 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[19:13:29 UTC] [DEPLOY] Deployment readiness evaluation started...
+[19:13:29 UTC] [DEPLOY] Score: 62.5% -- CONDITIONAL
+[19:13:29 UTC] [DEPLOY]   [PASS] Code Coverage (15%): 100/100 -- Code coverage: 100.0%.
+[19:13:29 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- No security issues detected.
+[19:13:29 UTC] [DEPLOY]   [PASS] Dependency Health (10%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[19:13:29 UTC] [DEPLOY]   [FAIL] Code Quality / Build (20%): 0/100 -- Build failed or was not executed.
+[19:13:29 UTC] [DEPLOY]   [FAIL] Documentation Completeness (10%): 0/100 -- No README or documentation directory found.
+[19:13:29 UTC] [DEPLOY]   [PASS] Test Stability (20%): 100/100 -- 36/36 tests passing (100.0% pass rate, 0.0% failure rate).
+[19:13:29 UTC] [DEPLOY]   [PASS] Configuration Files (5%): 50/100 -- No explicit config files detected.
+[19:13:29 UTC] [DEPLOY] Project may be deployed with caution (score 62.5%). Address before production release: Code Quality / Build, Documentation Completeness. Review individual check details for remediation steps.
+[19:13:29 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[19:13:29 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[19:13:29 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[19:13:29 UTC] [DOCS] 12/12 functions need documentation.
+[19:13:29 UTC] [RATE] Est 2803 tokens (in~303, out~2500). Window: 7395/12000
+[19:13:31 UTC] [RATE] Actual tokens: 667. Window: 8062/12000
+[19:13:31 UTC] [DOCS] C batch 1: 3/3 docs generated (667 tokens)
+[19:13:31 UTC] [RATE] Est 2868 tokens (in~368, out~2500). Window: 8062/12000
+[19:13:33 UTC] [RATE] Actual tokens: 760. Window: 8822/12000
+[19:13:33 UTC] [DOCS] Java batch 1: 3/3 docs generated (760 tokens)
+[19:13:33 UTC] [RATE] Est 2822 tokens (in~322, out~2500). Window: 8822/12000
+[19:13:36 UTC] [RATE] Actual tokens: 705. Window: 9527/12000
+[19:13:36 UTC] [DOCS] JavaScript batch 1: 3/3 docs generated (705 tokens)
+[19:13:36 UTC] [RATE] Est 2749 tokens (in~249, out~2500). Window: 9527/12000
+[19:13:36 UTC] [RATE] Budget reached: 9527/11800. Waiting 60s...
+[19:14:40 UTC] [RATE] Actual tokens: 654. Window: 654/12000
+[19:14:40 UTC] [DOCS] Python batch 1: 3/3 docs generated (654 tokens)
+[19:14:40 UTC] [RATE] Est 1130 tokens (in~130, out~1000). Window: 654/12000
+[19:14:41 UTC] [RATE] Actual tokens: 187. Window: 841/12000
+[19:14:41 UTC] [DOCS] Module docs generated for 4 modules (187 tokens).
+[19:14:41 UTC] [RATE] Est 597 tokens (in~97, out~500). Window: 841/12000
+[19:14:44 UTC] [RATE] Actual tokens: 223. Window: 1064/12000
+[19:14:44 UTC] [DOCS] Project summary generated (223 tokens).
+[19:14:44 UTC] [DOCS] Test documentation generated (5 test files documented).
+[19:14:44 UTC] [DOCS] Iteration summary generated (3 iterations).
+[19:14:44 UTC] [DOCS] Documentation generation complete. 12 functions, 4 modules documented.
+[19:14:44 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[19:14:44 UTC] [REPORT] Final report generation started...
+[19:14:46 UTC] [REPORT] Final project assembled: final_project/
+[19:14:46 UTC] [REPORT] final_report.json generated.
+[19:14:47 UTC] [REPORT] PDF report generated: final_report.pdf
+[19:14:47 UTC] [REPORT] Handoff -> Phase 13 (Artifact Packaging)
+[19:14:47 UTC] [PACKAGE] Artifact packaging started...
+[19:14:48 UTC] [PACKAGE] Staged 5382 files across 9 directories.
+[19:16:36 UTC] [PACKAGE] autonova_output.zip created (8501.9 KB)
+[19:16:37 UTC] [PACKAGE] Job COMPLETED. Download autonova_output.zip ready.

@@ -1,0 +1,14 @@
+{
+  "C": [
+    "calculator.c"
+  ],
+  "Java": [
+    "Calculator.java"
+  ],
+  "JavaScript": [
+    "calculator.js"
+  ],
+  "Python": [
+    "calculator.py"
+  ]
+}

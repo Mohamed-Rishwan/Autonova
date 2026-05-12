@@ -1,0 +1,15 @@
+{
+  "job_id": "dacbba64-e618-4a54-aeb9-f6cf8ef4f544",
+  "scanned_at": "2026-04-05T13:48:44.676804+00:00",
+  "languages": [
+    "Python"
+  ],
+  "results": {
+    "Python": {
+      "action": "generated",
+      "source": "pipreqs",
+      "dependency_count": 1,
+      "pipreqs_exit_code": 0
+    }
+  }
+}

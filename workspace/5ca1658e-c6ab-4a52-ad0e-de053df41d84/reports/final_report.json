@@ -1,0 +1,143 @@
+{
+  "job_id": "5ca1658e-c6ab-4a52-ad0e-de053df41d84",
+  "generated_at": "2026-05-09T13:16:55.992932+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 0.0,
+    "total_tests": 0,
+    "passed_tests": 0,
+    "failed_tests": 0,
+    "pass_rate": 0.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 2
+  },
+  "security_summary": {
+    "overall_risk": "unknown",
+    "issue_count": 0,
+    "summary": "Security scan could not complete due to errors. Manual review required. Batch 1 scan failed: No module named 'groq'"
+  },
+  "improvement_history": {
+    "total_iterations": 2,
+    "improvement_pct": 0.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 43.75,
+    "verdict": "not_ready",
+    "summary": "Project is not deployment-ready (score 43.8%). Critical gaps: Code Coverage, Security Issues, Test Stability. Recommended actions: increase test coverage to at least 80%; resolve critical/high security findings; fix failing tests to achieve >= 95% pass rate.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Code coverage: 0.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": false,
+        "score": 25.0,
+        "weight": 20.0,
+        "detail": "Security scan failed or returned incomplete results. Manual review required."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "No dependency manifests detected (project is self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Build check passed internally."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 5.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "No tests were executed."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 3,
+    "intents_generated": 3,
+    "behaviors_analyzed": 3,
+    "mismatches_detected": 0,
+    "mismatch_details": [
+      {
+        "function_id": "process.c::main",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "script.js::submitFeedback",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "server.java::server.main",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      }
+    ]
+  }
+}

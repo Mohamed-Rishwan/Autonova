@@ -1,0 +1,62 @@
+{
+  "job_id": "8646a1d6-f59d-4dc8-a01e-56aac8361981",
+  "generated_at": "2026-04-08T15:46:05.586350+00:00",
+  "overall_risk": "critical",
+  "summary": "Detected 4 security issue(s). Fixed 0, 4 remaining.",
+  "scanned_files": 11,
+  "issue_count": 4,
+  "fixed_count": 0,
+  "unfixed_count": 4,
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "unsafe_command",
+      "title": "Command injection via Runtime.exec with unsanitized input",
+      "explanation": "The Java server reads a line from the socket and concatenates it directly into a command string passed to Runtime.getRuntime().exec(). An attacker controlling the socket can inject additional shell commands (e.g., \"; rm -rf /\") leading to remote code execution on the host.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Validate and sanitize the received input to allow only expected characters or use a whitelist. Prefer using ProcessBuilder with a list of arguments instead of a single concatenated string, and avoid invoking a shell. If external processing is required, pass the data via stdin or a safe IPC mechanism rather than command\u2011line arguments.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    },
+    {
+      "severity": "high",
+      "category": "injection",
+      "title": "Reflected XSS via innerHTML in client script",
+      "explanation": "script.js inserts the values of the \"name\" and \"feedback\" fields directly into document.getElementById(\"output\").innerHTML without escaping. An attacker can supply a payload such as \"<script>alert(1)</script>\" which will be executed in the browser of any user viewing the page.",
+      "affected_files": [
+        "script.js"
+      ],
+      "fix_explanation": "Escape or encode user\u2011provided data before inserting it into the DOM. Use textContent or a safe templating library instead of innerHTML, or explicitly sanitize the strings with a library like DOMPurify.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    },
+    {
+      "severity": "medium",
+      "category": "misconfiguration",
+      "title": "Unauthenticated server socket exposed on all interfaces",
+      "explanation": "The Java server creates a ServerSocket on port 8080 without restricting the bind address or implementing any authentication. Any remote host can connect and send arbitrary data, which is then written to a file and executed, increasing the attack surface.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Bind the ServerSocket to localhost if external access is not required, or implement proper authentication (e.g., TLS client certificates, token validation). Additionally, limit the accepted input size and enforce validation before processing.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    },
+    {
+      "severity": "low",
+      "category": "exposure",
+      "title": "Insecure HTTP request in client script",
+      "explanation": "submitFeedback() sends feedback to \"http://localhost:8080\" using plain HTTP. Data is transmitted in clear text and vulnerable to network eavesdropping or tampering, especially if the code is later pointed to a remote server.",
+      "affected_files": [
+        "script.js"
+      ],
+      "fix_explanation": "Switch the endpoint to HTTPS and ensure a valid TLS certificate is used. Optionally enforce HSTS and validate the server's certificate.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    }
+  ]
+}

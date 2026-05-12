@@ -1,0 +1,203 @@
+{
+  "job_id": "502b7d57-a498-45a1-bf90-3a016135dbb5",
+  "generated_at": "2026-04-01T20:13:39.460767+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python"
+  ],
+  "coverage_report": {
+    "coverage": 0.0,
+    "total_tests": 0,
+    "passed_tests": 0,
+    "failed_tests": 0,
+    "pass_rate": 0.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 3
+  },
+  "security_summary": {
+    "overall_risk": "unknown",
+    "issue_count": 0,
+    "summary": "Security scan could not be completed (API rate limit or error). Results unavailable."
+  },
+  "improvement_history": {
+    "total_iterations": 3,
+    "improvement_pct": 0.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 3,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 40.0,
+    "verdict": "not_ready",
+    "summary": "Project is not deployment-ready (score 32.5%). Critical gaps: Code Coverage, Security Issues, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; resolve critical/high security findings; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": false,
+        "score": 0.0,
+        "weight": 15.0,
+        "detail": "Code coverage: 0.0%. Coverage not measured or no tests found."
+      },
+      {
+        "name": "Security Issues",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Security scan failed (API rate limit or error). Manual review required before deployment."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 100.0,
+        "weight": 10.0,
+        "detail": "1 dependencies declared across 1 language(s)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Build completed successfully."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 10.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "No tests were executed."
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "score": 50.0,
+        "weight": 5.0,
+        "detail": "No explicit config files detected."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 8,
+    "intents_generated": 8,
+    "behaviors_analyzed": 8,
+    "mismatches_detected": 0,
+    "mismatch_details": [
+      {
+        "function_id": "app_routes.py::calculate_average",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "auth_utils.py::create_session_token",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "auth_utils.py::validate_and_hash_password",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.__init__",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.close_connection",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.get_user_status",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.open_connection",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      }
+    ]
+  }
+}

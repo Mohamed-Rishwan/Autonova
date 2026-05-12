@@ -1,0 +1,9 @@
+{
+  "job_id": "b63d6f85-fcd3-4a7a-a083-ebaf71643ab6",
+  "generated_at": "2026-03-30T15:21:17.108117+00:00",
+  "overall_risk": "safe",
+  "summary": "No security issues detected in the provided calculator.py file. The code appears to be a simple arithmetic calculator with no user input or external dependencies.",
+  "scanned_files": 1,
+  "issue_count": 0,
+  "issues": []
+}

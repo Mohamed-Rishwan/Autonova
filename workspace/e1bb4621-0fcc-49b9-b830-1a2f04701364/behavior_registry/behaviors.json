@@ -1,0 +1,15 @@
+{
+  "job_id": "e1bb4621-0fcc-49b9-b830-1a2f04701364",
+  "behaviors": {
+    "hello.py::hello": {
+      "function_id": "hello.py::hello",
+      "operators": [],
+      "return_statements": [],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Empty function body"
+    }
+  }
+}

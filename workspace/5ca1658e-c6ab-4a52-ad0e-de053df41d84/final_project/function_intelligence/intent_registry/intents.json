@@ -1,0 +1,38 @@
+{
+  "job_id": "5ca1658e-c6ab-4a52-ad0e-de053df41d84",
+  "intents": {
+    "process.c::main": {
+      "function_id": "process.c::main",
+      "purpose": "Function 'main' - LLM call failed, intent unknown",
+      "inputs": "none",
+      "outputs": "int",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "script.js::submitFeedback": {
+      "function_id": "script.js::submitFeedback",
+      "purpose": "Function 'submitFeedback' - LLM call failed, intent unknown",
+      "inputs": "none",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "server.java::server.main": {
+      "function_id": "server.java::server.main",
+      "purpose": "Function 'main' - LLM call failed, intent unknown",
+      "inputs": "args",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    }
+  }
+}

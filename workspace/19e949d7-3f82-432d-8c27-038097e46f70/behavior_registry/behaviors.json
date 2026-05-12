@@ -1,0 +1,408 @@
+{
+  "job_id": "19e949d7-3f82-432d-8c27-038097e46f70",
+  "behaviors": {
+    "calculator.c::add": {
+      "function_id": "calculator.c::add",
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a + b;",
+        "return a - b;",
+        "return a * b;",
+        "return 0;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return a + b;; return a - b;; return a * b;. Control flow: if. Operators: +, -, *, ==, /. Calls: add, subtract, multiply, divide"
+    },
+    "calculator.c::subtract": {
+      "function_id": "calculator.c::subtract",
+      "operators": [
+        "-",
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a - b;",
+        "return a * b;",
+        "return 0;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "subtract",
+        "multiply",
+        "divide"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return a - b;; return a * b;; return 0;. Control flow: if. Operators: -, *, ==, /. Calls: subtract, multiply, divide"
+    },
+    "calculator.c::multiply": {
+      "function_id": "calculator.c::multiply",
+      "operators": [
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a * b;",
+        "return 0;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "multiply",
+        "divide"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return a * b;; return 0;; return a / b;. Control flow: if. Operators: *, ==, /. Calls: multiply, divide"
+    },
+    "calculator.c::divide": {
+      "function_id": "calculator.c::divide",
+      "operators": [
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return 0;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "divide"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return 0;; return a / b;. Control flow: if. Operators: ==, /. Calls: divide"
+    },
+    "Calculator.java::Calculator.add": {
+      "function_id": "Calculator.java::Calculator.add",
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a + b;",
+        "return a - b;",
+        "return a * b;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "ArithmeticException"
+      ],
+      "variables_used": [],
+      "raises": [
+        "ArithmeticException"
+      ],
+      "actual_summary": "Returns: return a + b;; return a - b;; return a * b;. Control flow: if. Operators: +, -, *, ==, /. Throws: ArithmeticException. Calls: add, subtract, multiply, divide, ArithmeticException"
+    },
+    "Calculator.java::Calculator.subtract": {
+      "function_id": "Calculator.java::Calculator.subtract",
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a + b;",
+        "return a - b;",
+        "return a * b;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "ArithmeticException"
+      ],
+      "variables_used": [],
+      "raises": [
+        "ArithmeticException"
+      ],
+      "actual_summary": "Returns: return a + b;; return a - b;; return a * b;. Control flow: if. Operators: +, -, *, ==, /. Throws: ArithmeticException. Calls: add, subtract, multiply, divide, ArithmeticException"
+    },
+    "Calculator.java::Calculator.multiply": {
+      "function_id": "Calculator.java::Calculator.multiply",
+      "operators": [
+        "-",
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a - b;",
+        "return a * b;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "subtract",
+        "multiply",
+        "divide",
+        "ArithmeticException"
+      ],
+      "variables_used": [],
+      "raises": [
+        "ArithmeticException"
+      ],
+      "actual_summary": "Returns: return a - b;; return a * b;; return a / b;. Control flow: if. Operators: -, *, ==, /. Throws: ArithmeticException. Calls: subtract, multiply, divide, ArithmeticException"
+    },
+    "Calculator.java::Calculator.divide": {
+      "function_id": "Calculator.java::Calculator.divide",
+      "operators": [
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a * b;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "multiply",
+        "divide",
+        "ArithmeticException"
+      ],
+      "variables_used": [],
+      "raises": [
+        "ArithmeticException"
+      ],
+      "actual_summary": "Returns: return a * b;; return a / b;. Control flow: if. Operators: *, ==, /. Throws: ArithmeticException. Calls: multiply, divide, ArithmeticException"
+    },
+    "calculator.js::add": {
+      "function_id": "calculator.js::add",
+      "operators": [
+        "+",
+        "-",
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a + b;",
+        "return a - b;",
+        "return a * b;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "Error"
+      ],
+      "variables_used": [
+        "exports"
+      ],
+      "raises": [
+        "Error"
+      ],
+      "actual_summary": "Returns: return a + b;; return a - b;; return a * b;. Control flow: if. Operators: +, -, *, ==, /. Throws: Error. Calls: add, subtract, multiply, divide, Error"
+    },
+    "calculator.js::subtract": {
+      "function_id": "calculator.js::subtract",
+      "operators": [
+        "-",
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a - b;",
+        "return a * b;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "subtract",
+        "multiply",
+        "divide",
+        "Error"
+      ],
+      "variables_used": [
+        "exports"
+      ],
+      "raises": [
+        "Error"
+      ],
+      "actual_summary": "Returns: return a - b;; return a * b;; return a / b;. Control flow: if. Operators: -, *, ==, /. Throws: Error. Calls: subtract, multiply, divide, Error"
+    },
+    "calculator.js::multiply": {
+      "function_id": "calculator.js::multiply",
+      "operators": [
+        "*",
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a * b;",
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "multiply",
+        "divide",
+        "Error"
+      ],
+      "variables_used": [
+        "exports"
+      ],
+      "raises": [
+        "Error"
+      ],
+      "actual_summary": "Returns: return a * b;; return a / b;. Control flow: if. Operators: *, ==, /. Throws: Error. Calls: multiply, divide, Error"
+    },
+    "calculator.js::divide": {
+      "function_id": "calculator.js::divide",
+      "operators": [
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a / b;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "divide",
+        "Error"
+      ],
+      "variables_used": [
+        "exports"
+      ],
+      "raises": [
+        "Error"
+      ],
+      "actual_summary": "Returns: return a / b;. Control flow: if. Operators: ==, /. Throws: Error. Calls: divide, Error"
+    },
+    "calculator.py::add": {
+      "function_id": "calculator.py::add",
+      "operators": [
+        "+"
+      ],
+      "return_statements": [
+        "return a + b"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "a",
+        "b"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a + b. Operators: +"
+    },
+    "calculator.py::subtract": {
+      "function_id": "calculator.py::subtract",
+      "operators": [
+        "-"
+      ],
+      "return_statements": [
+        "return a - b"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "a",
+        "b"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a - b. Operators: -"
+    },
+    "calculator.py::multiply": {
+      "function_id": "calculator.py::multiply",
+      "operators": [
+        "*"
+      ],
+      "return_statements": [
+        "return a * b"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "a",
+        "b"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a * b. Operators: *"
+    },
+    "calculator.py::divide": {
+      "function_id": "calculator.py::divide",
+      "operators": [
+        "==",
+        "/"
+      ],
+      "return_statements": [
+        "return a / b"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "ValueError"
+      ],
+      "variables_used": [
+        "ValueError",
+        "a",
+        "b"
+      ],
+      "raises": [
+        "ValueError('Cannot divide by zero')"
+      ],
+      "actual_summary": "Returns: return a / b. Control flow: if. Operators: ==, /. Raises: ValueError('Cannot divide by zero'). Calls: ValueError"
+    }
+  }
+}

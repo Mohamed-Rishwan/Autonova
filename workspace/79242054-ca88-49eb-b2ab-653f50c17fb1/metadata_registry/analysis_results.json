@@ -1,0 +1,37 @@
+{
+  "job_id": "79242054-ca88-49eb-b2ab-653f50c17fb1",
+  "languages": [
+    "Python"
+  ],
+  "function_count": 8,
+  "class_count": 1,
+  "file_count": 3,
+  "language_counts": {
+    "Python": 8
+  },
+  "complexity": {
+    "app_routes.py::calculate_average": 20,
+    "auth_utils.py::validate_and_hash_password": 13,
+    "auth_utils.py::create_session_token": 7,
+    "db_manager.py::DatabaseManager.__init__": 3,
+    "db_manager.py::DatabaseManager.open_connection": 3,
+    "db_manager.py::DatabaseManager.get_user_status": 6,
+    "db_manager.py::DatabaseManager.deactivate_user": 7,
+    "db_manager.py::DatabaseManager.close_connection": 3
+  },
+  "scan_result": {
+    "file_count": 4,
+    "languages": [
+      "Python"
+    ],
+    "dependencies": {},
+    "entry_points": [],
+    "test_directories": [],
+    "source_directories": [],
+    "config_files": [],
+    "frameworks": [],
+    "build_systems": [
+      "pip"
+    ]
+  }
+}

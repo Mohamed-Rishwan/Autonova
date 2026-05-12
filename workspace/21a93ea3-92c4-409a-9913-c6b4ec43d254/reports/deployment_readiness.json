@@ -1,0 +1,58 @@
+{
+  "job_id": "21a93ea3-92c4-409a-9913-c6b4ec43d254",
+  "generated_at": "2026-03-31T21:08:15.797768+00:00",
+  "overall_score": 68.75,
+  "verdict": "conditional",
+  "summary": "Project may be deployed with caution (score 71.2%). Address before production release: Test Stability. Review individual check details for remediation steps.",
+  "checks": [
+    {
+      "name": "Code Coverage",
+      "passed": true,
+      "score": 75.0,
+      "weight": 15.0,
+      "detail": "Code coverage: 87.6%."
+    },
+    {
+      "name": "Security Issues",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "No security issues detected."
+    },
+    {
+      "name": "Dependency Health",
+      "passed": true,
+      "score": 50.0,
+      "weight": 10.0,
+      "detail": "No dependency manifests detected (project may be self-contained)."
+    },
+    {
+      "name": "Code Quality / Build",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "Build completed successfully."
+    },
+    {
+      "name": "Documentation Completeness",
+      "passed": true,
+      "score": 75.0,
+      "weight": 10.0,
+      "detail": "Autonova-generated documentation available (project_documentation.md)."
+    },
+    {
+      "name": "Test Stability",
+      "passed": false,
+      "score": 0.0,
+      "weight": 20.0,
+      "detail": "2/13 tests passing (15.4% pass rate, 84.6% failure rate)."
+    },
+    {
+      "name": "Configuration Files",
+      "passed": true,
+      "score": 100.0,
+      "weight": 5.0,
+      "detail": "1 config file(s) found: README.md."
+    }
+  ]
+}

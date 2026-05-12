@@ -1,0 +1,13 @@
+{
+  "job_id": "cd9560ed-2adb-40d2-8610-d59cc00f57c8",
+  "generated_at": "2026-03-31T06:51:45.752702+00:00",
+  "total_mappings": 1,
+  "mappings": {
+    "calculator.js::factorial": {
+      "source_file": "calculator.js",
+      "function_name": "factorial",
+      "class_name": "",
+      "test_file": "generated.test.js"
+    }
+  }
+}

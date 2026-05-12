@@ -1,0 +1,80 @@
+{
+  "job_id": "0f78b261-4b3c-43c5-8b05-1d9945d2eb5d",
+  "comparisons": [
+    {
+      "function_id": "app_routes.py::calculate_average",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 4 failure conditions (Division by zero when empty list is provided, TypeError when non-iterable is passed in 'numbers', ValueError when non-numeric values are in the list), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "auth_utils.py::create_session_token",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (Time module unavailable, User ID conversion to string fails), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (Password fails length or digit requirement, Hashlib module unavailable), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    }
+  ],
+  "mismatch_count": 3,
+  "critical_count": 0,
+  "high_count": 3
+}

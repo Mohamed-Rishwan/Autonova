@@ -1,0 +1,3 @@
+Polyglot Reference is a self-contained collection of idiomatic algorithms and data-structure implementations in four languages—Python, Java, C, and JavaScript—intended as a side-by-side reference for polyglot developers.  
+Each language folder mirrors the same logical modules (sorting, trees, graphs, crypto, etc.) with zero external dependencies, so the code can be copied verbatim into any project or compiled/interpreted standalone.  
+Clone the repo, navigate to the language of interest, and run the individual source files directly (e.g., `python quicksort.py`, `javac QuickSort.java && java QuickSort`, `gcc -o qsort quicksort.c && ./qsort`, `node quicksort.js`).

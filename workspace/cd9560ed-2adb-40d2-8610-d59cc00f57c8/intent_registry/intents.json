@@ -1,0 +1,105 @@
+{
+  "job_id": "cd9560ed-2adb-40d2-8610-d59cc00f57c8",
+  "intents": {
+    "calculator.c::factorial": {
+      "function_id": "calculator.c::factorial",
+      "purpose": "Calculate the factorial of a given integer",
+      "inputs": "A single integer n",
+      "outputs": "The factorial of n as an integer",
+      "edge_cases": [
+        "n is 0",
+        "n is 1",
+        "n is a negative number",
+        "n is a large number that may cause overflow"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "n is a negative number",
+        "n is too large to be handled by the function"
+      ],
+      "test_focus": [
+        "Handling of edge cases",
+        "Correct calculation for small inputs",
+        "Overflow handling for large inputs"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.java::factorial": {
+      "function_id": "calculator.java::factorial",
+      "purpose": "Calculate the factorial of a given integer",
+      "inputs": "A single integer n",
+      "outputs": "The factorial of the input integer",
+      "edge_cases": [
+        "n is 0",
+        "n is 1",
+        "n is a negative number",
+        "n is a very large number"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "n is a negative number",
+        "n is not an integer",
+        "n causes an integer overflow"
+      ],
+      "test_focus": [
+        "Handling of n = 0",
+        "Handling of n = 1",
+        "Handling of large values of n",
+        "Error handling for negative n"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.js::factorial": {
+      "function_id": "calculator.js::factorial",
+      "purpose": "Calculate the factorial of a given number",
+      "inputs": "A single integer n",
+      "outputs": "The factorial of n as an integer",
+      "edge_cases": [
+        "n is 0",
+        "n is 1",
+        "n is a negative number",
+        "n is a non-integer"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "n is a non-numeric value",
+        "n is a very large number causing overflow"
+      ],
+      "test_focus": [
+        "Valid input with n > 1",
+        "Input with n = 0",
+        "Input with n = 1",
+        "Input with negative n",
+        "Input with non-integer n",
+        "Input with non-numeric n"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.py::factorial": {
+      "function_id": "calculator.py::factorial",
+      "purpose": "Calculate the factorial of a given number",
+      "inputs": "An integer n",
+      "outputs": "The factorial of n as an integer",
+      "edge_cases": [
+        "n is 0",
+        "n is 1",
+        "n is a negative number",
+        "n is a non-integer"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "n is a negative number",
+        "n is a non-integer",
+        "n exceeds the maximum limit for factorial calculation"
+      ],
+      "test_focus": [
+        "Valid input with n = 0",
+        "Valid input with n = 1",
+        "Valid input with n > 1",
+        "Invalid input with n < 0",
+        "Invalid input with non-integer n"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    }
+  }
+}

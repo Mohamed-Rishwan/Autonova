@@ -1,0 +1,5 @@
+{
+  "process.c::main": "/*\n * main - Program entry point.\n *\n * @return: int - Program exit status.\n * @exception: None.\n *\n * Example usage:\n *   int main() { ... }\n */",
+  "script.js::submitFeedback": "/**\n * Submits user feedback to the server and displays it on the page.\n *\n * @param {none}\n * @returns {void}\n * @throws {Error} If the fetch request fails.\n * @throws {TypeError} If the response from the server is not JSON.\n *\n * @example\n * submitFeedback();\n */",
+  "server.java::server.main": "/**\n * The main entry point of the server application.\n * Starts a server, accepts a socket connection, reads input, writes to a file,\n * and executes external scripts for sentiment analysis and processing.\n *\n * @param args Command-line arguments (not used)\n * @return No return value\n * @throws Exception If any error occurs during server execution\n *\n * <p>Usage example:</p>\n * <pre>\n * java server\n * </pre>\n */"
+}

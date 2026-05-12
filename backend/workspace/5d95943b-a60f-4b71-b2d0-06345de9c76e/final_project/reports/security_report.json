@@ -1,0 +1,50 @@
+{
+  "job_id": "5d95943b-a60f-4b71-b2d0-06345de9c76e",
+  "generated_at": "2026-03-07T01:00:57.983250+00:00",
+  "overall_risk": "medium",
+  "summary": "The code has some security issues, including hardcoded secrets, unvalidated user input, and insecure file paths. These issues should be addressed to ensure the security of the application.",
+  "scanned_files": 4,
+  "issue_count": 4,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded SECRET_KEY",
+      "explanation": "The SECRET_KEY is hardcoded in the app.py file. This key should be kept secret and not committed to version control. Consider using environment variables to store sensitive data.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Use environment variables to store the SECRET_KEY. For example, you can set an environment variable in your operating system and then access it in your code using os.environ['SECRET_KEY']"
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated user input",
+      "explanation": "The date field in the BookAppointmentForm is not validated. This could lead to potential security issues if the input is not properly sanitized.",
+      "affected_files": [
+        "forms.py"
+      ],
+      "recommendation": "Add validation to the date field to ensure it is in the correct format. For example, you can use a DateTimeField with a specific format."
+    },
+    {
+      "severity": "low",
+      "category": "misconfiguration",
+      "title": "DEBUG mode enabled",
+      "explanation": "The app is running in DEBUG mode. This should be disabled in production to prevent sensitive information from being exposed in error messages.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Set DEBUG to False in production. For example, you can use a configuration file or environment variables to set the DEBUG mode."
+    },
+    {
+      "severity": "medium",
+      "category": "insecure_file",
+      "title": "Insecure file path",
+      "explanation": "The database file path is hardcoded and may be vulnerable to path traversal attacks.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Use a secure way to store the database file, such as using a relative path or a secure environment variable."
+    }
+  ]
+}

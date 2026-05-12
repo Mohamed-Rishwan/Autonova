@@ -1,0 +1,3 @@
+A zero-dependency Python library that exposes a single, self-contained module exposing core utilities for everyday scripting tasks—file handling, data validation, and lightweight serialization—without importing anything beyond the standard library.  
+The package is delivered as a flat source tree (`src/<module>.py`) and installs through pip in editable mode; no build step or virtual-environment tooling is required.  
+Clone the repo, run `pip install -e .`, and import the module to start using its functions immediately; unit tests live in `tests/` and are executed with `python -m unittest`.

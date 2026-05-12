@@ -1,0 +1,83 @@
+[
+  {
+    "function_id": "calculator.js::add",
+    "file_path": "calculator.js",
+    "language": "JavaScript",
+    "name": "add",
+    "class_name": "",
+    "line_start": 1,
+    "line_end": 4,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "function add(a, b) { return a + b; }\nfunction subtract(a, b) { return a - b; }\nfunction multiply(a, b) { return a * b; }\nmodule.exports = { add, subtract, multiply };"
+  },
+  {
+    "function_id": "calculator.js::subtract",
+    "file_path": "calculator.js",
+    "language": "JavaScript",
+    "name": "subtract",
+    "class_name": "",
+    "line_start": 2,
+    "line_end": 4,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "function subtract(a, b) { return a - b; }\nfunction multiply(a, b) { return a * b; }\nmodule.exports = { add, subtract, multiply };"
+  },
+  {
+    "function_id": "calculator.js::multiply",
+    "file_path": "calculator.js",
+    "language": "JavaScript",
+    "name": "multiply",
+    "class_name": "",
+    "line_start": 3,
+    "line_end": 4,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "function multiply(a, b) { return a * b; }\nmodule.exports = { add, subtract, multiply };"
+  }
+]

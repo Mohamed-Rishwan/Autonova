@@ -1,0 +1,97 @@
+{
+  "job_id": "b3be2336-04a7-4ee5-8368-1d90f5081ff1",
+  "intents": {
+    "process.c::main": {
+      "function_id": "process.c::main",
+      "purpose": "Read user input from console and print it back",
+      "inputs": "String input from console (up to 49 characters before buffer overflow)",
+      "outputs": "Echoes the input string to console",
+      "edge_cases": [
+        "Input exactly 50 characters long (buffer overflow occurs)",
+        "Empty input string",
+        "Input containing special characters (%, \\, etc.)",
+        "Very long input exceeding buffer size"
+      ],
+      "side_effects": [
+        "Buffer overflow vulnerability due to unsafe gets() usage",
+        "Potential format string vulnerability in printf()",
+        "Undefined behavior on input overflow"
+      ],
+      "failure_conditions": [
+        "Input exceeding 50 characters (stack corruption)",
+        "Input containing format specifiers (%s, %d) causing printf() errors",
+        "NULL input (though unlikely in console scenarios)"
+      ],
+      "test_focus": [
+        "Buffer overflow scenarios",
+        "Format string injection attempts",
+        "Maximum input length handling",
+        "Special character handling in output",
+        "Empty input case"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "script.js::submitFeedback": {
+      "function_id": "script.js::submitFeedback",
+      "purpose": "Collect user feedback from form inputs, display it on the page, and send it to a server via HTTP POST",
+      "inputs": "HTML form elements with IDs 'name' and 'feedback' containing user input",
+      "outputs": "Updates DOM element with ID 'output' to display submitted feedback, sends JSON data to server at http://localhost:8080",
+      "edge_cases": [
+        "Missing DOM elements (name/feedback/output fields not found)",
+        "Empty input fields",
+        "Server unavailable or returns error",
+        "Browser fetch API not supported"
+      ],
+      "side_effects": [
+        "Modifies DOM content (output element)",
+        "Makes network request to external server"
+      ],
+      "failure_conditions": [
+        "Network request fails (server down, CORS issues)",
+        "Invalid JSON serialization",
+        "DOM elements not found in document"
+      ],
+      "test_focus": [
+        "DOM element value extraction",
+        "Correct JSON payload formatting",
+        "Network request parameters",
+        "Error handling for failed fetch",
+        "DOM update verification"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "server.java::server.main": {
+      "function_id": "server.java::server.main",
+      "purpose": "Starts a TCP server that listens on port 8080, accepts client connections, reads input, appends it to a file, and executes an external Python script.",
+      "inputs": "Command-line arguments (not used in code), client socket input stream data (text to be written to file), and system environment for Python execution.",
+      "outputs": "None (explicit return), but writes client input to 'data.txt' and triggers external Python process.",
+      "edge_cases": [
+        "No client connects (server waits indefinitely)",
+        "Port 8080 already in use",
+        "Python interpreter not installed or script path incorrect",
+        "Client sends null/empty input",
+        "File write permissions denied for 'data.txt'"
+      ],
+      "side_effects": [
+        "File I/O (appends to 'data.txt')",
+        "Network socket creation and binding",
+        "External process execution (Python script)"
+      ],
+      "failure_conditions": [
+        "Port 8080 unavailable",
+        "File system write failure",
+        "Python execution failure",
+        "Socket connection errors",
+        "Invalid client input format"
+      ],
+      "test_focus": [
+        "Server startup/shutdown behavior",
+        "File append operation reliability",
+        "Python script execution validation",
+        "Socket connection handling",
+        "Error recovery from failed operations"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+Polyglot-Playground is a self-contained reference collection of small, idiomatic programs—Python, Java, C, and JavaScript—that solve the same task side-by-side.  
+Each language folder holds a single source file with no external imports, letting you compare syntax, memory handling, and performance without build tools or package managers.  
+Clone the repo, navigate to the language of interest, and run the file directly (`python3 demo.py`, `javac Demo.java && java Demo`, `gcc demo.c && ./a.out`, or `node demo.js`).

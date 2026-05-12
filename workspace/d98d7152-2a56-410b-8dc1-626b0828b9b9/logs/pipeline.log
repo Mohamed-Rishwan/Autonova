@@ -1,0 +1,93 @@
+[11:24:06 UTC] [UPLOAD] 1 files received (0 skipped), ingestion queued.
+[11:24:06 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[11:24:06 UTC] [INGESTION] Copying folder files to workspace...
+[11:24:06 UTC] [INGESTION] Folder ingestion complete: 0 files copied.
+[11:24:06 UTC] [INGESTION] Workspace ready - 0 files in input_project/
+[11:24:06 UTC] [INGESTION] Languages detected: []
+[11:24:06 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[11:24:06 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[11:24:06 UTC] [ANALYSIS] Languages detected: none
+[11:24:06 UTC] [ANALYSIS] Extracted 0 functions and 0 classes from 0 files
+[11:24:06 UTC] [ANALYSIS] Running static analysis...
+[11:24:06 UTC] [ANALYSIS] Static analysis complete - 0 files, 0 frameworks, 0 build systems
+[11:24:06 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[11:24:06 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[11:24:06 UTC] [INTENT] Phase 3 - Intent Generation started...
+[11:24:07 UTC] [INTENT] No functions found in registry. Skipping intent generation.
+[11:24:07 UTC] [INTENT] Phase 3 complete. Generated 0 intents. Saved to intent_registry/intents.json
+[11:24:07 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[11:24:07 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[11:24:07 UTC] [BEHAVIOR] No functions in registry. Skipping behavior extraction.
+[11:24:07 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 0 functions. Saved to behavior_registry/behaviors.json
+[11:24:07 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[11:24:07 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[11:24:07 UTC] [COMPARE] Comparing 0 functions (intents: 0, behaviors: 0)
+[11:24:07 UTC] [COMPARE] Phase 5 complete. Compared 0 functions. Mismatches: 0 (critical: 0, high: 0). Saved to mismatch_registry/mismatches.json
+[11:24:07 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[11:24:07 UTC] [TESTGEN] Test generation started (model: gemini-2.5-flash)...
+[11:24:07 UTC] [TESTGEN] Languages to test: ['Python']
+[11:24:07 UTC] [TESTGEN] No function registry found -- using whole-file fallback.
+[11:24:07 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[11:24:07 UTC] [RUNNER] Test execution started...
+[11:24:07 UTC] [RUNNER] No tool profile. Using defaults.
+[11:24:07 UTC] [RUNNER] Language: Python | Framework: pytest
+[11:24:07 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[11:24:07 UTC] [RUNNER] [Python] Running tests...
+[11:24:09 UTC] [RUNNER] [Python] passed=0, failed=0, cov=0.0%
+[11:24:09 UTC] [RUNNER] === Python ===
+[11:24:09 UTC] [RUNNER] no tests ran in 0.07s
+[11:24:09 UTC] [RUNNER] /usr/local/lib/python3.12/site-packages/coverage/control.py:958: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.13.4/messages.html#warning-no-data-collected
+[11:24:09 UTC] [RUNNER]   self._warn("No data was collected.", slug="no-data-collected")
+[11:24:09 UTC] [RUNNER] Results: passed=0, failed=0, total=0, coverage=0.0%, pass_rate=0.0%, failure_rate=0.0%, build=OK
+[11:24:09 UTC] [RUNNER] Saved: test_report.json
+[11:24:09 UTC] [RUNNER] Saved: coverage_report.json
+[11:24:09 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=0.0% > 5.0%). Entering improvement loop.
+[11:24:09 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[11:24:09 UTC] [IMPROVE] Improvement loop started (max 10 iterations).
+[11:24:09 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[11:24:09 UTC] [IMPROVE] Languages to improve: ['Python']
+[11:24:09 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[11:24:11 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[11:24:11 UTC] [IMPROVE] i1: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[11:24:11 UTC] [IMPROVE] No tests found/executed (streak=1/2).
+[11:24:11 UTC] [IMPROVE] No changes across all languages (streak=1/3).
+[11:24:11 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[11:24:13 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[11:24:13 UTC] [IMPROVE] i2: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[11:24:13 UTC] [IMPROVE] No tests found/executed (streak=2/2).
+[11:24:13 UTC] [IMPROVE] 2 consecutive zero-test iterations. Stopping.
+[11:24:13 UTC] [IMPROVE] Final: coverage=0.0%, pass_rate=0.0%, improvement=0.0%
+[11:24:13 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[11:24:13 UTC] [SEC] Security analysis started (Groq LLM)...
+[11:24:13 UTC] [SEC] No source files to scan. Creating empty report.
+[11:24:13 UTC] [SEC] Report saved: security_report.json
+[11:24:13 UTC] [DEPLOY] Deployment readiness evaluation started...
+[11:24:13 UTC] [DEPLOY] Score: 37.5% -- NOT_READY
+[11:24:13 UTC] [DEPLOY]   [FAIL] Code Coverage (15%): 0/100 -- Code coverage: 0.0%. Coverage not measured or no tests found.
+[11:24:13 UTC] [DEPLOY]   [PASS] Security Issues (20%): 50/100 -- Security scan not performed or result unknown.
+[11:24:13 UTC] [DEPLOY]   [PASS] Dependency Health (10%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[11:24:13 UTC] [DEPLOY]   [PASS] Code Quality / Build (20%): 100/100 -- Build completed successfully.
+[11:24:13 UTC] [DEPLOY]   [FAIL] Documentation Completeness (10%): 0/100 -- No README or documentation directory found.
+[11:24:13 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- No tests were executed.
+[11:24:13 UTC] [DEPLOY]   [PASS] Configuration Files (5%): 50/100 -- No explicit config files detected.
+[11:24:13 UTC] [DEPLOY] Project is not deployment-ready (score 37.5%). Critical gaps: Code Coverage, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.
+[11:24:13 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[11:24:13 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[11:24:13 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[11:24:13 UTC] [DOCS] 0/0 functions need documentation.
+[11:24:13 UTC] [RATE] Est 590 tokens (in~90, out~500). Window: 0/12000
+[11:24:17 UTC] [RATE] Actual tokens: 181. Window: 181/12000
+[11:24:17 UTC] [DOCS] Project summary generated (181 tokens).
+[11:24:17 UTC] [DOCS] Test documentation generated (0 test files documented).
+[11:24:17 UTC] [DOCS] Iteration summary generated (2 iterations).
+[11:24:17 UTC] [DOCS] Documentation generation complete. 0 functions, 0 modules documented.
+[11:24:17 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[11:24:17 UTC] [REPORT] Final report generation started...
+[11:24:17 UTC] [REPORT] Final project assembled: final_project/
+[11:24:17 UTC] [REPORT] final_report.json generated.
+[11:24:23 UTC] [REPORT] PDF report generated: final_report.pdf
+[11:24:23 UTC] [REPORT] Handoff -> Phase 13 (Artifact Packaging)
+[11:24:23 UTC] [PACKAGE] Artifact packaging started...
+[11:24:23 UTC] [PACKAGE] Staged 26 files across 8 directories.
+[11:24:23 UTC] [PACKAGE] autonova_output.zip created (19.7 KB)
+[11:24:23 UTC] [PACKAGE] Job COMPLETED. Download autonova_output.zip ready.

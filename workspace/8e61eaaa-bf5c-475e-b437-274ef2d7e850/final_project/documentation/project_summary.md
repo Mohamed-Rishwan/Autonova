@@ -1,0 +1,3 @@
+A zero-dependency Python library that exposes a single, self-contained module for common data transformations (e.g., CSV ↔ JSON, base85 helpers, ISO date parsing).  
+The entire package is one file, installable with `pip install .`, so it drops into any Python ≥3.7 runtime without extra downloads.  
+Clone the repo, run the tests with `python -m unittest discover`, then `import <module>` and call the exposed functions directly—no build step or virtual-env required.

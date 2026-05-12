@@ -1,0 +1,154 @@
+{
+  "job_id": "eb59c942-3237-4a08-b045-2951248f3b30",
+  "generated_at": "2026-05-12T07:24:19.945142+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 75.0,
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "pass_rate": 100.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 3
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 3,
+    "summary": "Detected 3 security issue(s). Fixed 3, 0 remaining."
+  },
+  "improvement_history": {
+    "total_iterations": 3,
+    "improvement_pct": 65.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "coverage": 75.0,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 65.0
+      },
+      {
+        "iteration": 3,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "coverage": 75.0,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 65.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 93.75,
+    "verdict": "ready",
+    "summary": "Project is deployment-ready with a readiness score of 93.8%. All major quality gates have been passed.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Code coverage: 75.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "All 3 security issue(s) were auto-fixed."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "No dependency manifests detected (project is self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 75.0,
+        "weight": 20.0,
+        "detail": "Minor build warnings detected; tests executed successfully."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 5.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "5/5 tests passing (100.0% pass rate, 0.0% failure rate)."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 3,
+    "intents_generated": 3,
+    "behaviors_analyzed": 3,
+    "mismatches_detected": 3,
+    "mismatch_details": [
+      {
+        "function_id": "process.c::main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Input string length > 49 characters (stack corruption), Input containing format specifiers (e.g., %x, %s) causing undefined behavior, NULL input or invalid memory access), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "script.js::submitFeedback",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (Server returns non-2xx HTTP status code, Fetch request times out, Invalid JSON in response), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "server.java::server.main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 5 failure conditions (Port binding failure (java.net.BindException), File write permissions denied, Python interpreter not installed or path not found), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "job_id": "f1817a31-c9c3-4937-b808-2d9d759b493a",
+  "generated_at": "2026-03-07T00:35:48.900644+00:00",
+  "overall_risk": "unknown",
+  "summary": "Security scan failed: No module named 'groq'",
+  "scanned_files": 3,
+  "issue_count": 0,
+  "issues": []
+}

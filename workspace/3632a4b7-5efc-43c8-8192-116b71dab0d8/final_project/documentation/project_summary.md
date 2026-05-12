@@ -1,0 +1,3 @@
+# Project Overview
+
+A minimal, dependency-free C library providing lightweight, high-performance implementations of common data structures and algorithms. The codebase is header-only and self-contained—drop the files into any project and compile with your existing toolchain. No build scripts, package managers, or configuration steps are required; just include the relevant headers and call the functions.

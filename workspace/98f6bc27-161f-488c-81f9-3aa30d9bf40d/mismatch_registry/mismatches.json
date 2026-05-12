@@ -1,0 +1,80 @@
+{
+  "job_id": "98f6bc27-161f-488c-81f9-3aa30d9bf40d",
+  "comparisons": [
+    {
+      "function_id": "app_routes.py::calculate_average",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 4 failure conditions (Request does not contain valid JSON, Input list contains non-numeric elements, Input list is empty), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "auth_utils.py::create_session_token",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (User ID conversion to string fails, Time module unavailable, Token format parsing errors), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (Password fails length or digit requirements, Hashlib module unavailable, Non-string input passed to hash function), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (Invalid usage patterns after initialization, Memory constraints exhaustion), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_validation",
+      "severity": "medium",
+      "explanation": "Intent lists 2 edge cases (Calling when connection is already closed, Multiple simultaneous close attempts), but the implementation has no conditional checks (no if/assert).",
+      "suggested_fix": "Add input validation or guard clauses to handle the documented edge cases."
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 1 failure conditions (KeyError when username doesn't exist in users dictionary), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (KeyError when username doesn't exist in users dictionary, Connection not open when called), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_validation",
+      "severity": "medium",
+      "explanation": "Intent lists 2 edge cases (Calling when connection is already open, Multiple simultaneous connection attempts), but the implementation has no conditional checks (no if/assert).",
+      "suggested_fix": "Add input validation or guard clauses to handle the documented edge cases."
+    }
+  ],
+  "mismatch_count": 8,
+  "critical_count": 0,
+  "high_count": 6
+}

@@ -1,0 +1,9 @@
+{
+  "job_id": "19e949d7-3f82-432d-8c27-038097e46f70",
+  "generated_at": "2026-03-30T19:24:06.494262+00:00",
+  "overall_risk": "safe",
+  "summary": "No security issues detected. The provided code is a simple calculator with unit tests and does not contain any known security vulnerabilities.",
+  "scanned_files": 2,
+  "issue_count": 0,
+  "issues": []
+}

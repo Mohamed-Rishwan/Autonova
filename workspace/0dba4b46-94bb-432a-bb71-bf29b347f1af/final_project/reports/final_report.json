@@ -1,0 +1,203 @@
+{
+  "job_id": "0dba4b46-94bb-432a-bb71-bf29b347f1af",
+  "generated_at": "2026-04-02T08:26:27.080786+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python"
+  ],
+  "coverage_report": {
+    "coverage": 68.0,
+    "total_tests": 9,
+    "passed_tests": 9,
+    "failed_tests": 0,
+    "pass_rate": 100.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 3
+  },
+  "security_summary": {
+    "overall_risk": "medium",
+    "issue_count": 4,
+    "summary": "The code has some security vulnerabilities, including insecure password hashing and unvalidated input. It's recommended to address these issues to improve the security of the application."
+  },
+  "improvement_history": {
+    "total_iterations": 3,
+    "improvement_pct": 0.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "coverage": 68.0,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "coverage": 68.0,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 3,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "coverage": 68.0,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 72.5,
+    "verdict": "conditional",
+    "summary": "Project may be deployed with caution (score 65.0%). Address before production release: Code Coverage, Security Issues, Documentation Completeness. Review individual check details for remediation steps.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": false,
+        "score": 50.0,
+        "weight": 15.0,
+        "detail": "Code coverage: 68.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": false,
+        "score": 50.0,
+        "weight": 20.0,
+        "detail": "1 high-severity issue(s) -- review before deploying."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 50.0,
+        "weight": 10.0,
+        "detail": "No dependency manifests detected (project may be self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Build completed successfully."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 10.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "9/9 tests passing (100.0% pass rate, 0.0% failure rate)."
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "score": 50.0,
+        "weight": 5.0,
+        "detail": "No explicit config files detected."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 8,
+    "intents_generated": 8,
+    "behaviors_analyzed": 8,
+    "mismatches_detected": 0,
+    "mismatch_details": [
+      {
+        "function_id": "app_routes.py::calculate_average",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "auth_utils.py::create_session_token",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "auth_utils.py::validate_and_hash_password",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.__init__",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.close_connection",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.get_user_status",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.open_connection",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      }
+    ]
+  }
+}

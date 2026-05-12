@@ -1,0 +1,60 @@
+{
+  "job_id": "98f133f4-9232-4f56-9e16-cbde84752894",
+  "generated_at": "2026-04-02T14:07:25.805908+00:00",
+  "overall_risk": "medium",
+  "summary": "Detected 4 security issue(s). Fixed 2, 2 remaining.",
+  "scanned_files": 4,
+  "issue_count": 4,
+  "fixed_count": 2,
+  "unfixed_count": 2,
+  "issues": [
+    {
+      "severity": "medium",
+      "category": "insecure_cryptography",
+      "title": "SHA-256 for passwords",
+      "explanation": "Using SHA-256 for password hashing is insecure. Consider using a library like bcrypt or scrypt that provides a secure way to hash and verify passwords.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a secure password hashing library like bcrypt. Example: `import bcrypt; hashed_password = bcrypt.hashpw(password.encode(), bcrypt.gensalt())`",
+      "fixed": true,
+      "fix_description": "Use a secure password hashing library like bcrypt. Example: `import bcrypt; hashed_password = bcrypt.hashpw(password.encode(), bcrypt.gensalt())`"
+    },
+    {
+      "severity": "low",
+      "category": "other",
+      "title": "Missing input validation",
+      "explanation": "The `create_session_token` function does not validate its input. This could lead to potential security issues if the input is not properly sanitized.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Add input validation to the `create_session_token` function to ensure that the input is valid and properly sanitized.",
+      "fixed": false,
+      "fix_description": "Could not auto-fix: Add input validation to the `create_session_token` function to ensure that the input is valid and properly sanitized."
+    },
+    {
+      "severity": "medium",
+      "category": "insecure_file",
+      "title": "Hardcoded database URI",
+      "explanation": "The database URI is hardcoded in the `app_routes.py` file. This could be a security risk if the URI contains sensitive information.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Consider using environment variables or a secure configuration file to store sensitive information like the database URI.",
+      "fixed": false,
+      "fix_description": "Could not auto-fix: Consider using environment variables or a secure configuration file to store sensitive information like the database URI."
+    },
+    {
+      "severity": "low",
+      "category": "other",
+      "title": "Missing error handling",
+      "explanation": "The `db_manager.py` file does not handle errors properly. This could lead to potential security issues if errors are not properly handled.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Add proper error handling to the `db_manager.py` file to ensure that errors are properly handled and do not reveal sensitive information.",
+      "fixed": true,
+      "fix_description": "Add proper error handling to the `db_manager.py` file to ensure that errors are properly handled and do not reveal sensitive information."
+    }
+  ]
+}

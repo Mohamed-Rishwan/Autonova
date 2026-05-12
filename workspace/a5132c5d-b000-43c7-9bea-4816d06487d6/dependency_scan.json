@@ -1,0 +1,16 @@
+{
+  "job_id": "a5132c5d-b000-43c7-9bea-4816d06487d6",
+  "scanned_at": "2026-04-08T04:58:32.930499+00:00",
+  "languages": [
+    "C"
+  ],
+  "results": {
+    "C": {
+      "action": "ready",
+      "source": "gcc",
+      "source_files": 3,
+      "header_files": 0,
+      "install_command": "# No dependency install needed for C"
+    }
+  }
+}

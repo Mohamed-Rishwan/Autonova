@@ -1,0 +1,72 @@
+{
+  "job_id": "ddc4e120-2be0-4e24-a80b-c29e13a5bed4",
+  "generated_at": "2026-04-04T10:32:31.294017+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 5 security issue(s). Fixed 5, 0 remaining.",
+  "scanned_files": 5,
+  "issue_count": 5,
+  "fixed_count": 5,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "injection",
+      "title": "SQL injection via unsanitized table name and data in insert_data",
+      "explanation": "The insert_data method builds SQL statements using f-strings with the caller\u2011provided table_name and data values. An attacker can supply a crafted table name (e.g., \"users; DROP TABLE users--\") or data containing quotes to inject arbitrary SQL, leading to data theft, modification, or loss.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Validate and whitelist table_name, and use parameterized queries for values. Example:\n```\nallowed_tables = {\"users\", \"settings\"}\nif table_name not in allowed_tables:\n    raise ValueError(\"Invalid table name\")\nself.cursor.execute(f\"CREATE TABLE IF NOT EXISTS {table_name} (key TEXT, value TEXT)\")\nself.cursor.execute(f\"INSERT INTO {table_name} (key, value) VALUES (?, ?)\", (data['key'], data['value']))\n```",
+      "fixed": true,
+      "fix_description": "Validate and whitelist table_name, and use parameterized queries for values. Example:\n```\nallowed_tables = {\"users\", \"settings\"}\nif table_name not in allowed_tables:\n    raise ValueError(\"Invalid table name\")\nself.cursor.execute(f\"CREATE TABLE IF NOT EXISTS {table_name} (key TEXT, value TEXT)\")\nself.cursor.execute(f\"INSERT INTO {table_name} (key, value) VALUES (?, ?)\", (data['key'], data['value']))\n```"
+    },
+    {
+      "severity": "medium",
+      "category": "authentication",
+      "title": "Weak password hashing without salt or key stretching",
+      "explanation": "validate_and_hash_password hashes passwords with a single SHA\u2011256 call and no salt. This makes stored passwords vulnerable to rainbow\u2011table and brute\u2011force attacks.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a dedicated password\u2011hashing library such as bcrypt, Argon2, or PBKDF2 with a per\u2011password salt. Example with werkzeug:\n```\nfrom werkzeug.security import generate_password_hash\nhashed = generate_password_hash(password, method='pbkdf2:sha256', salt_length=16)\n```",
+      "fixed": true,
+      "fix_description": "Use a dedicated password\u2011hashing library such as bcrypt, Argon2, or PBKDF2 with a per\u2011password salt. Example with werkzeug:\n```\nfrom werkzeug.security import generate_password_hash\nhashed = generate_password_hash(password, method='pbkdf2:sha256', salt_length=16)\n```"
+    },
+    {
+      "severity": "medium",
+      "category": "authentication",
+      "title": "Predictable session tokens generated from user_id and timestamp",
+      "explanation": "create_session_token creates tokens like \"SESSION_123_1700000000\" which are deterministic and can be guessed or forged, enabling session hijacking.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Generate tokens using a cryptographically secure random source and store them server\u2011side. Example:\n```\nimport secrets\ntoken = f\"SESSION_{secrets.token_urlsafe(32)}\"\n```",
+      "fixed": true,
+      "fix_description": "Generate tokens using a cryptographically secure random source and store them server\u2011side. Example:\n```\nimport secrets\ntoken = f\"SESSION_{secrets.token_urlsafe(32)}\"\n```"
+    },
+    {
+      "severity": "low",
+      "category": "exposure",
+      "title": "Unauthenticated access to average calculation endpoint",
+      "explanation": "The /api/v1/math/average route does not enforce any authentication or authorization, allowing any client to invoke it, which may be undesirable in a protected API.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Protect the route with authentication (e.g., JWT, session) and check permissions before processing the request.",
+      "fixed": true,
+      "fix_description": "Protect the route with authentication (e.g., JWT, session) and check permissions before processing the request."
+    },
+    {
+      "severity": "low",
+      "category": "unsafe_input",
+      "title": "ZeroDivisionError on empty numbers list",
+      "explanation": "If the client sends an empty \"numbers\" array, the code divides by len(numbers) == 0, raising an unhandled ZeroDivisionError and returning a 500 error.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Validate that the list is non\u2011empty before computing the average and return a clear error message.\n```\nif not numbers:\n    return jsonify({\"error\": \"Numbers list must not be empty\"}), 400\n```",
+      "fixed": true,
+      "fix_description": "Validate that the list is non\u2011empty before computing the average and return a clear error message.\n```\nif not numbers:\n    return jsonify({\"error\": \"Numbers list must not be empty\"}), 400\n```"
+    }
+  ]
+}

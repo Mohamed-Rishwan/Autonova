@@ -1,0 +1,278 @@
+{
+  "job_id": "df55ece7-d384-4b60-a0df-94588c99216d",
+  "generated_at": "2026-03-30T19:41:15.108735+00:00",
+  "input_type": "zip",
+  "input_name": "calc.zip",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 0.0,
+    "total_tests": 50,
+    "passed_tests": 44,
+    "failed_tests": 6,
+    "pass_rate": 88.0,
+    "failure_rate": 12.0
+  },
+  "failure_analysis": {
+    "failure_rate": 12.0,
+    "failed_tests": 6,
+    "iterations_run": 3
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 0,
+    "summary": "Batch 1 scan failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99165, Requested 1735. Please try again in 12m57.599999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  "improvement_history": {
+    "total_iterations": 3,
+    "improvement_pct": 0.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 44,
+        "failed": 6,
+        "total": 50,
+        "coverage": 0.0,
+        "pass_rate": 88.0,
+        "failure_rate": 12.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 44,
+        "failed": 6,
+        "total": 50,
+        "coverage": 0.0,
+        "pass_rate": 88.0,
+        "failure_rate": 12.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 3,
+        "passed": 44,
+        "failed": 6,
+        "total": 50,
+        "coverage": 0.0,
+        "pass_rate": 88.0,
+        "failure_rate": 12.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 42.5,
+    "verdict": "not_ready",
+    "summary": "Project is not deployment-ready (score 42.5%). Critical gaps: Code Coverage, Code Quality / Build, Documentation Completeness. Recommended actions: increase test coverage to at least 80%; fix build failures and ensure clean compilation; add a README with setup and usage instructions.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": false,
+        "score": 0.0,
+        "weight": 15.0,
+        "detail": "Code coverage: 0.0%. Coverage not measured or no tests found."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "No security issues detected."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 50.0,
+        "weight": 10.0,
+        "detail": "No dependency manifests detected (project may be self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Build failed or was not executed."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": false,
+        "score": 0.0,
+        "weight": 10.0,
+        "detail": "No README or documentation directory found."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 75.0,
+        "weight": 20.0,
+        "detail": "44/50 tests passing (88.0% pass rate, 12.0% failure rate)."
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "score": 50.0,
+        "weight": 5.0,
+        "detail": "No explicit config files detected."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 16,
+    "intents_generated": 16,
+    "behaviors_analyzed": 16,
+    "mismatches_detected": 7,
+    "mismatch_details": [
+      {
+        "function_id": "Calculator.java::Calculator.add",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "Calculator.java::Calculator.divide",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "Calculator.java::Calculator.multiply",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "Calculator.java::Calculator.subtract",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "calculator.c::add",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 1 failure conditions (Integer overflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.c::divide",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 1 failure conditions (Dividing by zero), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.c::multiply",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 1 failure conditions (Integer overflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.c::subtract",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 1 failure conditions (Integer overflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.js::add",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "calculator.js::divide",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "calculator.js::multiply",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "calculator.js::subtract",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "calculator.py::add",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Non-numeric input, Overflow error), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.py::divide",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "calculator.py::multiply",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Non-numeric input, Overflow error), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.py::subtract",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Non-numeric input, Overflow error, Underflow error), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

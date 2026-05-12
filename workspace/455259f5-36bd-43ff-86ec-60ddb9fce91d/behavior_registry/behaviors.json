@@ -1,0 +1,239 @@
+{
+  "job_id": "455259f5-36bd-43ff-86ec-60ddb9fce91d",
+  "behaviors": {
+    "calculator.c::add": {
+      "function_id": "calculator.c::add",
+      "operators": [
+        "+",
+        "-",
+        "*"
+      ],
+      "return_statements": [
+        "return a + b;",
+        "return a - b;",
+        "return a * b;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "add",
+        "subtract",
+        "multiply"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return a + b;; return a - b;; return a * b;. Operators: +, -, *. Calls: add, subtract, multiply"
+    },
+    "calculator.c::subtract": {
+      "function_id": "calculator.c::subtract",
+      "operators": [
+        "-",
+        "*"
+      ],
+      "return_statements": [
+        "return a - b;",
+        "return a * b;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "subtract",
+        "multiply"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return a - b;; return a * b;. Operators: -, *. Calls: subtract, multiply"
+    },
+    "calculator.c::multiply": {
+      "function_id": "calculator.c::multiply",
+      "operators": [
+        "*"
+      ],
+      "return_statements": [
+        "return a * b;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "multiply"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return a * b;. Operators: *. Calls: multiply"
+    },
+    "Calculator.java::Calculator.add": {
+      "function_id": "Calculator.java::Calculator.add",
+      "operators": [
+        "+",
+        "-",
+        "*"
+      ],
+      "return_statements": [
+        "return a + b;",
+        "return a - b;",
+        "return a * b;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "add",
+        "subtract",
+        "multiply"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return a + b;; return a - b;; return a * b;. Operators: +, -, *. Calls: add, subtract, multiply"
+    },
+    "Calculator.java::Calculator.subtract": {
+      "function_id": "Calculator.java::Calculator.subtract",
+      "operators": [
+        "+",
+        "-",
+        "*"
+      ],
+      "return_statements": [
+        "return a + b;",
+        "return a - b;",
+        "return a * b;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "add",
+        "subtract",
+        "multiply"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return a + b;; return a - b;; return a * b;. Operators: +, -, *. Calls: add, subtract, multiply"
+    },
+    "Calculator.java::Calculator.multiply": {
+      "function_id": "Calculator.java::Calculator.multiply",
+      "operators": [
+        "-",
+        "*"
+      ],
+      "return_statements": [
+        "return a - b;",
+        "return a * b;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "subtract",
+        "multiply"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return a - b;; return a * b;. Operators: -, *. Calls: subtract, multiply"
+    },
+    "calculator.js::add": {
+      "function_id": "calculator.js::add",
+      "operators": [
+        "+",
+        "-",
+        "*"
+      ],
+      "return_statements": [
+        "return a + b;",
+        "return a - b;",
+        "return a * b;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "add",
+        "subtract",
+        "multiply"
+      ],
+      "variables_used": [
+        "exports"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a + b;; return a - b;; return a * b;. Operators: +, -, *. Calls: add, subtract, multiply"
+    },
+    "calculator.js::subtract": {
+      "function_id": "calculator.js::subtract",
+      "operators": [
+        "-",
+        "*"
+      ],
+      "return_statements": [
+        "return a - b;",
+        "return a * b;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "subtract",
+        "multiply"
+      ],
+      "variables_used": [
+        "exports"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a - b;; return a * b;. Operators: -, *. Calls: subtract, multiply"
+    },
+    "calculator.js::multiply": {
+      "function_id": "calculator.js::multiply",
+      "operators": [
+        "*"
+      ],
+      "return_statements": [
+        "return a * b;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "multiply"
+      ],
+      "variables_used": [
+        "exports"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a * b;. Operators: *. Calls: multiply"
+    },
+    "calculator.py::add": {
+      "function_id": "calculator.py::add",
+      "operators": [
+        "+"
+      ],
+      "return_statements": [
+        "return a + b"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "a",
+        "b"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a + b. Operators: +"
+    },
+    "calculator.py::subtract": {
+      "function_id": "calculator.py::subtract",
+      "operators": [
+        "-"
+      ],
+      "return_statements": [
+        "return a - b"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "a",
+        "b"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a - b. Operators: -"
+    },
+    "calculator.py::multiply": {
+      "function_id": "calculator.py::multiply",
+      "operators": [
+        "*"
+      ],
+      "return_statements": [
+        "return a * b"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "a",
+        "b"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a * b. Operators: *"
+    }
+  }
+}

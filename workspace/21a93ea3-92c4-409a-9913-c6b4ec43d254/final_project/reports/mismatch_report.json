@@ -1,0 +1,35 @@
+{
+  "job_id": "21a93ea3-92c4-409a-9913-c6b4ec43d254",
+  "comparisons": [
+    {
+      "function_id": "process.c::main",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (Input buffer overflow, gets() function failure, printf() function failure), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "script.js::submitFeedback",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 4 failure conditions (Network connection failure, Server not responding, Invalid user input), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "server.java::server.main",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 5 failure conditions (Port 8080 is already in use, Error creating a ServerSocket, Error accepting a socket connection), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    }
+  ],
+  "mismatch_count": 3,
+  "critical_count": 0,
+  "high_count": 3
+}

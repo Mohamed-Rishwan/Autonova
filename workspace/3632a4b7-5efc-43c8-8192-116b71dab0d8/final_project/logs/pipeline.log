@@ -1,0 +1,253 @@
+[06:01:15 UTC] [UPLOAD] 3 files received (0 skipped), ingestion queued.
+[06:01:16 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[06:01:16 UTC] [INGESTION] Copying folder files to workspace...
+[06:01:16 UTC] [INGESTION] Folder ingestion complete: 3 files copied.
+[06:01:16 UTC] [INGESTION] Workspace ready - 3 files in input_project/
+[06:01:16 UTC] [INGESTION] Languages detected: ['C']
+[06:01:16 UTC] [DEPENDENCY] Scanning project for dependencies...
+[06:01:16 UTC] [DEPENDENCY] Detected languages: ['C']
+[06:01:16 UTC] [DEPENDENCY] Checking C project...
+[06:01:16 UTC] [DEPENDENCY] C: 3 source files, 0 headers
+[06:01:16 UTC] [DEPENDENCY] C: No dependency installation needed. Compilation via gcc at test time.
+[06:01:16 UTC] [DEPENDENCY] Scan report saved: dependency_scan.json
+[06:01:16 UTC] [DEPENDENCY] Dependency scan complete.
+[06:01:16 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[06:01:16 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[06:01:16 UTC] [ANALYSIS] Languages detected: C
+[06:01:16 UTC] [ANALYSIS] Extracted 8 functions and 0 classes from 3 files
+[06:01:16 UTC] [ANALYSIS] Running static analysis...
+[06:01:16 UTC] [ANALYSIS] Static analysis complete - 3 files, 0 frameworks, 0 build systems
+[06:01:16 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[06:01:16 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[06:01:16 UTC] [INTENT] Phase 3 - Intent Generation started...
+[06:01:16 UTC] [INTENT] Generating intent for 8 functions across 3 files (1 LLM call per file)
+[06:01:16 UTC] [INTENT] [1/3] Processing app_routes.c (1 functions)...
+[06:01:16 UTC] [RATE] qwen/qwen3-32b: est 2903 tokens (in~403, out~2500)
+[06:01:16 UTC] [RATE] qwen/qwen3-32b: reserved 2903 tokens. Window: 2903/6000 TPM
+[06:01:20 UTC] [RATE] qwen/qwen3-32b: actual 1316 tokens. Window: 1316/6000 TPM (21.9%)
+[06:01:20 UTC] [INTENT] [1/3] Got 1 intents from app_routes.c (1316 tokens)
+[06:01:20 UTC] [INTENT] [2/3] Processing auth_utils.c (1 functions)...
+[06:01:20 UTC] [RATE] qwen/qwen3-32b: est 2906 tokens (in~406, out~2500)
+[06:01:20 UTC] [RATE] qwen/qwen3-32b: reserved 2906 tokens. Window: 4222/6000 TPM
+[06:01:27 UTC] [RATE] qwen/qwen3-32b: actual 894 tokens. Window: 2210/6000 TPM (36.8%)
+[06:01:27 UTC] [INTENT] [2/3] Got 1 intents from auth_utils.c (894 tokens)
+[06:01:27 UTC] [INTENT] [3/3] Processing db_manager.c (6 functions)...
+[06:01:27 UTC] [RATE] qwen/qwen3-32b: est 3632 tokens (in~1132, out~2500)
+[06:01:27 UTC] [RATE] qwen/qwen3-32b: 2210/6000 TPM (+3632 would reach 5842). THRESHOLD 5700 hit → waiting 60s...
+[06:02:27 UTC] [RATE] qwen/qwen3-32b: reserved 3632 tokens. Window: 3632/6000 TPM
+[06:02:32 UTC] [RATE] qwen/qwen3-32b: actual 2627 tokens. Window: 2627/6000 TPM (43.8%)
+[06:02:32 UTC] [INTENT] [3/3] Got 6 intents from db_manager.c (2627 tokens)
+[06:02:32 UTC] [INTENT] Phase 3 complete. Generated 8 intents. Saved to intent_registry/intents.json
+[06:02:32 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[06:02:32 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[06:02:32 UTC] [BEHAVIOR] Extracting behavior for 8 functions...
+[06:02:32 UTC] [BEHAVIOR] Progress: 8/8 functions analyzed
+[06:02:32 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 8 functions. Saved to behavior_registry/behaviors.json
+[06:02:32 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[06:02:32 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[06:02:32 UTC] [COMPARE] Comparing 8 functions (intents: 8, behaviors: 8)
+[06:02:32 UTC] [COMPARE] Phase 5 complete. Compared 8 functions. Mismatches: 7 (critical: 0, high: 7). Saved to mismatch_registry/mismatches.json
+[06:02:32 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[06:02:32 UTC] [TESTGEN] Test generation started (model: qwen/qwen3-32b)...
+[06:02:32 UTC] [TESTGEN] Languages to test: ['C']
+[06:02:32 UTC] [TESTGEN] Target: C | Framework: gcc_harness
+[06:02:32 UTC] [TESTGEN] Function-by-function mode: 8 functions to cover.
+[06:02:32 UTC] [TESTGEN] app_routes.c: 1 function(s) (per-file C mode)
+[06:02:32 UTC] [RATE] qwen/qwen3-32b: est 3370 tokens (in~870, out~2500)
+[06:02:32 UTC] [RATE] qwen/qwen3-32b: 2627/6000 TPM (+3370 would reach 5997). THRESHOLD 5700 hit → waiting 60s...
+[06:03:32 UTC] [RATE] qwen/qwen3-32b: reserved 3370 tokens. Window: 3370/6000 TPM
+[06:03:34 UTC] [RATE] qwen/qwen3-32b: actual 1309 tokens. Window: 1309/6000 TPM (21.8%)
+[06:03:34 UTC] [TESTGEN] app_routes.c batch (1 fns): 1309 tokens
+[06:03:34 UTC] [TESTGEN] Generated: test_app_routes.c (1 body block(s), for app_routes.c)
+[06:03:34 UTC] [TESTGEN] auth_utils.c: 1 function(s) (per-file C mode)
+[06:03:34 UTC] [RATE] qwen/qwen3-32b: est 3255 tokens (in~755, out~2500)
+[06:03:34 UTC] [RATE] qwen/qwen3-32b: reserved 3255 tokens. Window: 4564/6000 TPM
+[06:03:36 UTC] [RATE] qwen/qwen3-32b: actual 850 tokens. Window: 2159/6000 TPM (36.0%)
+[06:03:36 UTC] [TESTGEN] auth_utils.c batch (1 fns): 850 tokens
+[06:03:36 UTC] [TESTGEN] Generated: test_auth_utils.c (1 body block(s), for auth_utils.c)
+[06:03:36 UTC] [TESTGEN] db_manager.c: 6 function(s) (per-file C mode)
+[06:03:36 UTC] [RATE] qwen/qwen3-32b: est 3342 tokens (in~842, out~2500)
+[06:03:36 UTC] [RATE] qwen/qwen3-32b: reserved 3342 tokens. Window: 5501/6000 TPM
+[06:03:38 UTC] [RATE] qwen/qwen3-32b: actual 1298 tokens. Window: 3457/6000 TPM (57.6%)
+[06:03:38 UTC] [TESTGEN] db_manager.c batch (1 fns): 1298 tokens
+[06:03:38 UTC] [RATE] qwen/qwen3-32b: est 3349 tokens (in~849, out~2500)
+[06:03:38 UTC] [RATE] qwen/qwen3-32b: 3457/6000 TPM (+3349 would reach 6806). THRESHOLD 5700 hit → waiting 60s...
+[06:04:38 UTC] [RATE] qwen/qwen3-32b: reserved 3349 tokens. Window: 3349/6000 TPM
+[06:04:40 UTC] [RATE] qwen/qwen3-32b: actual 1083 tokens. Window: 1083/6000 TPM (18.1%)
+[06:04:40 UTC] [TESTGEN] db_manager.c batch (1 fns): 1083 tokens
+[06:04:40 UTC] [RATE] qwen/qwen3-32b: est 3366 tokens (in~866, out~2500)
+[06:04:40 UTC] [RATE] qwen/qwen3-32b: reserved 3366 tokens. Window: 4449/6000 TPM
+[06:04:42 UTC] [RATE] qwen/qwen3-32b: actual 1132 tokens. Window: 2215/6000 TPM (36.9%)
+[06:04:42 UTC] [TESTGEN] db_manager.c batch (1 fns): 1132 tokens
+[06:04:42 UTC] [RATE] qwen/qwen3-32b: est 3366 tokens (in~866, out~2500)
+[06:04:42 UTC] [RATE] qwen/qwen3-32b: reserved 3366 tokens. Window: 5581/6000 TPM
+[06:04:44 UTC] [RATE] qwen/qwen3-32b: actual 1405 tokens. Window: 3620/6000 TPM (60.3%)
+[06:04:44 UTC] [TESTGEN] db_manager.c batch (1 fns): 1405 tokens
+[06:04:44 UTC] [RATE] qwen/qwen3-32b: est 3349 tokens (in~849, out~2500)
+[06:04:44 UTC] [RATE] qwen/qwen3-32b: 3620/6000 TPM (+3349 would reach 6969). THRESHOLD 5700 hit → waiting 60s...
+[06:05:44 UTC] [RATE] qwen/qwen3-32b: reserved 3349 tokens. Window: 3349/6000 TPM
+[06:05:46 UTC] [RATE] qwen/qwen3-32b: actual 1066 tokens. Window: 1066/6000 TPM (17.8%)
+[06:05:46 UTC] [TESTGEN] db_manager.c batch (1 fns): 1066 tokens
+[06:05:46 UTC] [RATE] qwen/qwen3-32b: est 3324 tokens (in~824, out~2500)
+[06:05:46 UTC] [RATE] qwen/qwen3-32b: reserved 3324 tokens. Window: 4390/6000 TPM
+[06:05:48 UTC] [RATE] qwen/qwen3-32b: actual 1047 tokens. Window: 2113/6000 TPM (35.2%)
+[06:05:48 UTC] [TESTGEN] db_manager.c batch (1 fns): 1047 tokens
+[06:05:48 UTC] [TESTGEN] Generated: test_db_manager.c (6 body block(s), for db_manager.c)
+[06:05:48 UTC] [TESTGEN] Test mapping saved: test_mapping.json (8 entries)
+[06:05:48 UTC] [TESTGEN] 45 test functions generated across 3 file(s)
+[06:05:48 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[06:05:48 UTC] [RUNNER] Test execution started...
+[06:05:48 UTC] [RUNNER] No tool profile. Using defaults.
+[06:05:48 UTC] [RUNNER] Language: C | Framework: gcc_harness
+[06:05:48 UTC] [DEPENDENCY] [C] C compilation ready (gcc at test time)
+[06:05:48 UTC] [RUNNER] [C] Image: autonova-c-runner
+[06:05:48 UTC] [RUNNER] [C] Running tests...
+[06:05:51 UTC] [RUNNER] [C] >>       |               ^
+[06:05:51 UTC] [RUNNER] [C] >> test_db_manager.c: In function 'test_main_normal_flow':
+[06:05:51 UTC] [RUNNER] [C] >> test_db_manager.c:293:11: error: implicit declaration of function 'main' [-Wimplicit-function-declaration]
+[06:05:51 UTC] [RUNNER] [C] >>   293 |     CHECK(main() == 0); // Expecting main to return 0 on success
+[06:05:51 UTC] [RUNNER] [C] >>       |           ^~~~
+[06:05:51 UTC] [RUNNER] [C] >> test_db_manager.c:15:16: note: in definition of macro 'CHECK'
+[06:05:51 UTC] [RUNNER] [C] >>    15 |     do { if (!(expr)) { printf("  FAIL: %s (line %d)\n", #expr, __LINE__); _chk_fail++; } } while(0)
+[06:05:51 UTC] [RUNNER] [C] >>       |                ^~~~
+[06:05:51 UTC] [RUNNER] [C] passed=0, failed=0, cov=0.0%
+[06:05:51 UTC] [RUNNER]   158 |     db.users = users;
+[06:05:51 UTC] [RUNNER]       |              ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c:159:15: error: assignment to expression with array type
+[06:05:51 UTC] [RUNNER]   159 |     db.status = status;
+[06:05:51 UTC] [RUNNER]       |               ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c: In function 'test_deactivate_user_normal_case':
+[06:05:51 UTC] [RUNNER] test_db_manager.c:166:14: error: assignment to expression with array type
+[06:05:51 UTC] [RUNNER]   166 |     db.users = malloc(2 * sizeof(char*));
+[06:05:51 UTC] [RUNNER]       |              ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c:167:15: error: assignment to expression with array type
+[06:05:51 UTC] [RUNNER]   167 |     db.status = malloc(2 * sizeof(char*));
+[06:05:51 UTC] [RUNNER]       |               ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c: In function 'test_deactivate_user_multiple_matches':
+[06:05:51 UTC] [RUNNER] test_db_manager.c:187:14: error: assignment to expression with array type
+[06:05:51 UTC] [RUNNER]   187 |     db.users = malloc(2 * sizeof(char*));
+[06:05:51 UTC] [RUNNER]       |              ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c:188:15: error: assignment to expression with array type
+[06:05:51 UTC] [RUNNER]   188 |     db.status = malloc(2 * sizeof(char*));
+[06:05:51 UTC] [RUNNER]       |               ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c: In function 'test_deactivate_user_invalid_username':
+[06:05:51 UTC] [RUNNER] test_db_manager.c:216:14: error: assignment to expression with array type
+[06:05:51 UTC] [RUNNER]   216 |     db.users = malloc(2 * sizeof(char*));
+[06:05:51 UTC] [RUNNER]       |              ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c:217:15: error: assignment to expression with array type
+[06:05:51 UTC] [RUNNER]   217 |     db.status = malloc(2 * sizeof(char*));
+[06:05:51 UTC] [RUNNER]       |               ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c: In function 'test_deactivate_user_memory_corruption':
+[06:05:51 UTC] [RUNNER] test_db_manager.c:237:14: error: assignment to expression with array type
+[06:05:51 UTC] [RUNNER]   237 |     db.users = NULL;
+[06:05:51 UTC] [RUNNER]       |              ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c:238:15: error: assignment to expression with array type
+[06:05:51 UTC] [RUNNER]   238 |     db.status = NULL;
+[06:05:51 UTC] [RUNNER]       |               ^
+[06:05:51 UTC] [RUNNER] test_db_manager.c: In function 'test_main_normal_flow':
+[06:05:51 UTC] [RUNNER] test_db_manager.c:293:11: error: implicit declaration of function 'main' [-Wimplicit-function-declaration]
+[06:05:51 UTC] [RUNNER]   293 |     CHECK(main() == 0); // Expecting main to return 0 on success
+[06:05:51 UTC] [RUNNER]       |           ^~~~
+[06:05:51 UTC] [RUNNER] test_db_manager.c:15:16: note: in definition of macro 'CHECK'
+[06:05:51 UTC] [RUNNER]    15 |     do { if (!(expr)) { printf("  FAIL: %s (line %d)\n", #expr, __LINE__); _chk_fail++; } } while(0)
+[06:05:51 UTC] [RUNNER]       |                ^~~~
+[06:05:51 UTC] [RUNNER] Results: passed=0, failed=0, total=0, coverage=0.0%, pass_rate=0.0%, failure_rate=0.0%, build=FAIL
+[06:05:51 UTC] [RUNNER] Saved: test_report.json
+[06:05:51 UTC] [RUNNER] Saved: coverage_report.json
+[06:05:51 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=0.0% > 5.0%). Entering improvement loop.
+[06:05:51 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[06:05:51 UTC] [IMPROVE] Improvement loop started (max 20 iterations).
+[06:05:51 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[06:05:52 UTC] [IMPROVE] Languages to improve: ['C']
+[06:05:52 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[06:05:55 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[06:05:55 UTC] [IMPROVE] i1: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[06:05:55 UTC] [IMPROVE] No tests found/executed (streak=1/2).
+[06:05:55 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[06:05:55 UTC] [REFACTOR] Context: 3 source file(s), 3 test file(s), failure_type=build_error
+[06:05:55 UTC] [RATE] llama-3.3-70b-versatile: est 7986 tokens (in~5486, out~2500)
+[06:05:55 UTC] [RATE] llama-3.3-70b-versatile: reserved 7986 tokens. Window: 7986/12000 TPM
+[06:06:03 UTC] [RATE] llama-3.3-70b-versatile: actual 8143 tokens. Window: 8143/12000 TPM (67.9%)
+[06:06:03 UTC] [REFACTOR] Groq response (8143 tokens, model=llama-3.3-70b-versatile)
+[06:06:03 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.c, auth_utils.c, db_manager.c, test_app_routes.c
+[06:06:03 UTC] [IMPROVE] [C] Applied 4 file change(s): app_routes.c, auth_utils.c, db_manager.c, test_app_routes.c
+[06:06:03 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[06:06:06 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[06:06:06 UTC] [IMPROVE] i2: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[06:06:06 UTC] [IMPROVE] Results unchanged from previous iteration (stagnation=1/2)
+[06:06:06 UTC] [IMPROVE] No tests found/executed (streak=2/2).
+[06:06:06 UTC] [IMPROVE] 2 consecutive zero-test iterations. Stopping.
+[06:06:06 UTC] [IMPROVE] Final state locked: coverage=0.0%, pass_rate=0.0%, improvement=0.0%
+[06:06:06 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[06:06:06 UTC] [SEC] Security analysis started (Groq LLM)...
+[06:06:06 UTC] [SEC] Scanning 6 files across 1 language(s): C...
+[06:06:06 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[06:06:06 UTC] [SEC] Batch 1/1: 6 file(s)...
+[06:06:06 UTC] [RATE] openai/gpt-oss-120b: est 6533 tokens (in~4033, out~2500)
+[06:06:06 UTC] [RATE] openai/gpt-oss-120b: reserved 6533 tokens. Window: 6533/8000 TPM
+[06:06:10 UTC] [RATE] openai/gpt-oss-120b: actual 5331 tokens. Window: 5331/8000 TPM (66.6%)
+[06:06:10 UTC] [SEC] Batch 1 response (5331 tokens)
+[06:06:10 UTC] [SEC] Fix attempt 1/3: 5 issue(s) to fix...
+[06:06:10 UTC] [RATE] openai/gpt-oss-120b: est 6440 tokens (in~3940, out~2500)
+[06:06:10 UTC] [RATE] openai/gpt-oss-120b: 5331/8000 TPM (+6440 would reach 11771). THRESHOLD 7600 hit → waiting 60s...
+[06:07:10 UTC] [RATE] openai/gpt-oss-120b: reserved 6440 tokens. Window: 6440/8000 TPM
+[06:07:17 UTC] [RATE] openai/gpt-oss-120b: actual 6213 tokens. Window: 6213/8000 TPM (77.7%)
+[06:07:17 UTC] [SEC] Fix attempt 1 response (6213 tokens)
+[06:07:17 UTC] [SEC] Applied fixes to 3 file(s)
+[06:07:17 UTC] [SEC] Re-scanning after fix attempt 1...
+[06:07:17 UTC] [RATE] openai/gpt-oss-120b: est 6815 tokens (in~4315, out~2500)
+[06:07:17 UTC] [RATE] openai/gpt-oss-120b: 6213/8000 TPM (+6815 would reach 13028). THRESHOLD 7600 hit → waiting 60s...
+[06:08:17 UTC] [RATE] openai/gpt-oss-120b: reserved 6815 tokens. Window: 6815/8000 TPM
+[06:08:24 UTC] [RATE] openai/gpt-oss-120b: actual 6859 tokens. Window: 6859/8000 TPM (85.7%)
+[06:08:24 UTC] [SEC] Attempt 1: fixed 5, 5 remaining (was 5)
+[06:08:24 UTC] [SEC] Fix attempt 2/3: 5 issue(s) to fix...
+[06:08:24 UTC] [RATE] openai/gpt-oss-120b: est 6855 tokens (in~4355, out~2500)
+[06:08:24 UTC] [RATE] openai/gpt-oss-120b: 6859/8000 TPM (+6855 would reach 13714). THRESHOLD 7600 hit → waiting 60s...
+[06:09:24 UTC] [RATE] openai/gpt-oss-120b: reserved 6855 tokens. Window: 6855/8000 TPM
+[06:09:32 UTC] [RATE] openai/gpt-oss-120b: actual 6843 tokens. Window: 6843/8000 TPM (85.5%)
+[06:09:32 UTC] [SEC] Fix attempt 2 response (6843 tokens)
+[06:09:32 UTC] [SEC] Applied fixes to 1 file(s)
+[06:09:32 UTC] [SEC] Re-scanning after fix attempt 2...
+[06:09:32 UTC] [RATE] openai/gpt-oss-120b: est 7350 tokens (in~4850, out~2500)
+[06:09:32 UTC] [RATE] openai/gpt-oss-120b: 6843/8000 TPM (+7350 would reach 14193). THRESHOLD 7600 hit → waiting 60s...
+[06:10:32 UTC] [RATE] openai/gpt-oss-120b: reserved 7350 tokens. Window: 7350/8000 TPM
+[06:10:37 UTC] [RATE] openai/gpt-oss-120b: actual 6540 tokens. Window: 6540/8000 TPM (81.8%)
+[06:10:37 UTC] [SEC] Attempt 2: fixed 0, 3 remaining (was 5)
+[06:10:37 UTC] [SEC] No issues resolved this attempt. Stopping fix loop.
+[06:10:37 UTC] [SEC] Overall risk: SAFE
+[06:10:37 UTC] [SEC] Issues detected: 5 (fixed: 5, unfixed: 0)
+[06:10:37 UTC] [SEC] Detected 5 security issue(s). Fixed 5, 0 remaining.
+[06:10:37 UTC] [SEC] Report saved: security_report.json
+[06:10:37 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[06:10:37 UTC] [DEPLOY] Deployment readiness evaluation started...
+[06:10:37 UTC] [DEPLOY] Score: 27.5% -- NOT_READY
+[06:10:37 UTC] [DEPLOY]   [FAIL] Code Coverage (20%): 0/100 -- Code coverage: 0.0%. Coverage not measured or no tests found.
+[06:10:37 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- All 5 security issue(s) were auto-fixed.
+[06:10:37 UTC] [DEPLOY]   [PASS] Dependency Health (15%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[06:10:37 UTC] [DEPLOY]   [FAIL] Code Quality / Build (20%): 0/100 -- Build failed or was not executed.
+[06:10:37 UTC] [DEPLOY]   [FAIL] Documentation Completeness (5%): 0/100 -- No README or documentation directory found.
+[06:10:37 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- No tests were executed.
+[06:10:37 UTC] [DEPLOY] Project is not deployment-ready (score 27.5%). Critical gaps: Code Coverage, Code Quality / Build, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; fix build failures and ensure clean compilation; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.
+[06:10:37 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[06:10:37 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[06:10:37 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[06:10:37 UTC] [DOCS] 8/8 functions need documentation.
+[06:10:37 UTC] [RATE] moonshotai/kimi-k2-instruct: est 3870 tokens (in~1370, out~2500)
+[06:10:37 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 3870 tokens. Window: 3870/10000 TPM
+[06:10:42 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 2512 tokens. Window: 2512/10000 TPM (25.1%)
+[06:10:42 UTC] [DOCS] C batch 1: 8/8 docs generated (2512 tokens)
+[06:10:42 UTC] [RATE] moonshotai/kimi-k2-instruct: est 1126 tokens (in~126, out~1000)
+[06:10:42 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 1126 tokens. Window: 3638/10000 TPM
+[06:10:43 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 174 tokens. Window: 2686/10000 TPM (26.9%)
+[06:10:43 UTC] [DOCS] Module docs generated for 3 modules (174 tokens).
+[06:10:43 UTC] [RATE] moonshotai/kimi-k2-instruct: est 583 tokens (in~83, out~500)
+[06:10:43 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 583 tokens. Window: 3269/10000 TPM
+[06:10:45 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 154 tokens. Window: 2840/10000 TPM (28.4%)
+[06:10:45 UTC] [DOCS] Project summary generated (154 tokens).
+[06:10:45 UTC] [DOCS] Test documentation generated (4 test files documented).
+[06:10:45 UTC] [DOCS] Iteration summary generated (2 iterations).
+[06:10:45 UTC] [DOCS] Documentation generation complete. 8 functions, 3 modules documented.
+[06:10:45 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[06:10:45 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 31.2%
+[06:10:45 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[06:10:45 UTC] [REPORT] Final report generation started...

@@ -1,0 +1,35 @@
+{
+  "job_id": "12922890-0460-48a0-be81-858649b5fa4f",
+  "comparisons": [
+    {
+      "function_id": "process.c::main",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (Input exceeding 50 characters causing stack corruption, Malformed input triggering format string vulnerabilities, Interrupted input stream (e.g., Ctrl+C during gets())), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "script.js::submitFeedback",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 4 failure conditions (Invalid or missing HTML element IDs, Server unavailable or returns error status, Network connectivity issues), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "server.java::server.main",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 5 failure conditions (ServerSocket creation failure (port unavailable), Socket connection timeout, FileWriter failure (disk full, permissions)), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    }
+  ],
+  "mismatch_count": 3,
+  "critical_count": 0,
+  "high_count": 3
+}

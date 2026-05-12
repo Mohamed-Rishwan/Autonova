@@ -1,0 +1,14 @@
+{
+  "job_id": "374b5a71-0f45-4d43-bffa-c5c2849dcc8c",
+  "scanned_at": "2026-04-04T10:32:40.599782+00:00",
+  "languages": [
+    "Python"
+  ],
+  "results": {
+    "Python": {
+      "action": "fallback_empty",
+      "source": "pipreqs-not-installed",
+      "dependency_count": 0
+    }
+  }
+}

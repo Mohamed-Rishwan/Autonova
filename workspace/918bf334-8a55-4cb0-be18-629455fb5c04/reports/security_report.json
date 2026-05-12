@@ -1,0 +1,11 @@
+{
+  "job_id": "918bf334-8a55-4cb0-be18-629455fb5c04",
+  "generated_at": "2026-05-09T13:47:50.136892+00:00",
+  "overall_risk": "unknown",
+  "summary": "Security scan could not complete due to errors. Manual review required. Batch 1 scan failed: The 'groq' package is not installed. Run: pip install -r requirements.txt  (or: pip install groq>=1.0.0)",
+  "scanned_files": 7,
+  "issue_count": 0,
+  "fixed_count": 0,
+  "unfixed_count": 0,
+  "issues": []
+}

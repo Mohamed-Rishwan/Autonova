@@ -1,0 +1,138 @@
+{
+  "job_id": "a0da0d0e-9a41-45f4-b77e-797babbf8eef",
+  "intents": {
+    "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui",
+      "purpose": "Update the UI elements to reflect current game state (scores and round count)",
+      "inputs": "No explicit inputs",
+      "outputs": "Updated UI elements (round_tracker, scoreboard, and result_text widgets)",
+      "edge_cases": [
+        "UI elements not initialized before function call",
+        "Invalid score values causing display errors",
+        "Rounds played exceeding max_valid_rounds"
+      ],
+      "side_effects": [
+        "Modifies GUI widget text properties",
+        "Updates visual state of the game interface"
+      ],
+      "failure_conditions": [
+        "Global variables (valid_rounds, scores) not defined",
+        "UI widgets not properly initialized"
+      ],
+      "test_focus": [
+        "Correct score display after each round",
+        "Round tracker updates properly",
+        "UI elements visibility during game states"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result",
+      "purpose": "Display final game result based on score comparison and show restart button",
+      "inputs": "No explicit inputs",
+      "outputs": "Updated result_text widget with winner message and visible restart button",
+      "edge_cases": [
+        "Player and computer scores are equal (not handled in current implementation)",
+        "Scores not updated before final result display",
+        "UI elements not properly initialized"
+      ],
+      "side_effects": [
+        "Modifies result_text widget properties",
+        "Changes visibility of restart_btn"
+      ],
+      "failure_conditions": [
+        "Scores not calculated properly before calling",
+        "result_text widget not initialized"
+      ],
+      "test_focus": [
+        "Correct winner determination logic",
+        "Result message formatting",
+        "Restart button visibility after game ends"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::play": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::play",
+      "purpose": "Process a single game round with player choice, determine outcome, and update scores",
+      "inputs": "player_choice (string representing player's move)",
+      "outputs": "Updated scores, emoji display, and result message",
+      "edge_cases": [
+        "Invalid player_choice value",
+        "Game already completed (max rounds reached)",
+        "Computer choice generation failure",
+        "Unmatched conditionals for tie/win/loss logic"
+      ],
+      "side_effects": [
+        "Modifies global score variables",
+        "Updates multiple UI elements (emoji_display, result_text)",
+        "Changes game state progression"
+      ],
+      "failure_conditions": [
+        "player_choice not in valid choices",
+        "Computer choice generation fails",
+        "Incomplete conditional logic for outcome determination"
+      ],
+      "test_focus": [
+        "All possible choice combinations",
+        "Score increment logic for all outcomes",
+        "UI updates after each round",
+        "Game state termination conditions"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game",
+      "purpose": "Reset game state and UI to initial conditions",
+      "inputs": "No explicit inputs",
+      "outputs": "Reset scores, cleared UI elements, and restored initial UI layout",
+      "edge_cases": [
+        "UI elements not properly reset",
+        "Global variables not fully reset",
+        "Multiple restart attempts"
+      ],
+      "side_effects": [
+        "Resets all global score variables",
+        "Modifies visibility of multiple UI frames",
+        "Changes widget configurations"
+      ],
+      "failure_conditions": [
+        "UI elements not properly initialized",
+        "Global variables not accessible",
+        "Packing/unpacking UI frames fails"
+      ],
+      "test_focus": [
+        "Complete score reset",
+        "UI visibility restoration",
+        "All UI elements return to initial state"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::start_game": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::start_game",
+      "purpose": "Initialize game with specified round count and transition to gameplay UI",
+      "inputs": "rounds (integer specifying maximum valid rounds)",
+      "outputs": "Updated max_valid_rounds and UI frame transitions",
+      "edge_cases": [
+        "Non-integer or invalid rounds parameter",
+        "Negative or zero rounds value",
+        "UI frame transitions fail"
+      ],
+      "side_effects": [
+        "Updates global max_valid_rounds variable",
+        "Modifies visibility of mode_frame and game_frame",
+        "Calls update_ui() to initialize display"
+      ],
+      "failure_conditions": [
+        "Rounds parameter not a valid positive integer",
+        "UI frames not properly initialized",
+        "update_ui() fails after start_game()"
+      ],
+      "test_focus": [
+        "Valid round count handling",
+        "UI frame transitions",
+        "Initial UI state after game start"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

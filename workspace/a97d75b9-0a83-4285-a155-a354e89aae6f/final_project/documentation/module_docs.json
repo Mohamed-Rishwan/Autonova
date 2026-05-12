@@ -1,0 +1,5 @@
+{
+  "process.c": "Entry point for the C application; implements the main() routine that bootstraps the program.",
+  "script.js": "Handles client-side feedback submission; provides the submitFeedback() function that packages and sends user feedback to the server.",
+  "server.java": "Entry point for the Java server; implements the main() method that starts the server and listens for incoming requests."
+}

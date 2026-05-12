@@ -1,0 +1,319 @@
+{
+  "job_id": "4ea00c34-a318-49b9-bd81-15b7d7ac6b54",
+  "generated_at": "2026-03-30T16:22:24.927076+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 100.0,
+    "total_tests": 26,
+    "passed_tests": 22,
+    "failed_tests": 4,
+    "pass_rate": 84.62,
+    "failure_rate": 15.38
+  },
+  "failure_analysis": {
+    "failure_rate": 15.38,
+    "failed_tests": 4,
+    "iterations_run": 10
+  },
+  "security_summary": {
+    "overall_risk": "low",
+    "issue_count": 2,
+    "summary": "The codebase appears to be generally secure, but there are some minor issues with input validation and error handling. Adding checks for NaN and infinity values, as well as improving error messages, can help improve the overall security and maintainability of the code."
+  },
+  "improvement_history": {
+    "total_iterations": 10,
+    "improvement_pct": 23.67,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 47,
+        "failed": 16,
+        "total": 63,
+        "coverage": 100.0,
+        "pass_rate": 74.6,
+        "failure_rate": 25.4,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 10,
+        "passed": 22,
+        "failed": 4,
+        "total": 26,
+        "coverage": 100.0,
+        "pass_rate": 84.62,
+        "failure_rate": 15.38,
+        "build_ok": false,
+        "improvement_pct": 23.67
+      },
+      {
+        "iteration": 2,
+        "passed": 58,
+        "failed": 5,
+        "total": 63,
+        "coverage": 94.44,
+        "pass_rate": 92.06,
+        "failure_rate": 7.94,
+        "build_ok": false,
+        "improvement_pct": 41.24
+      },
+      {
+        "iteration": 3,
+        "passed": 47,
+        "failed": 16,
+        "total": 63,
+        "coverage": 100.0,
+        "pass_rate": 74.6,
+        "failure_rate": 25.4,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 4,
+        "passed": 20,
+        "failed": 6,
+        "total": 26,
+        "coverage": 96.42,
+        "pass_rate": 76.92,
+        "failure_rate": 23.08,
+        "build_ok": false,
+        "improvement_pct": 5.48
+      },
+      {
+        "iteration": 5,
+        "passed": 20,
+        "failed": 6,
+        "total": 26,
+        "coverage": 96.42,
+        "pass_rate": 76.92,
+        "failure_rate": 23.08,
+        "build_ok": false,
+        "improvement_pct": 5.48
+      },
+      {
+        "iteration": 6,
+        "passed": 22,
+        "failed": 4,
+        "total": 26,
+        "coverage": 100.0,
+        "pass_rate": 84.62,
+        "failure_rate": 15.38,
+        "build_ok": false,
+        "improvement_pct": 23.67
+      },
+      {
+        "iteration": 7,
+        "passed": 22,
+        "failed": 4,
+        "total": 26,
+        "coverage": 100.0,
+        "pass_rate": 84.62,
+        "failure_rate": 15.38,
+        "build_ok": false,
+        "improvement_pct": 23.67
+      },
+      {
+        "iteration": 8,
+        "passed": 22,
+        "failed": 4,
+        "total": 26,
+        "coverage": 100.0,
+        "pass_rate": 84.62,
+        "failure_rate": 15.38,
+        "build_ok": false,
+        "improvement_pct": 23.67
+      },
+      {
+        "iteration": 9,
+        "passed": 22,
+        "failed": 4,
+        "total": 26,
+        "coverage": 100.0,
+        "pass_rate": 84.62,
+        "failure_rate": 15.38,
+        "build_ok": false,
+        "improvement_pct": 23.67
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 57.5,
+    "verdict": "not_ready",
+    "summary": "Project is not deployment-ready (score 57.5%). Critical gaps: Code Quality / Build, Documentation Completeness. Recommended actions: fix build failures and ensure clean compilation; add a README with setup and usage instructions.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "Code coverage: 100.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "No critical, high, or medium security issues."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 50.0,
+        "weight": 10.0,
+        "detail": "No dependency manifests detected (project may be self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Build failed or was not executed."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": false,
+        "score": 0.0,
+        "weight": 10.0,
+        "detail": "No README or documentation directory found."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 75.0,
+        "weight": 20.0,
+        "detail": "22/26 tests passing (84.6% pass rate, 15.4% failure rate)."
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "score": 50.0,
+        "weight": 5.0,
+        "detail": "No explicit config files detected."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 12,
+    "intents_generated": 12,
+    "behaviors_analyzed": 12,
+    "mismatches_detected": 12,
+    "mismatch_details": [
+      {
+        "function_id": "Calculator.java::Calculator.add",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Integer overflow, Null input), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "Calculator.java::Calculator.multiply",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Integer overflow, Null input), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "Calculator.java::Calculator.subtract",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Integer underflow, Null input), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.c::add",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Integer overflow, Invalid input type), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.c::multiply",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Integer overflow, Invalid input type), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.c::subtract",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Integer underflow, Invalid input type), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.js::add",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Non-numeric inputs, Overflow or underflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.js::multiply",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Non-numeric inputs, Overflow or underflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.js::subtract",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Non-numeric inputs, Overflow or underflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.py::add",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Type error for non-numeric input, Overflow error for large numbers), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.py::multiply",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Type error for non-numeric input, Overflow error for large numbers), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.py::subtract",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Type error for non-numeric input, Overflow error for large numbers), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

@@ -1,0 +1,526 @@
+[21:41:34 UTC] [UPLOAD] 8 files received (0 skipped), ingestion queued.
+[21:41:34 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[21:41:34 UTC] [INGESTION] Copying folder files to workspace...
+[21:41:34 UTC] [INGESTION] Folder ingestion complete: 8 files copied.
+[21:41:34 UTC] [INGESTION] Workspace ready - 8 files in input_project/
+[21:41:34 UTC] [INGESTION] Languages detected: ['C', 'Java', 'JavaScript', 'Python']
+[21:41:34 UTC] [DEPENDENCY] Scanning project for dependencies...
+[21:41:34 UTC] [DEPENDENCY] Detected languages: ['C', 'Java', 'JavaScript', 'Python']
+[21:41:34 UTC] [DEPENDENCY] Scanning Python dependencies...
+[21:41:42 UTC] [DEPENDENCY] Python: requirements.txt generated via pipreqs (0 packages)
+[21:41:42 UTC] [DEPENDENCY] Checking JavaScript dependencies...
+[21:41:42 UTC] [DEPENDENCY] JavaScript: No package.json found. Skipping npm install.
+[21:41:42 UTC] [DEPENDENCY] Checking Java dependencies...
+[21:41:42 UTC] [DEPENDENCY] Java: No pom.xml or build.gradle found. Skipping dependency install.
+[21:41:42 UTC] [DEPENDENCY] Checking C project...
+[21:41:42 UTC] [DEPENDENCY] C: 1 source files, 0 headers
+[21:41:42 UTC] [DEPENDENCY] C: No dependency installation needed. Compilation via gcc at test time.
+[21:41:42 UTC] [DEPENDENCY] Scan report saved: dependency_scan.json
+[21:41:42 UTC] [DEPENDENCY] Dependency scan complete.
+[21:41:42 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[21:41:42 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[21:41:42 UTC] [ANALYSIS] Languages detected: Python, Java, C, JavaScript
+[21:41:42 UTC] [ANALYSIS] Extracted 3 functions and 1 classes from 3 files
+[21:41:42 UTC] [ANALYSIS] Running static analysis...
+[21:41:43 UTC] [ANALYSIS] Static analysis complete - 9 files, 0 frameworks, 1 build systems
+[21:41:43 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[21:41:43 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[21:41:43 UTC] [INTENT] Phase 3 - Intent Generation started...
+[21:41:43 UTC] [INTENT] Generating intent for 3 functions across 3 files (1 LLM call per file)
+[21:41:43 UTC] [INTENT] [1/3] Processing process.c (1 functions)...
+[21:41:43 UTC] [RATE] qwen/qwen3-32b: est 2801 tokens (in~301, out~2500)
+[21:41:43 UTC] [RATE] qwen/qwen3-32b: reserved 2801 tokens. Window: 2801/6000 TPM
+[21:41:50 UTC] [RATE] qwen/qwen3-32b: actual 944 tokens. Window: 944/6000 TPM (15.7%)
+[21:41:50 UTC] [INTENT] [1/3] Got 1 intents from process.c (944 tokens)
+[21:41:50 UTC] [INTENT] [2/3] Processing script.js (1 functions)...
+[21:41:50 UTC] [RATE] qwen/qwen3-32b: est 2880 tokens (in~380, out~2500)
+[21:41:50 UTC] [RATE] qwen/qwen3-32b: reserved 2880 tokens. Window: 3824/6000 TPM
+[21:41:52 UTC] [RATE] qwen/qwen3-32b: actual 889 tokens. Window: 1833/6000 TPM (30.6%)
+[21:41:52 UTC] [INTENT] [2/3] Got 1 intents from script.js (889 tokens)
+[21:41:52 UTC] [INTENT] [3/3] Processing server.java (1 functions)...
+[21:41:52 UTC] [RATE] qwen/qwen3-32b: est 2914 tokens (in~414, out~2500)
+[21:41:52 UTC] [RATE] qwen/qwen3-32b: reserved 2914 tokens. Window: 4747/6000 TPM
+[21:42:05 UTC] [RATE] qwen/qwen3-32b: actual 1020 tokens. Window: 2853/6000 TPM (47.5%)
+[21:42:05 UTC] [INTENT] [3/3] Got 1 intents from server.java (1020 tokens)
+[21:42:05 UTC] [INTENT] Phase 3 complete. Generated 3 intents. Saved to intent_registry/intents.json
+[21:42:05 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[21:42:05 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[21:42:05 UTC] [BEHAVIOR] Extracting behavior for 3 functions...
+[21:42:05 UTC] [BEHAVIOR] Progress: 3/3 functions analyzed
+[21:42:05 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 3 functions. Saved to behavior_registry/behaviors.json
+[21:42:05 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[21:42:06 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[21:42:06 UTC] [COMPARE] Comparing 3 functions (intents: 3, behaviors: 3)
+[21:42:06 UTC] [COMPARE] Phase 5 complete. Compared 3 functions. Mismatches: 3 (critical: 0, high: 3). Saved to mismatch_registry/mismatches.json
+[21:42:06 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[21:42:06 UTC] [TESTGEN] Test generation started (model: qwen/qwen3-32b)...
+[21:42:06 UTC] [TESTGEN] Languages to test: ['Python', 'Java', 'C', 'JavaScript']
+[21:42:06 UTC] [TESTGEN] Target: Python | Framework: pytest
+[21:42:06 UTC] [TESTGEN] No testable Python functions found. Skipping.
+[21:42:06 UTC] [TESTGEN] Target: Java | Framework: junit
+[21:42:06 UTC] [TESTGEN] Function-by-function mode: 1 functions to cover.
+[21:42:06 UTC] [TESTGEN] server.java: 1 function(s)
+[21:42:06 UTC] [RATE] qwen/qwen3-32b: est 3365 tokens (in~865, out~2500)
+[21:42:06 UTC] [RATE] qwen/qwen3-32b: 2853/6000 TPM (+3365 would reach 6218). THRESHOLD 5700 hit → waiting 60s...
+[21:43:06 UTC] [RATE] qwen/qwen3-32b: reserved 3365 tokens. Window: 3365/6000 TPM
+[21:43:08 UTC] [RATE] qwen/qwen3-32b: actual 1093 tokens. Window: 1093/6000 TPM (18.2%)
+[21:43:08 UTC] [TESTGEN] server.java batch (1 fns): 1093 tokens
+[21:43:08 UTC] [TESTGEN] Generated: src/test/java/GeneratedTest.java (68 lines, 5 test functions, 1 source functions covered)
+[21:43:08 UTC] [TESTGEN] Test mapping saved: test_mapping.json (1 entries)
+[21:43:08 UTC] [TESTGEN] [Java] 1 functions with intent mismatches included.
+[21:43:08 UTC] [TESTGEN] Target: C | Framework: gcc_harness
+[21:43:08 UTC] [TESTGEN] Function-by-function mode: 1 functions to cover.
+[21:43:08 UTC] [TESTGEN] process.c: 1 function(s)
+[21:43:08 UTC] [RATE] qwen/qwen3-32b: est 3282 tokens (in~782, out~2500)
+[21:43:08 UTC] [RATE] qwen/qwen3-32b: reserved 3282 tokens. Window: 4375/6000 TPM
+[21:43:14 UTC] [RATE] qwen/qwen3-32b: actual 3211 tokens. Window: 4304/6000 TPM (71.7%)
+[21:43:14 UTC] [TESTGEN] process.c batch (1 fns): 3211 tokens
+[21:43:14 UTC] [TESTGEN] [C] No test bodies generated -- trying whole-file fallback.
+[21:43:14 UTC] [TESTGEN] Fallback: 1 source files -> LLM (qwen/qwen3-32b)...
+[21:43:14 UTC] [RATE] qwen/qwen3-32b: est 2775 tokens (in~275, out~2500)
+[21:43:14 UTC] [RATE] qwen/qwen3-32b: 4304/6000 TPM (+2775 would reach 7079). THRESHOLD 5700 hit → waiting 60s...
+[21:44:14 UTC] [RATE] qwen/qwen3-32b: reserved 2775 tokens. Window: 2775/6000 TPM
+[21:44:22 UTC] [RATE] qwen/qwen3-32b: actual 2796 tokens. Window: 2796/6000 TPM (46.6%)
+[21:44:22 UTC] [TESTGEN] Fallback response: 2796 tokens
+[21:44:22 UTC] [TESTGEN] Target: JavaScript | Framework: jest
+[21:44:22 UTC] [TESTGEN] Function-by-function mode: 1 functions to cover.
+[21:44:22 UTC] [TESTGEN] script.js: 1 function(s)
+[21:44:22 UTC] [RATE] qwen/qwen3-32b: est 3392 tokens (in~892, out~2500)
+[21:44:22 UTC] [RATE] qwen/qwen3-32b: 2796/6000 TPM (+3392 would reach 6188). THRESHOLD 5700 hit → waiting 60s...
+[21:45:22 UTC] [RATE] qwen/qwen3-32b: reserved 3392 tokens. Window: 3392/6000 TPM
+[21:45:25 UTC] [RATE] qwen/qwen3-32b: actual 1549 tokens. Window: 1549/6000 TPM (25.8%)
+[21:45:25 UTC] [TESTGEN] script.js batch (1 fns): 1549 tokens
+[21:45:25 UTC] [TESTGEN] Generated: generated.test.js (95 lines, 5 test functions, 1 source functions covered)
+[21:45:25 UTC] [TESTGEN] Test mapping saved: test_mapping.json (1 entries)
+[21:45:25 UTC] [TESTGEN] [JavaScript] 1 functions with intent mismatches included.
+[21:45:25 UTC] [TESTGEN] 10 test functions generated across 2 file(s)
+[21:45:25 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[21:45:25 UTC] [RUNNER] Test execution started...
+[21:45:25 UTC] [RUNNER] No tool profile. Using defaults.
+[21:45:25 UTC] [RUNNER] Language: Python | Framework: pytest
+[21:45:25 UTC] [DEPENDENCY] [Python] Preparing Python environment (pip install -r requirements.txt in Docker)
+[21:45:25 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[21:45:25 UTC] [RUNNER] [Python] Running tests...
+[21:45:28 UTC] [RUNNER] [Python] >> [DEPENDENCY] Installing Python dependencies...
+[21:45:28 UTC] [RUNNER] [Python] >> WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[21:45:28 UTC] [RUNNER] [Python] >> [DEPENDENCY] Python dependency installation complete
+[21:45:28 UTC] [RUNNER] [Python] >> no tests ran in 0.12s
+[21:45:28 UTC] [RUNNER] [Python] >> /usr/local/lib/python3.12/site-packages/coverage/control.py:958: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.13.5/messages.html#warning-no-data-collected
+[21:45:28 UTC] [RUNNER] [Python] >>   self._warn("No data was collected.", slug="no-data-collected")
+[21:45:28 UTC] [RUNNER] [Python] >> No data to report.
+[21:45:28 UTC] [RUNNER] [Python] passed=0, failed=0, cov=0.0%
+[21:45:28 UTC] [DEPENDENCY] [Java] Preparing Java environment (mvn compile in Docker)
+[SETUP] Auto-generated pom.xml for Java project
+[SETUP] Copied server.java -> src/main/java/
+[21:45:28 UTC] [RUNNER] [Java] Image: autonova-java-runner
+[21:45:28 UTC] [RUNNER] [Java] Running tests...
+[21:46:02 UTC] [RUNNER] [Java] >> [[1;31mERROR[m]   location: class GeneratedTest
+[21:46:02 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] -> [1m[Help 1][m
+[21:46:02 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] 
+[21:46:02 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] To see the full stack trace of the errors, re-run Maven with the [1m-e[m switch.
+[21:46:02 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] Re-run Maven using the [1m-X[m switch to enable full debug logging.
+[21:46:02 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] 
+[21:46:02 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] For more information about the errors and possible solutions, please read the following articles:
+[21:46:02 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] [1m[Help 1][m http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[21:46:02 UTC] [RUNNER] [Java] passed=0, failed=0, cov=0.0%
+[21:46:02 UTC] [DEPENDENCY] [C] C compilation ready (gcc at test time)
+[21:46:02 UTC] [RUNNER] [C] Image: autonova-c-runner
+[21:46:02 UTC] [RUNNER] [C] Running tests...
+[21:46:03 UTC] [RUNNER] [C] WARNING: Docker produced empty output
+[21:46:03 UTC] [RUNNER] [C] passed=0, failed=0, cov=0.0%
+[21:46:03 UTC] [DEPENDENCY] [JavaScript] Preparing JS environment (npm install in Docker)
+[SETUP] Auto-generated package.json with Jest
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[21:46:03 UTC] [RUNNER] [JavaScript] Image: autonova-node-runner
+[21:46:03 UTC] [RUNNER] [JavaScript] Running tests...
+[21:47:53 UTC] [RUNNER] [JavaScript] >>  script.js |       0 |      100 |       0 |       0 | 2-8               
+[21:47:53 UTC] [RUNNER] [JavaScript] >> -----------|---------|----------|---------|---------|-------------------
+[21:47:53 UTC] [RUNNER] [JavaScript] >> Test Suites: 1 failed, 1 total
+[21:47:53 UTC] [RUNNER] [JavaScript] >> Tests:       5 failed, 5 total
+[21:47:53 UTC] [RUNNER] [JavaScript] >> Snapshots:   0 total
+[21:47:53 UTC] [RUNNER] [JavaScript] >> Time:        33.217 s
+[21:47:53 UTC] [RUNNER] [JavaScript] >> Ran all test suites.
+[21:47:53 UTC] [RUNNER] [JavaScript] >> Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[21:47:53 UTC] [RUNNER] [JavaScript] passed=0, failed=5, cov=100.0%
+[21:47:53 UTC] [RUNNER]       54 |             throw new Error('Invalid JSON serialization');
+[21:47:53 UTC] [RUNNER]       55 |         };
+[21:47:53 UTC] [RUNNER]     > 56 |         const result = submitFeedback();
+[21:47:53 UTC] [RUNNER]          |                        ^
+[21:47:53 UTC] [RUNNER]       57 |         JSON.stringify = originalJSONStringify;
+[21:47:53 UTC] [RUNNER]       58 |         expect(fetch).toHaveBeenCalledWith('http://localhost:8080', {
+[21:47:53 UTC] [RUNNER]       59 |             method: 'POST',
+[21:47:53 UTC] [RUNNER]       at Object.submitFeedback (generated.test.js:56:24)
+[21:47:53 UTC] [RUNNER]   ● submitFeedback › handles missing DOM elements (name input not found)
+[21:47:53 UTC] [RUNNER]     TypeError: submitFeedback is not a function
+[21:47:53 UTC] [RUNNER]       68 |         `;
+[21:47:53 UTC] [RUNNER]       69 |         global.fetch = jest.fn(() => Promise.resolve({ ok: true }));
+[21:47:53 UTC] [RUNNER]     > 70 |         const result = submitFeedback();
+[21:47:53 UTC] [RUNNER]          |                        ^
+[21:47:53 UTC] [RUNNER]       71 |         expect(document.getElementById('output').innerHTML).toBe(
+[21:47:53 UTC] [RUNNER]       72 |             'User: <br>Feedback without name'
+[21:47:53 UTC] [RUNNER]       73 |         );
+[21:47:53 UTC] [RUNNER]       at Object.submitFeedback (generated.test.js:70:24)
+[21:47:53 UTC] [RUNNER]   ● submitFeedback › handles missing DOM elements (feedback textarea not found)
+[21:47:53 UTC] [RUNNER]     TypeError: submitFeedback is not a function
+[21:47:53 UTC] [RUNNER]       84 |         `;
+[21:47:53 UTC] [RUNNER]       85 |         global.fetch = jest.fn(() => Promise.resolve({ ok: true }));
+[21:47:53 UTC] [RUNNER]     > 86 |         const result = submitFeedback();
+[21:47:53 UTC] [RUNNER]          |                        ^
+[21:47:53 UTC] [RUNNER]       87 |         expect(document.getElementById('output').innerHTML).toBe(
+[21:47:53 UTC] [RUNNER]       88 |             'User: Dave<br>'
+[21:47:53 UTC] [RUNNER]       89 |         );
+[21:47:53 UTC] [RUNNER]       at Object.submitFeedback (generated.test.js:86:24)
+[21:47:53 UTC] [RUNNER] -----------|---------|----------|---------|---------|-------------------
+[21:47:53 UTC] [RUNNER] File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+[21:47:53 UTC] [RUNNER] -----------|---------|----------|---------|---------|-------------------
+[21:47:53 UTC] [RUNNER] All files  |       0 |      100 |       0 |       0 |                   
+[21:47:53 UTC] [RUNNER]  script.js |       0 |      100 |       0 |       0 | 2-8               
+[21:47:53 UTC] [RUNNER] -----------|---------|----------|---------|---------|-------------------
+[21:47:53 UTC] [RUNNER] Test Suites: 1 failed, 1 total
+[21:47:53 UTC] [RUNNER] Tests:       5 failed, 5 total
+[21:47:53 UTC] [RUNNER] Snapshots:   0 total
+[21:47:53 UTC] [RUNNER] Time:        33.217 s
+[21:47:53 UTC] [RUNNER] Ran all test suites.
+[21:47:53 UTC] [RUNNER] Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[21:47:53 UTC] [RUNNER] Results: passed=0, failed=5, total=5, coverage=100.0%, pass_rate=0.0%, failure_rate=100.0%, build=FAIL
+[21:47:53 UTC] [RUNNER] Saved: test_report.json
+[21:47:53 UTC] [RUNNER] Saved: coverage_report.json
+[21:47:53 UTC] [RUNNER] Thresholds NOT met (cov=100.0% < 95.0% or fail=100.0% > 5.0%). Entering improvement loop.
+[21:47:53 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[21:47:53 UTC] [IMPROVE] Improvement loop started (max 20 iterations).
+[21:47:53 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[21:47:53 UTC] [IMPROVE] Languages to improve: ['Python', 'Java', 'C', 'JavaScript']
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[21:47:53 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[21:47:56 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[21:48:26 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[21:48:27 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[21:49:11 UTC] [IMPROVE] [JavaScript] passed=0, failed=5, cov=100.0%
+[21:49:11 UTC] [IMPROVE] i1: passed=0, failed=5, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[21:49:11 UTC] [IMPROVE] Fixing Python (failed=0, cov=0.0%)...
+[21:49:11 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=no_tests
+[21:49:11 UTC] [RATE] llama-3.3-70b-versatile: est 3318 tokens (in~818, out~2500)
+[21:49:11 UTC] [RATE] llama-3.3-70b-versatile: reserved 3318 tokens. Window: 3318/12000 TPM
+[21:49:14 UTC] [RATE] llama-3.3-70b-versatile: actual 1048 tokens. Window: 1048/12000 TPM (8.7%)
+[21:49:14 UTC] [REFACTOR] Groq response (1048 tokens, model=llama-3.3-70b-versatile)
+[21:49:14 UTC] [REFACTOR] Parsed 2 file change(s): sentiment.py, test_sentiment.py
+[21:49:14 UTC] [IMPROVE] [Python] Applied 2 file change(s): sentiment.py, test_sentiment.py
+[21:49:14 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[21:49:14 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=build_error
+[21:49:14 UTC] [RATE] llama-3.3-70b-versatile: est 5711 tokens (in~3211, out~2500)
+[21:49:14 UTC] [RATE] llama-3.3-70b-versatile: reserved 5711 tokens. Window: 6759/12000 TPM
+[21:49:16 UTC] [KEY] DAILY limit hit on key #1. Rotating to next key...
+[21:49:16 UTC] [KEY] Key #1 (gsk_XrUi...) hit DAILY limit. Rotating...
+[21:49:16 UTC] [KEY] Switched to key #2 (gsk_N9oc...). 5/6 keys remaining.
+[21:49:16 UTC] [KEY] Retrying with key #2...
+[21:49:21 UTC] [KEY] DAILY limit hit on key #2. Rotating to next key...
+[21:49:21 UTC] [KEY] Key #2 (gsk_N9oc...) hit DAILY limit. Rotating...
+[21:49:21 UTC] [KEY] Switched to key #3 (gsk_uqlf...). 4/6 keys remaining.
+[21:49:21 UTC] [KEY] Retrying with key #3...
+[21:49:22 UTC] [KEY] DAILY limit hit on key #3. Rotating to next key...
+[21:49:22 UTC] [KEY] Key #3 (gsk_uqlf...) hit DAILY limit. Rotating...
+[21:49:22 UTC] [KEY] Switched to key #4 (gsk_HSlK...). 3/6 keys remaining.
+[21:49:22 UTC] [KEY] Retrying with key #4...
+[21:49:25 UTC] [RATE] llama-3.3-70b-versatile: actual 4250 tokens. Window: 5298/12000 TPM (44.1%)
+[21:49:25 UTC] [REFACTOR] Groq response (4250 tokens, model=llama-3.3-70b-versatile)
+[21:49:25 UTC] [REFACTOR] Parsed 2 file change(s): src/test/java/GeneratedTest.java, src/main/java/server.java
+[21:49:25 UTC] [IMPROVE] [Java] Applied 2 file change(s): src/test/java/GeneratedTest.java, src/main/java/server.java
+[21:49:25 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[21:49:25 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=unknown
+[21:49:25 UTC] [RATE] llama-3.3-70b-versatile: est 3138 tokens (in~638, out~2500)
+[21:49:25 UTC] [RATE] llama-3.3-70b-versatile: reserved 3138 tokens. Window: 8436/12000 TPM
+[21:49:28 UTC] [RATE] llama-3.3-70b-versatile: actual 771 tokens. Window: 6069/12000 TPM (50.6%)
+[21:49:28 UTC] [REFACTOR] Groq response (771 tokens, model=llama-3.3-70b-versatile)
+[21:49:28 UTC] [REFACTOR] Parsed 1 file change(s): process.c
+[21:49:28 UTC] [IMPROVE] [C] Applied 1 file change(s): process.c
+[21:49:28 UTC] [IMPROVE] Fixing JavaScript (failed=5, cov=100.0%)...
+[21:49:28 UTC] [IMPROVE] Failing functions identified: submitFeedback
+[21:49:28 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[21:49:28 UTC] [RATE] llama-3.3-70b-versatile: est 5290 tokens (in~2790, out~2500)
+[21:49:28 UTC] [RATE] llama-3.3-70b-versatile: reserved 5290 tokens. Window: 11359/12000 TPM
+[21:49:41 UTC] [RATE] llama-3.3-70b-versatile: actual 3315 tokens. Window: 9384/12000 TPM (78.2%)
+[21:49:41 UTC] [REFACTOR] Groq response (3315 tokens, model=llama-3.3-70b-versatile)
+[21:49:41 UTC] [REFACTOR] Parsed 2 file change(s): script.js, generated.test.js
+[21:49:41 UTC] [IMPROVE] [JavaScript] Applied 2 file change(s): script.js, generated.test.js
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[21:49:41 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[21:49:44 UTC] [IMPROVE] [Python] passed=4, failed=0, cov=80.0%
+[21:50:27 UTC] [IMPROVE] [Java] passed=3, failed=2, cov=0.0%
+[21:50:28 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[21:51:15 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[21:51:15 UTC] [IMPROVE] i2: passed=7, failed=2, cov=80.0%, pass_rate=77.8%, fail=22.2%
+[21:51:15 UTC] [IMPROVE] New best state: cov=80.0%, pass=77.8% (score=78.9)
+[21:51:15 UTC] [IMPROVE] Fixing Java (failed=2, cov=0.0%)...
+[21:51:15 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=build_error
+[21:51:15 UTC] [RATE] llama-3.3-70b-versatile: est 5168 tokens (in~2668, out~2500)
+[21:51:15 UTC] [RATE] llama-3.3-70b-versatile: reserved 5168 tokens. Window: 5168/12000 TPM
+[21:51:19 UTC] [RATE] llama-3.3-70b-versatile: actual 3528 tokens. Window: 3528/12000 TPM (29.4%)
+[21:51:19 UTC] [REFACTOR] Groq response (3528 tokens, model=llama-3.3-70b-versatile)
+[21:51:19 UTC] [REFACTOR] Parsed 2 file change(s): src/main/java/server.java, src/test/java/GeneratedTest.java
+[21:51:19 UTC] [IMPROVE] [Java] Applied 2 file change(s): src/main/java/server.java, src/test/java/GeneratedTest.java
+[21:51:19 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[21:51:19 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=unknown
+[21:51:19 UTC] [RATE] llama-3.3-70b-versatile: est 3191 tokens (in~691, out~2500)
+[21:51:19 UTC] [RATE] llama-3.3-70b-versatile: reserved 3191 tokens. Window: 6719/12000 TPM
+[21:51:21 UTC] [RATE] llama-3.3-70b-versatile: actual 794 tokens. Window: 4322/12000 TPM (36.0%)
+[21:51:21 UTC] [REFACTOR] Groq response (794 tokens, model=llama-3.3-70b-versatile)
+[21:51:21 UTC] [REFACTOR] Parsed 1 file change(s): process.c
+[21:51:21 UTC] [IMPROVE] [C] Applied 1 file change(s): process.c
+[21:51:21 UTC] [IMPROVE] Fixing JavaScript (failed=0, cov=0.0%)...
+[21:51:21 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[21:51:21 UTC] [RATE] llama-3.3-70b-versatile: est 4591 tokens (in~2091, out~2500)
+[21:51:21 UTC] [RATE] llama-3.3-70b-versatile: reserved 4591 tokens. Window: 8913/12000 TPM
+[21:51:28 UTC] [RATE] llama-3.3-70b-versatile: actual 2167 tokens. Window: 6489/12000 TPM (54.1%)
+[21:51:28 UTC] [REFACTOR] Groq response (2167 tokens, model=llama-3.3-70b-versatile)
+[21:51:28 UTC] [REFACTOR] Parsed 3 file change(s): script.js, babel.config.js, jest.config.js
+[21:51:28 UTC] [IMPROVE] [JavaScript] Applied 3 file change(s): script.js, babel.config.js, jest.config.js
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[21:51:28 UTC] [IMPROVE] --- Iteration 3 (target: cov>=95.0%, fail<=5.0%) ---
+[21:51:30 UTC] [IMPROVE] [Python] passed=4, failed=0, cov=80.0%
+[21:52:03 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[21:52:03 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[21:52:48 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[21:52:48 UTC] [IMPROVE] i3: passed=4, failed=0, cov=80.0%, pass_rate=100.0%, fail=0.0%
+[21:52:48 UTC] [IMPROVE] New best state: cov=80.0%, pass=100.0% (score=90.0)
+[21:52:48 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[21:52:48 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[21:52:48 UTC] [RATE] llama-3.3-70b-versatile: est 4830 tokens (in~2330, out~2500)
+[21:52:48 UTC] [RATE] llama-3.3-70b-versatile: reserved 4830 tokens. Window: 4830/12000 TPM
+[21:52:51 UTC] [RATE] llama-3.3-70b-versatile: actual 3188 tokens. Window: 3188/12000 TPM (26.6%)
+[21:52:51 UTC] [REFACTOR] Groq response (3188 tokens, model=llama-3.3-70b-versatile)
+[21:52:51 UTC] [REFACTOR] Parsed 3 file change(s): server.java, src/main/java/server.java, src/test/java/GeneratedTest.java
+[21:52:51 UTC] [IMPROVE] [Java] Applied 3 file change(s): server.java, src/main/java/server.java, src/test/java/GeneratedTest.java
+[21:52:51 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[21:52:51 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=unknown
+[21:52:51 UTC] [RATE] llama-3.3-70b-versatile: est 3210 tokens (in~710, out~2500)
+[21:52:51 UTC] [RATE] llama-3.3-70b-versatile: reserved 3210 tokens. Window: 6398/12000 TPM
+[21:52:54 UTC] [RATE] llama-3.3-70b-versatile: actual 1106 tokens. Window: 4294/12000 TPM (35.8%)
+[21:52:54 UTC] [REFACTOR] Groq response (1106 tokens, model=llama-3.3-70b-versatile)
+[21:52:54 UTC] [REFACTOR] Parsed 2 file change(s): process.c, process.c
+[21:52:54 UTC] [IMPROVE] [C] Applied 2 file change(s): process.c, process.c
+[21:52:54 UTC] [IMPROVE] Fixing JavaScript (failed=0, cov=0.0%)...
+[21:52:54 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[21:52:54 UTC] [RATE] llama-3.3-70b-versatile: est 4551 tokens (in~2051, out~2500)
+[21:52:54 UTC] [RATE] llama-3.3-70b-versatile: reserved 4551 tokens. Window: 8845/12000 TPM
+[21:52:57 UTC] [RATE] llama-3.3-70b-versatile: actual 2765 tokens. Window: 7059/12000 TPM (58.8%)
+[21:52:57 UTC] [REFACTOR] Groq response (2765 tokens, model=llama-3.3-70b-versatile)
+[21:52:57 UTC] [REFACTOR] Parsed 2 file change(s): script.js, generated.test.js
+[21:52:57 UTC] [IMPROVE] [JavaScript] Applied 2 file change(s): script.js, generated.test.js
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[21:52:57 UTC] [IMPROVE] --- Iteration 4 (target: cov>=95.0%, fail<=5.0%) ---
+[21:53:00 UTC] [IMPROVE] [Python] passed=4, failed=0, cov=80.0%
+[21:53:32 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[21:53:33 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[21:54:11 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[21:54:11 UTC] [IMPROVE] i4: passed=4, failed=0, cov=80.0%, pass_rate=100.0%, fail=0.0%
+[21:54:11 UTC] [IMPROVE] Results unchanged from previous iteration (stagnation=1/2)
+[21:54:11 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[21:54:11 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[21:54:11 UTC] [RATE] llama-3.3-70b-versatile: est 4830 tokens (in~2330, out~2500)
+[21:54:11 UTC] [RATE] llama-3.3-70b-versatile: reserved 4830 tokens. Window: 4830/12000 TPM
+[21:54:12 UTC] [KEY] DAILY limit hit on key #4. Rotating to next key...
+[21:54:12 UTC] [KEY] Key #4 (gsk_HSlK...) hit DAILY limit. Rotating...
+[21:54:12 UTC] [KEY] Switched to key #5 (gsk_5cRw...). 2/6 keys remaining.
+[21:54:12 UTC] [KEY] Retrying with key #5...
+[21:54:14 UTC] [KEY] DAILY limit hit on key #5. Rotating to next key...
+[21:54:14 UTC] [KEY] Key #5 (gsk_5cRw...) hit DAILY limit. Rotating...
+[21:54:14 UTC] [KEY] Switched to key #6 (gsk_hDY7...). 1/6 keys remaining.
+[21:54:14 UTC] [KEY] Retrying with key #6...
+[21:54:17 UTC] [RATE] llama-3.3-70b-versatile: actual 3340 tokens. Window: 3340/12000 TPM (27.8%)
+[21:54:17 UTC] [REFACTOR] Groq response (3340 tokens, model=llama-3.3-70b-versatile)
+[21:54:17 UTC] [REFACTOR] Parsed 3 file change(s): src/main/java/Server.java, src/test/java/GeneratedTest.java, server.java
+[21:54:17 UTC] [IMPROVE] [Java] Applied 3 file change(s): src/main/java/Server.java, src/test/java/GeneratedTest.java, server.java
+[21:54:17 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[21:54:17 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=unknown
+[21:54:17 UTC] [RATE] llama-3.3-70b-versatile: est 3255 tokens (in~755, out~2500)
+[21:54:17 UTC] [RATE] llama-3.3-70b-versatile: reserved 3255 tokens. Window: 6595/12000 TPM
+[21:54:19 UTC] [RATE] llama-3.3-70b-versatile: actual 916 tokens. Window: 4256/12000 TPM (35.5%)
+[21:54:19 UTC] [REFACTOR] Groq response (916 tokens, model=llama-3.3-70b-versatile)
+[21:54:19 UTC] [REFACTOR] Parsed 1 file change(s): process.c
+[21:54:19 UTC] [IMPROVE] [C] Applied 1 file change(s): process.c
+[21:54:19 UTC] [IMPROVE] Fixing JavaScript (failed=0, cov=0.0%)...
+[21:54:19 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[21:54:19 UTC] [RATE] llama-3.3-70b-versatile: est 4556 tokens (in~2056, out~2500)
+[21:54:19 UTC] [RATE] llama-3.3-70b-versatile: reserved 4556 tokens. Window: 8812/12000 TPM
+[21:54:25 UTC] [RATE] llama-3.3-70b-versatile: actual 2770 tokens. Window: 7026/12000 TPM (58.6%)
+[21:54:25 UTC] [REFACTOR] Groq response (2770 tokens, model=llama-3.3-70b-versatile)
+[21:54:25 UTC] [REFACTOR] Parsed 2 file change(s): script.js, generated.test.js
+[21:54:25 UTC] [IMPROVE] [JavaScript] Applied 2 file change(s): script.js, generated.test.js
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[21:54:25 UTC] [IMPROVE] --- Iteration 5 (target: cov>=95.0%, fail<=5.0%) ---
+[21:54:28 UTC] [IMPROVE] [Python] passed=4, failed=0, cov=80.0%
+[21:54:58 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[21:54:59 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[21:55:46 UTC] [IMPROVE] [JavaScript] passed=5, failed=0, cov=83.3%
+[21:55:46 UTC] [IMPROVE] i5: passed=9, failed=0, cov=81.7%, pass_rate=100.0%, fail=0.0%
+[21:55:46 UTC] [IMPROVE] New best state: cov=81.7%, pass=100.0% (score=90.8)
+[21:55:46 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[21:55:46 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[21:55:46 UTC] [RATE] llama-3.3-70b-versatile: est 5070 tokens (in~2570, out~2500)
+[21:55:46 UTC] [RATE] llama-3.3-70b-versatile: reserved 5070 tokens. Window: 5070/12000 TPM
+[21:55:49 UTC] [RATE] llama-3.3-70b-versatile: actual 3339 tokens. Window: 3339/12000 TPM (27.8%)
+[21:55:49 UTC] [REFACTOR] Groq response (3339 tokens, model=llama-3.3-70b-versatile)
+[21:55:49 UTC] [REFACTOR] Parsed 3 file change(s): server.java, src/main/java/server.java, src/test/java/GeneratedTest.java
+[21:55:49 UTC] [IMPROVE] [Java] Applied 3 file change(s): server.java, src/main/java/server.java, src/test/java/GeneratedTest.java
+[21:55:49 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[21:55:49 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=unknown
+[21:55:49 UTC] [RATE] llama-3.3-70b-versatile: est 3271 tokens (in~771, out~2500)
+[21:55:49 UTC] [RATE] llama-3.3-70b-versatile: reserved 3271 tokens. Window: 6610/12000 TPM
+[21:55:51 UTC] [RATE] llama-3.3-70b-versatile: actual 951 tokens. Window: 4290/12000 TPM (35.8%)
+[21:55:51 UTC] [REFACTOR] Groq response (951 tokens, model=llama-3.3-70b-versatile)
+[21:55:51 UTC] [REFACTOR] Parsed 1 file change(s): process.c
+[21:55:51 UTC] [IMPROVE] [C] Applied 1 file change(s): process.c
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[21:55:51 UTC] [IMPROVE] --- Iteration 6 (target: cov>=95.0%, fail<=5.0%) ---
+[21:55:54 UTC] [IMPROVE] [Python] passed=4, failed=0, cov=80.0%
+[21:56:37 UTC] [IMPROVE] [Java] passed=3, failed=2, cov=0.0%
+[21:56:37 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[21:57:19 UTC] [IMPROVE] [JavaScript] passed=5, failed=0, cov=83.3%
+[21:57:19 UTC] [IMPROVE] i6: passed=12, failed=2, cov=81.7%, pass_rate=85.7%, fail=14.3%
+[21:57:19 UTC] [IMPROVE] Fixing Java (failed=2, cov=0.0%)...
+[21:57:19 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=build_error
+[21:57:19 UTC] [RATE] llama-3.3-70b-versatile: est 5222 tokens (in~2722, out~2500)
+[21:57:19 UTC] [RATE] llama-3.3-70b-versatile: reserved 5222 tokens. Window: 5222/12000 TPM
+[21:57:23 UTC] [RATE] llama-3.3-70b-versatile: actual 4090 tokens. Window: 4090/12000 TPM (34.1%)
+[21:57:23 UTC] [REFACTOR] Groq response (4090 tokens, model=llama-3.3-70b-versatile)
+[21:57:23 UTC] [REFACTOR] Parsed 3 file change(s): server.java, src/test/java/GeneratedTest.java, pom.xml
+[21:57:23 UTC] [IMPROVE] [Java] Applied 3 file change(s): server.java, src/test/java/GeneratedTest.java, pom.xml
+[21:57:23 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[21:57:23 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=unknown
+[21:57:23 UTC] [RATE] llama-3.3-70b-versatile: est 3300 tokens (in~800, out~2500)
+[21:57:23 UTC] [RATE] llama-3.3-70b-versatile: reserved 3300 tokens. Window: 7390/12000 TPM
+[21:57:26 UTC] [RATE] llama-3.3-70b-versatile: actual 1358 tokens. Window: 5448/12000 TPM (45.4%)
+[21:57:26 UTC] [REFACTOR] Groq response (1358 tokens, model=llama-3.3-70b-versatile)
+[21:57:26 UTC] [REFACTOR] LLM indicates no code changes needed
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[21:57:26 UTC] [IMPROVE] --- Iteration 7 (target: cov>=95.0%, fail<=5.0%) ---
+[21:57:29 UTC] [IMPROVE] [Python] passed=4, failed=0, cov=80.0%
+[21:58:09 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[21:58:10 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[21:58:49 UTC] [IMPROVE] [JavaScript] passed=5, failed=0, cov=83.3%
+[21:58:49 UTC] [IMPROVE] i7: passed=9, failed=0, cov=81.7%, pass_rate=100.0%, fail=0.0%
+[21:58:49 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[21:58:49 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[21:58:49 UTC] [RATE] llama-3.3-70b-versatile: est 4121 tokens (in~1621, out~2500)
+[21:58:49 UTC] [RATE] llama-3.3-70b-versatile: reserved 4121 tokens. Window: 4121/12000 TPM
+[21:58:52 UTC] [RATE] llama-3.3-70b-versatile: actual 2123 tokens. Window: 2123/12000 TPM (17.7%)
+[21:58:52 UTC] [REFACTOR] Groq response (2123 tokens, model=llama-3.3-70b-versatile)
+[21:58:52 UTC] [REFACTOR] Parsed 2 file change(s): server.java, src/test/java/GeneratedTest.java
+[21:58:52 UTC] [IMPROVE] [Java] Applied 2 file change(s): server.java, src/test/java/GeneratedTest.java
+[21:58:52 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[21:58:52 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=unknown
+[21:58:52 UTC] [RATE] llama-3.3-70b-versatile: est 3300 tokens (in~800, out~2500)
+[21:58:52 UTC] [RATE] llama-3.3-70b-versatile: reserved 3300 tokens. Window: 5423/12000 TPM
+[21:58:53 UTC] [RATE] llama-3.3-70b-versatile: actual 1015 tokens. Window: 3138/12000 TPM (26.2%)
+[21:58:53 UTC] [REFACTOR] Groq response (1015 tokens, model=llama-3.3-70b-versatile)
+[21:58:53 UTC] [REFACTOR] Parsed 1 file change(s): process.c
+[21:58:53 UTC] [IMPROVE] [C] Applied 1 file change(s): process.c
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[21:58:53 UTC] [IMPROVE] --- Iteration 8 (target: cov>=95.0%, fail<=5.0%) ---
+[21:58:56 UTC] [IMPROVE] [Python] passed=4, failed=0, cov=80.0%
+[21:59:31 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[21:59:32 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[22:00:21 UTC] [IMPROVE] [JavaScript] passed=5, failed=0, cov=83.3%
+[22:00:21 UTC] [IMPROVE] i8: passed=9, failed=0, cov=81.7%, pass_rate=100.0%, fail=0.0%
+[22:00:21 UTC] [IMPROVE] Results unchanged from previous iteration (stagnation=1/2)
+[22:00:21 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[22:00:21 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[22:00:21 UTC] [RATE] llama-3.3-70b-versatile: est 4152 tokens (in~1652, out~2500)
+[22:00:21 UTC] [RATE] llama-3.3-70b-versatile: reserved 4152 tokens. Window: 4152/12000 TPM
+[22:00:24 UTC] [RATE] llama-3.3-70b-versatile: actual 2235 tokens. Window: 2235/12000 TPM (18.6%)
+[22:00:24 UTC] [REFACTOR] Groq response (2235 tokens, model=llama-3.3-70b-versatile)
+[22:00:24 UTC] [REFACTOR] Parsed 2 file change(s): server.java, src/test/java/GeneratedTest.java
+[22:00:24 UTC] [IMPROVE] [Java] Applied 2 file change(s): server.java, src/test/java/GeneratedTest.java
+[22:00:24 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[22:00:24 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=unknown
+[22:00:24 UTC] [RATE] llama-3.3-70b-versatile: est 3333 tokens (in~833, out~2500)
+[22:00:24 UTC] [RATE] llama-3.3-70b-versatile: reserved 3333 tokens. Window: 5568/12000 TPM
+[22:00:26 UTC] [RATE] llama-3.3-70b-versatile: actual 1015 tokens. Window: 3250/12000 TPM (27.1%)
+[22:00:26 UTC] [REFACTOR] Groq response (1015 tokens, model=llama-3.3-70b-versatile)
+[22:00:26 UTC] [REFACTOR] Parsed 1 file change(s): process.c
+[22:00:26 UTC] [IMPROVE] [C] Applied 1 file change(s): process.c
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[22:00:26 UTC] [IMPROVE] --- Iteration 9 (target: cov>=95.0%, fail<=5.0%) ---
+[22:00:29 UTC] [IMPROVE] [Python] passed=4, failed=0, cov=80.0%
+[22:01:03 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[22:01:03 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[22:01:48 UTC] [IMPROVE] [JavaScript] passed=5, failed=0, cov=83.3%
+[22:01:48 UTC] [IMPROVE] i9: passed=9, failed=0, cov=81.7%, pass_rate=100.0%, fail=0.0%
+[22:01:48 UTC] [IMPROVE] Results unchanged from previous iteration (stagnation=2/2)
+[22:01:48 UTC] [IMPROVE] Stagnation: results identical for 2 consecutive iterations despite code changes. Stopping to save API tokens.
+[22:01:48 UTC] [IMPROVE] Final state locked: coverage=81.66%, pass_rate=100.0%, improvement=60.0%
+[22:01:48 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[22:01:48 UTC] [SEC] Security analysis started (Groq LLM)...
+[22:01:48 UTC] [SEC] Scanning 10 files across 4 language(s): Python, Java, C, JavaScript...
+[22:01:48 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[22:01:48 UTC] [SEC] Batch 1/1: 10 file(s)...
+[22:01:48 UTC] [RATE] openai/gpt-oss-120b: est 5827 tokens (in~3327, out~2500)
+[22:01:48 UTC] [RATE] openai/gpt-oss-120b: reserved 5827 tokens. Window: 5827/8000 TPM
+[22:01:52 UTC] [RATE] openai/gpt-oss-120b: actual 4260 tokens. Window: 4260/8000 TPM (53.2%)
+[22:01:52 UTC] [SEC] Batch 1 response (4260 tokens)
+[22:01:52 UTC] [SEC] Fix attempt 1/3: 3 issue(s) to fix...
+[22:01:52 UTC] [RATE] openai/gpt-oss-120b: est 3266 tokens (in~766, out~2500)
+[22:01:52 UTC] [RATE] openai/gpt-oss-120b: reserved 3266 tokens. Window: 7526/8000 TPM
+[22:02:06 UTC] [RATE] openai/gpt-oss-120b: actual 1070 tokens. Window: 5330/8000 TPM (66.6%)
+[22:02:06 UTC] [SEC] Fix attempt 1 response (1070 tokens)
+[22:02:06 UTC] [SEC] Applied fixes to 1 file(s)
+[22:02:06 UTC] [SEC] Re-scanning after fix attempt 1...
+[22:02:06 UTC] [RATE] openai/gpt-oss-120b: est 3402 tokens (in~902, out~2500)
+[22:02:06 UTC] [RATE] openai/gpt-oss-120b: 5330/8000 TPM (+3402 would reach 8732). THRESHOLD 7600 hit → waiting 60s...
+[22:03:06 UTC] [RATE] openai/gpt-oss-120b: reserved 3402 tokens. Window: 3402/8000 TPM
+[22:03:07 UTC] [RATE] openai/gpt-oss-120b: actual 1045 tokens. Window: 1045/8000 TPM (13.1%)
+[22:03:07 UTC] [SEC] Attempt 1: fixed 3, 0 remaining (was 3)
+[22:03:07 UTC] [SEC] All security issues fixed after 1 attempt(s)!
+[22:03:08 UTC] [SEC] Overall risk: SAFE
+[22:03:08 UTC] [SEC] Issues detected: 3 (fixed: 3, unfixed: 0)
+[22:03:08 UTC] [SEC] Detected 3 security issue(s). Fixed 3, 0 remaining.
+[22:03:08 UTC] [SEC] Report saved: security_report.json
+[22:03:08 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[22:03:08 UTC] [DEPLOY] Deployment readiness evaluation started...
+[22:03:08 UTC] [DEPLOY] Score: 100.0% -- READY
+[22:03:08 UTC] [DEPLOY]   [PASS] Code Coverage (20%): 100/100 -- Code coverage: 81.7%.
+[22:03:08 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- All 3 security issue(s) were auto-fixed.
+[22:03:08 UTC] [DEPLOY]   [PASS] Dependency Health (15%): 100/100 -- No dependency manifests detected (project is self-contained).
+[22:03:08 UTC] [DEPLOY]   [PASS] Code Quality / Build (20%): 100/100 -- Build check passed internally.
+[22:03:08 UTC] [DEPLOY]   [PASS] Documentation Completeness (5%): 100/100 -- README file found in project root.
+[22:03:08 UTC] [DEPLOY]   [PASS] Test Stability (20%): 100/100 -- 9/9 tests passing (100.0% pass rate, 0.0% failure rate).
+[22:03:08 UTC] [DEPLOY] Project is deployment-ready with a readiness score of 100.0%. All major quality gates have been passed.
+[22:03:08 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[22:03:08 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[22:03:08 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[22:03:08 UTC] [DOCS] 3/3 functions need documentation.
+[22:03:08 UTC] [RATE] moonshotai/kimi-k2-instruct: est 2702 tokens (in~202, out~2500)
+[22:03:08 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 2702 tokens. Window: 2702/10000 TPM
+[22:03:10 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 354 tokens. Window: 354/10000 TPM (3.5%)
+[22:03:10 UTC] [DOCS] C batch 1: 1/1 docs generated (354 tokens)
+[22:03:10 UTC] [RATE] moonshotai/kimi-k2-instruct: est 2779 tokens (in~279, out~2500)
+[22:03:10 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 2779 tokens. Window: 3133/10000 TPM
+[22:03:12 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 440 tokens. Window: 794/10000 TPM (7.9%)
+[22:03:12 UTC] [DOCS] JavaScript batch 1: 1/1 docs generated (440 tokens)
+[22:03:12 UTC] [RATE] moonshotai/kimi-k2-instruct: est 2831 tokens (in~331, out~2500)
+[22:03:12 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 2831 tokens. Window: 3625/10000 TPM
+[22:03:14 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 461 tokens. Window: 1255/10000 TPM (12.6%)
+[22:03:14 UTC] [DOCS] Java batch 1: 1/1 docs generated (461 tokens)
+[22:03:14 UTC] [RATE] moonshotai/kimi-k2-instruct: est 1103 tokens (in~103, out~1000)
+[22:03:14 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 1103 tokens. Window: 2358/10000 TPM
+[22:03:16 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 152 tokens. Window: 1407/10000 TPM (14.1%)
+[22:03:16 UTC] [DOCS] Module docs generated for 3 modules (152 tokens).
+[22:03:16 UTC] [RATE] moonshotai/kimi-k2-instruct: est 589 tokens (in~89, out~500)
+[22:03:16 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 589 tokens. Window: 1996/10000 TPM
+[22:03:18 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 212 tokens. Window: 1619/10000 TPM (16.2%)
+[22:03:18 UTC] [DOCS] Project summary generated (212 tokens).
+[22:03:18 UTC] [DOCS] Test documentation generated (3 test files documented).
+[22:03:18 UTC] [DOCS] Iteration summary generated (8 iterations).
+[22:03:18 UTC] [DOCS] Documentation generation complete. 3 functions, 3 modules documented.
+[22:03:18 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[22:03:18 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 98.8%
+[22:03:18 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[22:03:18 UTC] [REPORT] Final report generation started...
+[22:03:26 UTC] [REPORT] Final project assembled: final_project/
+[22:03:26 UTC] [REPORT] final_report.json generated.
+[22:03:28 UTC] [REPORT] PDF report generated: final_report.pdf
+[22:03:28 UTC] [REPORT] Handoff -> Phase 13 (Artifact Packaging)
+[22:03:28 UTC] [PACKAGE] Artifact packaging started...
+[22:03:38 UTC] [PACKAGE] Staged 6726 files across 9 directories.
+[22:07:22 UTC] [PACKAGE] autonova_output.zip created (10905.9 KB)
+[22:07:24 UTC] [PACKAGE] Job COMPLETED. Download autonova_output.zip ready.

@@ -1,0 +1,176 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-8.3.3, pluggy-1.6.0
+rootdir: R:\ntmr\Claude\backend
+plugins: anyio-4.10.0, langsmith-0.4.17, cov-5.0.0
+collected 5 items / 17 errors
+
+=================================== ERRORS ====================================
+_ ERROR collecting workspace/33223bc5-c2ea-47fe-b93f-bb98dbc42e0e/extracted_project/tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\33223bc5-c2ea-47fe-b93f-bb98dbc42e0e\extracted_project\tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\33223bc5-c2ea-47fe-b93f-bb98dbc42e0e\extracted_project\tests\test_generated.py:3: in <module>
+    from app import app, db
+E   ModuleNotFoundError: No module named 'app'
+_ ERROR collecting workspace/33223bc5-c2ea-47fe-b93f-bb98dbc42e0e/final_project/generated_tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\33223bc5-c2ea-47fe-b93f-bb98dbc42e0e\final_project\generated_tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\33223bc5-c2ea-47fe-b93f-bb98dbc42e0e\final_project\generated_tests\test_generated.py:3: in <module>
+    from app import app, db
+E   ModuleNotFoundError: No module named 'app'
+_ ERROR collecting workspace/33223bc5-c2ea-47fe-b93f-bb98dbc42e0e/final_project/improved_source_code/tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\33223bc5-c2ea-47fe-b93f-bb98dbc42e0e\final_project\improved_source_code\tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\33223bc5-c2ea-47fe-b93f-bb98dbc42e0e\final_project\improved_source_code\tests\test_generated.py:3: in <module>
+    from app import app, db
+E   ModuleNotFoundError: No module named 'app'
+_ ERROR collecting workspace/464b23a5-e248-4b61-9b2d-ae73f8fe11dc/extracted_project/tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\464b23a5-e248-4b61-9b2d-ae73f8fe11dc\extracted_project\tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\464b23a5-e248-4b61-9b2d-ae73f8fe11dc\extracted_project\tests\test_generated.py:2: in <module>
+    from yourapplication import app, db
+E   ModuleNotFoundError: No module named 'yourapplication'
+_ ERROR collecting workspace/464b23a5-e248-4b61-9b2d-ae73f8fe11dc/final_project/generated_tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\464b23a5-e248-4b61-9b2d-ae73f8fe11dc\final_project\generated_tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\464b23a5-e248-4b61-9b2d-ae73f8fe11dc\final_project\generated_tests\test_generated.py:2: in <module>
+    from yourapplication import app, db
+E   ModuleNotFoundError: No module named 'yourapplication'
+_ ERROR collecting workspace/464b23a5-e248-4b61-9b2d-ae73f8fe11dc/final_project/improved_source_code/tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\464b23a5-e248-4b61-9b2d-ae73f8fe11dc\final_project\improved_source_code\tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\464b23a5-e248-4b61-9b2d-ae73f8fe11dc\final_project\improved_source_code\tests\test_generated.py:2: in <module>
+    from yourapplication import app, db
+E   ModuleNotFoundError: No module named 'yourapplication'
+_ ERROR collecting workspace/57b54538-caeb-46ad-8025-cc0df4b30228/extracted_project/tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\57b54538-caeb-46ad-8025-cc0df4b30228\extracted_project\tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\57b54538-caeb-46ad-8025-cc0df4b30228\extracted_project\tests\test_generated.py:2: in <module>
+    from yourapplication import app, db
+E   ModuleNotFoundError: No module named 'yourapplication'
+_ ERROR collecting workspace/57b54538-caeb-46ad-8025-cc0df4b30228/final_project/generated_tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\57b54538-caeb-46ad-8025-cc0df4b30228\final_project\generated_tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\57b54538-caeb-46ad-8025-cc0df4b30228\final_project\generated_tests\test_generated.py:2: in <module>
+    from yourapplication import app, db
+E   ModuleNotFoundError: No module named 'yourapplication'
+_ ERROR collecting workspace/57b54538-caeb-46ad-8025-cc0df4b30228/final_project/improved_source_code/tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\57b54538-caeb-46ad-8025-cc0df4b30228\final_project\improved_source_code\tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\57b54538-caeb-46ad-8025-cc0df4b30228\final_project\improved_source_code\tests\test_generated.py:2: in <module>
+    from yourapplication import app, db
+E   ModuleNotFoundError: No module named 'yourapplication'
+_ ERROR collecting workspace/5d95943b-a60f-4b71-b2d0-06345de9c76e/extracted_project/tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\5d95943b-a60f-4b71-b2d0-06345de9c76e\extracted_project\tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\5d95943b-a60f-4b71-b2d0-06345de9c76e\extracted_project\tests\test_generated.py:3: in <module>
+    from app import app, db
+E   ModuleNotFoundError: No module named 'app'
+_ ERROR collecting workspace/5d95943b-a60f-4b71-b2d0-06345de9c76e/final_project/generated_tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\5d95943b-a60f-4b71-b2d0-06345de9c76e\final_project\generated_tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\5d95943b-a60f-4b71-b2d0-06345de9c76e\final_project\generated_tests\test_generated.py:3: in <module>
+    from app import app, db
+E   ModuleNotFoundError: No module named 'app'
+_ ERROR collecting workspace/5d95943b-a60f-4b71-b2d0-06345de9c76e/final_project/improved_source_code/tests/test_generated.py _
+ImportError while importing test module 'R:\ntmr\Claude\backend\workspace\5d95943b-a60f-4b71-b2d0-06345de9c76e\final_project\improved_source_code\tests\test_generated.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+workspace\5d95943b-a60f-4b71-b2d0-06345de9c76e\final_project\improved_source_code\tests\test_generated.py:3: in <module>
+    from app import app, db
+E   ModuleNotFoundError: No module named 'app'
+_ ERROR collecting workspace/c094464b-d6ea-492d-85c9-9dbf701695d2/final_project/generated_tests/test_generated.py _
+import file mismatch:
+imported module 'test_generated' has this __file__ attribute:
+  R:\ntmr\Claude\backend\workspace\c094464b-d6ea-492d-85c9-9dbf701695d2\extracted_project\tests\test_generated.py
+which is not the same as the test file we want to collect:
+  R:\ntmr\Claude\backend\workspace\c094464b-d6ea-492d-85c9-9dbf701695d2\final_project\generated_tests\test_generated.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting workspace/c094464b-d6ea-492d-85c9-9dbf701695d2/final_project/improved_source_code/tests/test_generated.py _
+import file mismatch:
+imported module 'test_generated' has this __file__ attribute:
+  R:\ntmr\Claude\backend\workspace\c094464b-d6ea-492d-85c9-9dbf701695d2\extracted_project\tests\test_generated.py
+which is not the same as the test file we want to collect:
+  R:\ntmr\Claude\backend\workspace\c094464b-d6ea-492d-85c9-9dbf701695d2\final_project\improved_source_code\tests\test_generated.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting workspace/f480fe42-2658-430d-a391-c298f2724187/extracted_project/tests/test_generated.py _
+import file mismatch:
+imported module 'test_generated' has this __file__ attribute:
+  R:\ntmr\Claude\backend\workspace\c094464b-d6ea-492d-85c9-9dbf701695d2\extracted_project\tests\test_generated.py
+which is not the same as the test file we want to collect:
+  R:\ntmr\Claude\backend\workspace\f480fe42-2658-430d-a391-c298f2724187\extracted_project\tests\test_generated.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting workspace/f480fe42-2658-430d-a391-c298f2724187/final_project/generated_tests/test_generated.py _
+import file mismatch:
+imported module 'test_generated' has this __file__ attribute:
+  R:\ntmr\Claude\backend\workspace\c094464b-d6ea-492d-85c9-9dbf701695d2\extracted_project\tests\test_generated.py
+which is not the same as the test file we want to collect:
+  R:\ntmr\Claude\backend\workspace\f480fe42-2658-430d-a391-c298f2724187\final_project\generated_tests\test_generated.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+_ ERROR collecting workspace/f480fe42-2658-430d-a391-c298f2724187/final_project/improved_source_code/tests/test_generated.py _
+import file mismatch:
+imported module 'test_generated' has this __file__ attribute:
+  R:\ntmr\Claude\backend\workspace\c094464b-d6ea-492d-85c9-9dbf701695d2\extracted_project\tests\test_generated.py
+which is not the same as the test file we want to collect:
+  R:\ntmr\Claude\backend\workspace\f480fe42-2658-430d-a391-c298f2724187\final_project\improved_source_code\tests\test_generated.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+============================== warnings summary ===============================
+test_engine\test_mapper.py:20
+  R:\ntmr\Claude\backend\test_engine\test_mapper.py:20: PytestCollectionWarning: cannot collect test class 'TestMapping' because it has a __init__ constructor (from: test_engine/test_mapper.py)
+    class TestMapping:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR workspace/33223bc5-c2ea-47fe-b93f-bb98dbc42e0e/extracted_project/tests/test_generated.py
+ERROR workspace/33223bc5-c2ea-47fe-b93f-bb98dbc42e0e/final_project/generated_tests/test_generated.py
+ERROR workspace/33223bc5-c2ea-47fe-b93f-bb98dbc42e0e/final_project/improved_source_code/tests/test_generated.py
+ERROR workspace/464b23a5-e248-4b61-9b2d-ae73f8fe11dc/extracted_project/tests/test_generated.py
+ERROR workspace/464b23a5-e248-4b61-9b2d-ae73f8fe11dc/final_project/generated_tests/test_generated.py
+ERROR workspace/464b23a5-e248-4b61-9b2d-ae73f8fe11dc/final_project/improved_source_code/tests/test_generated.py
+ERROR workspace/57b54538-caeb-46ad-8025-cc0df4b30228/extracted_project/tests/test_generated.py
+ERROR workspace/57b54538-caeb-46ad-8025-cc0df4b30228/final_project/generated_tests/test_generated.py
+ERROR workspace/57b54538-caeb-46ad-8025-cc0df4b30228/final_project/improved_source_code/tests/test_generated.py
+ERROR workspace/5d95943b-a60f-4b71-b2d0-06345de9c76e/extracted_project/tests/test_generated.py
+ERROR workspace/5d95943b-a60f-4b71-b2d0-06345de9c76e/final_project/generated_tests/test_generated.py
+ERROR workspace/5d95943b-a60f-4b71-b2d0-06345de9c76e/final_project/improved_source_code/tests/test_generated.py
+ERROR workspace/c094464b-d6ea-492d-85c9-9dbf701695d2/final_project/generated_tests/test_generated.py
+ERROR workspace/c094464b-d6ea-492d-85c9-9dbf701695d2/final_project/improved_source_code/tests/test_generated.py
+ERROR workspace/f480fe42-2658-430d-a391-c298f2724187/extracted_project/tests/test_generated.py
+ERROR workspace/f480fe42-2658-430d-a391-c298f2724187/final_project/generated_tests/test_generated.py
+ERROR workspace/f480fe42-2658-430d-a391-c298f2724187/final_project/improved_source_code/tests/test_generated.py
+!!!!!!!!!!!!!!!!!! Interrupted: 17 errors during collection !!!!!!!!!!!!!!!!!!!
+======================== 1 warning, 17 errors in 1.23s ========================

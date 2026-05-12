@@ -1,0 +1,17 @@
+{
+  "job_id": "e1bb4621-0fcc-49b9-b830-1a2f04701364",
+  "comparisons": [
+    {
+      "function_id": "hello.py::hello",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    }
+  ],
+  "mismatch_count": 0,
+  "critical_count": 0,
+  "high_count": 0
+}

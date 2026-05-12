@@ -1,0 +1,93 @@
+{
+  "job_id": "7ada8c2d-e219-42e5-bd67-2c43435d9d7a",
+  "intents": {
+    "app_routes.py::calculate_average": {
+      "function_id": "app_routes.py::calculate_average",
+      "purpose": "Function 'calculate_average' - LLM call failed, intent unknown",
+      "inputs": "none",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "auth_utils.py::validate_and_hash_password": {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "purpose": "Function 'validate_and_hash_password' - LLM call failed, intent unknown",
+      "inputs": "password",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "auth_utils.py::create_session_token": {
+      "function_id": "auth_utils.py::create_session_token",
+      "purpose": "Function 'create_session_token' - LLM call failed, intent unknown",
+      "inputs": "user_id",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "db_manager.py::DatabaseManager.__init__": {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "purpose": "Function '__init__' - LLM call failed, intent unknown",
+      "inputs": "self",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "db_manager.py::DatabaseManager.open_connection": {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "purpose": "Function 'open_connection' - LLM call failed, intent unknown",
+      "inputs": "self",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "db_manager.py::DatabaseManager.get_user_status": {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "purpose": "Function 'get_user_status' - LLM call failed, intent unknown",
+      "inputs": "self, username",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "db_manager.py::DatabaseManager.deactivate_user": {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "purpose": "Function 'deactivate_user' - LLM call failed, intent unknown",
+      "inputs": "self, username",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "db_manager.py::DatabaseManager.close_connection": {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "purpose": "Function 'close_connection' - LLM call failed, intent unknown",
+      "inputs": "self",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    }
+  }
+}

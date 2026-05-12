@@ -1,0 +1,86 @@
+{
+  "job_id": "431a4643-db84-4b82-8f35-2ed8ed862c88",
+  "generated_at": "2026-05-09T15:16:59.929348+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 6 security issue(s). Fixed 6, 0 remaining.",
+  "scanned_files": 12,
+  "issue_count": 6,
+  "fixed_count": 6,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "injection",
+      "title": "Unsafe eval with unsanitized command-line argument",
+      "explanation": "sentiment.py concatenates user\u2011supplied sys.argv[1] into an eval string (\"print(\" + data + \")\"). An attacker can supply malicious Python code, leading to remote code execution on the host running the script.",
+      "affected_files": [
+        "sentiment.py"
+      ],
+      "fix_explanation": "Replace eval with safe handling. Parse the argument and validate it, or use a whitelist of allowed expressions. If printing is needed, use print(data) directly without eval.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "critical",
+      "category": "unsafe_command",
+      "title": "Command injection via Runtime.exec in server.java",
+      "explanation": "The Java server reads raw input from a socket and appends it to a command string passed to Runtime.getRuntime().exec(\"python sentiment.py \" + input). An attacker controlling the socket can inject additional shell arguments or commands, achieving arbitrary code execution on the server.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Do not build command lines with untrusted input. Use ProcessBuilder with separate argument list, validate/whitelist the input, or avoid invoking external processes altogether. Example: new ProcessBuilder(\"python\",\"sentiment.py\", sanitizedInput).start();",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "critical",
+      "category": "memory_issue",
+      "title": "Buffer overflow via gets() in process.c",
+      "explanation": "process.c uses the deprecated gets() function to read into a fixed 50\u2011byte buffer without bounds checking. An attacker can supply more than 49 characters, overwriting the stack and potentially executing arbitrary code.",
+      "affected_files": [
+        "process.c"
+      ],
+      "fix_explanation": "Replace gets() with a bounded input function such as fgets(input, sizeof(input), stdin). Ensure the buffer size matches the maximum expected input and always null\u2011terminate.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "high",
+      "category": "injection",
+      "title": "Format string vulnerability in process.c",
+      "explanation": "The program calls printf(input) where input comes directly from the attacker via gets(). This allows an attacker to supply format specifiers (e.g., %x, %n) to read or write arbitrary memory, leading to information disclosure or code execution.",
+      "affected_files": [
+        "process.c"
+      ],
+      "fix_explanation": "Never pass user\u2011controlled data as the format string. Use printf(\"%s\", input) or write to stdout with fputs/fwrite after proper sanitisation.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "high",
+      "category": "injection",
+      "title": "DOM\u2011based XSS in script.js",
+      "explanation": "submitFeedback() inserts the raw values of the \"name\" and \"feedback\" fields into innerHTML without escaping. An attacker can supply a payload like \"<script>\u2026</script>\" which will be executed in the browser, compromising user data and session.",
+      "affected_files": [
+        "script.js"
+      ],
+      "fix_explanation": "Escape or sanitize user input before inserting into the DOM. Use textContent instead of innerHTML, or a library that safely encodes HTML entities. Example: document.getElementById('output').textContent = `User: ${name}\\n${feedback}`;",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "low",
+      "category": "insecure_file",
+      "title": "Unvalidated logging of client input to data.txt",
+      "explanation": "The Java server writes the raw socket input to data.txt without validation. Malicious input could inject newlines or control characters, corrupting log files or facilitating log\u2011injection attacks.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Validate or sanitize the input before writing to the file. Encode control characters or use a structured logging format that separates fields safely.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    }
+  ]
+}

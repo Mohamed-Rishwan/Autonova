@@ -1,0 +1,189 @@
+{
+  "job_id": "374b5a71-0f45-4d43-bffa-c5c2849dcc8c",
+  "functions": [
+    {
+      "function_id": "app_routes.py::calculate_average",
+      "file_path": "app_routes.py",
+      "language": "Python",
+      "name": "calculate_average",
+      "class_name": "",
+      "line_start": 6,
+      "line_end": 25,
+      "parameters": [],
+      "return_type": "",
+      "docstring": "INTENT: \n    Receives a list of numbers in JSON format and returns the mean average.\n    Expected Input: {\"numbers\": [10, 20, 30]}",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def calculate_average():\n    \"\"\"\n    INTENT: \n    Receives a list of numbers in JSON format and returns the mean average.\n    Expected Input: {\"numbers\": [10, 20, 30]}\n    \"\"\"\n    data = request.get_json()\n    \n\n    numbers = data.get(\"numbers\")\n\n    total = 0\n    for n in numbers:\n        total += n\n\n\n    avg = total / len(numbers)\n\n\n    return jsonify({\"average\": avg})"
+    },
+    {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "file_path": "auth_utils.py",
+      "language": "Python",
+      "name": "validate_and_hash_password",
+      "class_name": "",
+      "line_start": 4,
+      "line_end": 16,
+      "parameters": [
+        {
+          "name": "password",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "INTENT:\n    Ensures password is at least 8 characters and contains a digit. \n    Returns a SHA-256 hash.",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def validate_and_hash_password(password):\n    \"\"\"\n    INTENT:\n    Ensures password is at least 8 characters and contains a digit. \n    Returns a SHA-256 hash.\n    \"\"\"\n\n    if len(password) < 8 or not any(char.isdigit() for char in password):\n        return None\n\n\n    hashed_password = hashlib.sha256(password.encode()).hexdigest()\n    return hashed_password"
+    },
+    {
+      "function_id": "auth_utils.py::create_session_token",
+      "file_path": "auth_utils.py",
+      "language": "Python",
+      "name": "create_session_token",
+      "class_name": "",
+      "line_start": 18,
+      "line_end": 24,
+      "parameters": [
+        {
+          "name": "user_id",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "INTENT: Generates a unique session token based on user_id and timestamp.",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def create_session_token(user_id):\n    \"\"\"\n    INTENT: Generates a unique session token based on user_id and timestamp.\n    \"\"\"\n\n    token = f\"SESSION_{user_id}_{int(time.time())}\"\n    return token"
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "file_path": "db_manager.py",
+      "language": "Python",
+      "name": "__init__",
+      "class_name": "DatabaseManager",
+      "line_start": 2,
+      "line_end": 4,
+      "parameters": [
+        {
+          "name": "self",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "    def __init__(self):\n        self.connection_open = False\n        self.users = {\"admin\": \"active\", \"guest\": \"inactive\"}"
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "file_path": "db_manager.py",
+      "language": "Python",
+      "name": "open_connection",
+      "class_name": "DatabaseManager",
+      "line_start": 6,
+      "line_end": 8,
+      "parameters": [
+        {
+          "name": "self",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "    def open_connection(self):\n        self.connection_open = True\n        return \"Connection Success\""
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "file_path": "db_manager.py",
+      "language": "Python",
+      "name": "get_user_status",
+      "class_name": "DatabaseManager",
+      "line_start": 10,
+      "line_end": 15,
+      "parameters": [
+        {
+          "name": "self",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "username",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "INTENT: Fetches the status of a user. Connection must be open first.",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "    def get_user_status(self, username):\n        \"\"\"\n        INTENT: Fetches the status of a user. Connection must be open first.\n        \"\"\"\n\n        return self.users.get(username)"
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "file_path": "db_manager.py",
+      "language": "Python",
+      "name": "deactivate_user",
+      "class_name": "DatabaseManager",
+      "line_start": 17,
+      "line_end": 23,
+      "parameters": [
+        {
+          "name": "self",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "username",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "INTENT: Changes user status to 'inactive'.",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "    def deactivate_user(self, username):\n        \"\"\"\n        INTENT: Changes user status to 'inactive'.\n        \"\"\"\n\n        self.users[username] = \"inactive\"\n        return True"
+    },
+    {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "file_path": "db_manager.py",
+      "language": "Python",
+      "name": "close_connection",
+      "class_name": "DatabaseManager",
+      "line_start": 25,
+      "line_end": 27,
+      "parameters": [
+        {
+          "name": "self",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "    def close_connection(self):\n\n        self.connection_open = False"
+    }
+  ],
+  "total_count": 8,
+  "language_counts": {
+    "Python": 8
+  }
+}

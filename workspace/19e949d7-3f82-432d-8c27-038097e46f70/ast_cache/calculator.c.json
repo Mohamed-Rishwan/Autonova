@@ -1,0 +1,110 @@
+[
+  {
+    "function_id": "calculator.c::add",
+    "file_path": "calculator.c",
+    "language": "C",
+    "name": "add",
+    "class_name": "",
+    "line_start": 2,
+    "line_end": 9,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "int",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "int",
+        "default_value": ""
+      }
+    ],
+    "return_type": "int",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "\nint add(int a, int b) { return a + b; }\nint subtract(int a, int b) { return a - b; }\nint multiply(int a, int b) { return a * b; }\ndouble divide(double a, double b) {\n    if (b == 0) return 0;\n    return a / b;\n}"
+  },
+  {
+    "function_id": "calculator.c::subtract",
+    "file_path": "calculator.c",
+    "language": "C",
+    "name": "subtract",
+    "class_name": "",
+    "line_start": 4,
+    "line_end": 9,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "int",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "int",
+        "default_value": ""
+      }
+    ],
+    "return_type": "int",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "int subtract(int a, int b) { return a - b; }\nint multiply(int a, int b) { return a * b; }\ndouble divide(double a, double b) {\n    if (b == 0) return 0;\n    return a / b;\n}"
+  },
+  {
+    "function_id": "calculator.c::multiply",
+    "file_path": "calculator.c",
+    "language": "C",
+    "name": "multiply",
+    "class_name": "",
+    "line_start": 5,
+    "line_end": 9,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "int",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "int",
+        "default_value": ""
+      }
+    ],
+    "return_type": "int",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "int multiply(int a, int b) { return a * b; }\ndouble divide(double a, double b) {\n    if (b == 0) return 0;\n    return a / b;\n}"
+  },
+  {
+    "function_id": "calculator.c::divide",
+    "file_path": "calculator.c",
+    "language": "C",
+    "name": "divide",
+    "class_name": "",
+    "line_start": 6,
+    "line_end": 9,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "double",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "double",
+        "default_value": ""
+      }
+    ],
+    "return_type": "double",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "double divide(double a, double b) {\n    if (b == 0) return 0;\n    return a / b;\n}"
+  }
+]

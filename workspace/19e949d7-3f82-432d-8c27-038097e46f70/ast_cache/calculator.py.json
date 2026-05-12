@@ -1,0 +1,110 @@
+[
+  {
+    "function_id": "calculator.py::add",
+    "file_path": "calculator.py",
+    "language": "Python",
+    "name": "add",
+    "class_name": "",
+    "line_start": 1,
+    "line_end": 2,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "def add(a, b):\n    return a + b"
+  },
+  {
+    "function_id": "calculator.py::subtract",
+    "file_path": "calculator.py",
+    "language": "Python",
+    "name": "subtract",
+    "class_name": "",
+    "line_start": 4,
+    "line_end": 5,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "def subtract(a, b):\n    return a - b"
+  },
+  {
+    "function_id": "calculator.py::multiply",
+    "file_path": "calculator.py",
+    "language": "Python",
+    "name": "multiply",
+    "class_name": "",
+    "line_start": 7,
+    "line_end": 8,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "def multiply(a, b):\n    return a * b"
+  },
+  {
+    "function_id": "calculator.py::divide",
+    "file_path": "calculator.py",
+    "language": "Python",
+    "name": "divide",
+    "class_name": "",
+    "line_start": 10,
+    "line_end": 13,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "def divide(a, b):\n    if b == 0:\n        raise ValueError(\"Cannot divide by zero\")\n    return a / b"
+  }
+]

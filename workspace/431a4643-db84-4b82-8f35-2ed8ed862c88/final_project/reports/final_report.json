@@ -1,0 +1,165 @@
+{
+  "job_id": "431a4643-db84-4b82-8f35-2ed8ed862c88",
+  "generated_at": "2026-05-09T15:17:15.442697+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 100.0,
+    "total_tests": 8,
+    "passed_tests": 0,
+    "failed_tests": 8,
+    "pass_rate": 0.0,
+    "failure_rate": 100.0
+  },
+  "failure_analysis": {
+    "failure_rate": 100.0,
+    "failed_tests": 8,
+    "iterations_run": 4
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 6,
+    "summary": "Detected 6 security issue(s). Fixed 6, 0 remaining."
+  },
+  "improvement_history": {
+    "total_iterations": 4,
+    "improvement_pct": 0.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 6,
+        "total": 6,
+        "coverage": 100.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 0,
+        "failed": 7,
+        "total": 7,
+        "coverage": 31.33,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 3,
+        "passed": 0,
+        "failed": 8,
+        "total": 8,
+        "coverage": 66.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 4,
+        "passed": 0,
+        "failed": 8,
+        "total": 8,
+        "coverage": 66.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 78.75,
+    "verdict": "conditional",
+    "summary": "Project may be deployed with caution (score 78.8%). Address before production release: Test Stability. Review individual check details for remediation steps.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Code coverage: 100.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "All 6 security issue(s) were auto-fixed."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "No dependency manifests detected (project is self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 75.0,
+        "weight": 20.0,
+        "detail": "Minor build warnings detected; tests executed successfully."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 5.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": false,
+        "score": 25.0,
+        "weight": 20.0,
+        "detail": "0/8 tests passing (0.0% pass rate, 100.0% failure rate)."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 3,
+    "intents_generated": 3,
+    "behaviors_analyzed": 3,
+    "mismatches_detected": 3,
+    "mismatch_details": [
+      {
+        "function_id": "process.c::main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Input string longer than 49 characters (causes stack overflow), Input containing format specifiers that trigger undefined behavior, Input containing null bytes that terminate the string prematurely), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "script.js::submitFeedback",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (document.getElementById() returns null for any required element, Fetch request fails (network issues, server errors), JSON.stringify() throws exception (unlikely but possible with circular references)), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "server.java::server.main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 5 failure conditions (ServerSocket fails to bind to port 8080, Client sends null/empty input, FileWriter fails to open/append to file), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

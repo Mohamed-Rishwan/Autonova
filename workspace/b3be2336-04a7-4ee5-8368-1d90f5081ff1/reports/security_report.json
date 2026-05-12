@@ -1,0 +1,48 @@
+{
+  "job_id": "b3be2336-04a7-4ee5-8368-1d90f5081ff1",
+  "generated_at": "2026-04-08T22:03:08.004955+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 3 security issue(s). Fixed 3, 0 remaining.",
+  "scanned_files": 10,
+  "issue_count": 3,
+  "fixed_count": 3,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated input passed to external process",
+      "explanation": "The server reads a line from a socket and forwards the raw input as an argument to ProcessBuilder (\"python sentiment.py\" and \"process\"). Because the input is not validated or sanitized, a malicious client could supply specially crafted data that triggers unexpected behavior or exploitation in the called scripts/binaries, potentially leading to command injection or denial\u2011of\u2011service.",
+      "affected_files": [
+        "server.java"
+      ],
+      "fix_explanation": "Validate and sanitize the received input before using it. Restrict allowed characters (e.g., alphanumerics) or length, and reject or escape any dangerous content. Consider using a whitelist of acceptable values and avoid passing raw user data to external processes.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "misconfiguration",
+      "title": "Unauthenticated open socket listener",
+      "explanation": "The Java server binds to port 8080 on all interfaces and accepts a connection without any authentication or access control. Any remote attacker can connect, send arbitrary data, and trigger the unsafe input handling described above, effectively gaining a foothold to exploit the system.",
+      "affected_files": [
+        "server.java"
+      ],
+      "fix_explanation": "Implement proper authentication (e.g., TLS client certificates, token\u2011based auth) and restrict the listening address to localhost if external access is not required. Add access\u2011control checks before processing client data.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "low",
+      "category": "insecure_file",
+      "title": "User\u2011controlled data written to file without sanitization",
+      "explanation": "The server writes the raw socket input directly to \"data.txt\". An attacker could inject newline characters or malicious payloads that later get processed by other tools, leading to log injection or data corruption.",
+      "affected_files": [
+        "server.java"
+      ],
+      "fix_explanation": "Sanitize or encode the input before writing to the file. Remove control characters, limit length, and consider using a structured format (e.g., JSON) with proper escaping.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    }
+  ]
+}

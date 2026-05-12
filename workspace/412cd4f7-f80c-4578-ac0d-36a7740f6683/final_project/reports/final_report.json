@@ -1,0 +1,280 @@
+{
+  "job_id": "412cd4f7-f80c-4578-ac0d-36a7740f6683",
+  "generated_at": "2026-04-04T11:03:28.635126+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python"
+  ],
+  "coverage_report": {
+    "coverage": 24.0,
+    "total_tests": 6,
+    "passed_tests": 0,
+    "failed_tests": 6,
+    "pass_rate": 0.0,
+    "failure_rate": 100.0
+  },
+  "failure_analysis": {
+    "failure_rate": 100.0,
+    "failed_tests": 6,
+    "iterations_run": 10
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 0,
+    "summary": "Batch 1 scan failed: 'str' object has no attribute 'get'"
+  },
+  "improvement_history": {
+    "total_iterations": 10,
+    "improvement_pct": 5.45,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 1,
+        "total": 1,
+        "coverage": 12.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 10,
+        "passed": 0,
+        "failed": 6,
+        "total": 6,
+        "coverage": 24.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": true,
+        "improvement_pct": 5.45
+      },
+      {
+        "iteration": 2,
+        "passed": 4,
+        "failed": 17,
+        "total": 21,
+        "coverage": 78.0,
+        "pass_rate": 19.05,
+        "failure_rate": 80.95,
+        "build_ok": true,
+        "improvement_pct": 41.43
+      },
+      {
+        "iteration": 3,
+        "passed": 10,
+        "failed": 11,
+        "total": 21,
+        "coverage": 78.0,
+        "pass_rate": 47.62,
+        "failure_rate": 52.38,
+        "build_ok": true,
+        "improvement_pct": 58.57
+      },
+      {
+        "iteration": 4,
+        "passed": 11,
+        "failed": 10,
+        "total": 21,
+        "coverage": 78.0,
+        "pass_rate": 52.38,
+        "failure_rate": 47.62,
+        "build_ok": true,
+        "improvement_pct": 61.43
+      },
+      {
+        "iteration": 5,
+        "passed": 9,
+        "failed": 12,
+        "total": 21,
+        "coverage": 72.0,
+        "pass_rate": 42.86,
+        "failure_rate": 57.14,
+        "build_ok": true,
+        "improvement_pct": 52.99
+      },
+      {
+        "iteration": 6,
+        "passed": 5,
+        "failed": 16,
+        "total": 21,
+        "coverage": 78.0,
+        "pass_rate": 23.81,
+        "failure_rate": 76.19,
+        "build_ok": true,
+        "improvement_pct": 44.29
+      },
+      {
+        "iteration": 7,
+        "passed": 17,
+        "failed": 4,
+        "total": 21,
+        "coverage": 96.0,
+        "pass_rate": 80.95,
+        "failure_rate": 19.05,
+        "build_ok": true,
+        "improvement_pct": 86.75
+      },
+      {
+        "iteration": 8,
+        "passed": 0,
+        "failed": 1,
+        "total": 1,
+        "coverage": 18.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 2.73
+      },
+      {
+        "iteration": 9,
+        "passed": 0,
+        "failed": 6,
+        "total": 6,
+        "coverage": 25.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": true,
+        "improvement_pct": 5.91
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 55.0,
+    "verdict": "not_ready",
+    "summary": "Project is not deployment-ready (score 55.0%). Critical gaps: Code Coverage, Test Stability. Recommended actions: increase test coverage to at least 80%; fix failing tests to achieve >= 95% pass rate.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": false,
+        "score": 0.0,
+        "weight": 15.0,
+        "detail": "Code coverage: 24.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "No security issues detected."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 50.0,
+        "weight": 10.0,
+        "detail": "No dependency manifests detected (project may be self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Build completed successfully."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 10.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "0/6 tests passing (0.0% pass rate, 100.0% failure rate)."
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "score": 50.0,
+        "weight": 5.0,
+        "detail": "No explicit config files detected."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 8,
+    "intents_generated": 8,
+    "behaviors_analyzed": 8,
+    "mismatches_detected": 8,
+    "mismatch_details": [
+      {
+        "function_id": "app_routes.py::calculate_average",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (Invalid JSON format in request, Numbers list contains non-numeric values, Request missing 'numbers' key), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "auth_utils.py::create_session_token",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Invalid user ID format, Time function returns negative value, String formatting errors), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "auth_utils.py::validate_and_hash_password",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Password length < 8 characters, Password contains no digits, Non-string input types), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.__init__",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Invalid initial user data structure, Missing required initial configuration), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.close_connection",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Concurrent close attempts, Missing open connection state), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Unopened connection when called, Invalid username types), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.get_user_status",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Unopened connection when called, Invalid username types), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.open_connection",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Actual database connection errors (not implemented in current code), Concurrent connection attempts), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

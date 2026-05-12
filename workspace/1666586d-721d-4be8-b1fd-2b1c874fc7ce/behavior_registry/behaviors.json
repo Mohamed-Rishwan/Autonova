@@ -1,0 +1,22 @@
+{
+  "job_id": "1666586d-721d-4be8-b1fd-2b1c874fc7ce",
+  "behaviors": {
+    "app.py::add": {
+      "function_id": "app.py::add",
+      "operators": [
+        "-"
+      ],
+      "return_statements": [
+        "return a - b"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "a",
+        "b"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return a - b. Operators: -"
+    }
+  }
+}

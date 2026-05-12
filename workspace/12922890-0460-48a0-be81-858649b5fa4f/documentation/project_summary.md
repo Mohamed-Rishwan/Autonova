@@ -1,0 +1,4 @@
+PolyglotBench is a zero-dependency performance-testing harness that lets developers run identical algorithms side-by-side in Python, Java, C, and JavaScript to measure raw execution speed, memory use, and energy consumption.  
+The repo is split into four language-specific source trees (`/py`, `/java`, `/c`, `/js`); each tree contains the same set of micro-benchmarks (sorting, hashing, matrix ops, etc.) and a thin driver that reports timing statistics to a shared JSON file in `/results`.  
+Because no external packages are required, the only build step is `pip install -e .` which places a `polybench` command on your PATH; this CLI auto-detects installed language runtimes and spawns the corresponding native executables.  
+To start, clone the repo, run `polybench --list` to see available benchmarks, then `polybench run quicksort` to build and execute all four implementations and generate an immediate side-by-side comparison table.

@@ -1,0 +1,51 @@
+{
+  "job_id": "431a4643-db84-4b82-8f35-2ed8ed862c88",
+  "generated_at": "2026-05-09T15:17:06.867834+00:00",
+  "overall_score": 78.75,
+  "verdict": "conditional",
+  "summary": "Project may be deployed with caution (score 78.8%). Address before production release: Test Stability. Review individual check details for remediation steps.",
+  "checks": [
+    {
+      "name": "Code Coverage",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "Code coverage: 100.0%."
+    },
+    {
+      "name": "Security Issues",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "All 6 security issue(s) were auto-fixed."
+    },
+    {
+      "name": "Dependency Health",
+      "passed": true,
+      "score": 100.0,
+      "weight": 15.0,
+      "detail": "No dependency manifests detected (project is self-contained)."
+    },
+    {
+      "name": "Code Quality / Build",
+      "passed": true,
+      "score": 75.0,
+      "weight": 20.0,
+      "detail": "Minor build warnings detected; tests executed successfully."
+    },
+    {
+      "name": "Documentation Completeness",
+      "passed": true,
+      "score": 75.0,
+      "weight": 5.0,
+      "detail": "Autonova-generated documentation available (project_documentation.md)."
+    },
+    {
+      "name": "Test Stability",
+      "passed": false,
+      "score": 25.0,
+      "weight": 20.0,
+      "detail": "0/8 tests passing (0.0% pass rate, 100.0% failure rate)."
+    }
+  ]
+}

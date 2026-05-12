@@ -1,0 +1,52 @@
+{
+  "job_id": "19e949d7-3f82-432d-8c27-038097e46f70",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "function_count": 16,
+  "class_count": 1,
+  "file_count": 4,
+  "language_counts": {
+    "C": 4,
+    "Java": 4,
+    "JavaScript": 4,
+    "Python": 4
+  },
+  "complexity": {
+    "calculator.c::add": 8,
+    "calculator.c::subtract": 6,
+    "calculator.c::multiply": 5,
+    "calculator.c::divide": 4,
+    "Calculator.java::Calculator.add": 9,
+    "Calculator.java::Calculator.subtract": 8,
+    "Calculator.java::Calculator.multiply": 7,
+    "Calculator.java::Calculator.divide": 6,
+    "calculator.js::add": 8,
+    "calculator.js::subtract": 7,
+    "calculator.js::multiply": 6,
+    "calculator.js::divide": 5,
+    "calculator.py::add": 2,
+    "calculator.py::subtract": 2,
+    "calculator.py::multiply": 2,
+    "calculator.py::divide": 4
+  },
+  "scan_result": {
+    "file_count": 4,
+    "languages": [
+      "Python",
+      "Java",
+      "C",
+      "JavaScript"
+    ],
+    "dependencies": {},
+    "entry_points": [],
+    "test_directories": [],
+    "source_directories": [],
+    "config_files": [],
+    "frameworks": [],
+    "build_systems": []
+  }
+}

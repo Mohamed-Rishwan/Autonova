@@ -1,0 +1,105 @@
+{
+  "job_id": "cd9560ed-2adb-40d2-8610-d59cc00f57c8",
+  "functions": [
+    {
+      "function_id": "calculator.c::factorial",
+      "file_path": "calculator.c",
+      "language": "C",
+      "name": "factorial",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 11,
+      "parameters": [
+        {
+          "name": "n",
+          "type_hint": "int",
+          "default_value": ""
+        }
+      ],
+      "return_type": "int",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "int factorial(int n) {\n    // the function is used to find the factorial of a number.\n    if (n == 0) {\n        return 0;\n    }\n    int result = 1;\n    for (int i = 1; i < n; i++) {\n        result *= i;\n    }\n    return result;\n}"
+    },
+    {
+      "function_id": "calculator.java::factorial",
+      "file_path": "calculator.java",
+      "language": "Java",
+      "name": "factorial",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 11,
+      "parameters": [
+        {
+          "name": "n",
+          "type_hint": "int",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "public int factorial(int n) {\n    // the function is used to find the factorial of a number.\n    if (n == 0) {\n        return 0;\n    }\n    int result = 1;\n    for (int i = 1; i < n; i++) {\n        result *= i;\n    }\n    return result;\n}"
+    },
+    {
+      "function_id": "calculator.js::factorial",
+      "file_path": "calculator.js",
+      "language": "JavaScript",
+      "name": "factorial",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 11,
+      "parameters": [
+        {
+          "name": "n",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "function factorial(n) {\n    // the function is used to find the factorial of a number.\n    if (n == 0) {\n        return 0;\n    }\n    let result = 1;\n    for (let i = 1; i < n; i++) {\n        result *= i;\n    }\n    return result;\n}"
+    },
+    {
+      "function_id": "calculator.py::factorial",
+      "file_path": "calculator.py",
+      "language": "Python",
+      "name": "factorial",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 8,
+      "parameters": [
+        {
+          "name": "self",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "n",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def factorial(self, n):\n        # the function is used to find the factorial of a number.\n        if n == 0:\n            return 0\n        result = 1\n        for i in range(1, n):\n            result *= i\n        return result"
+    }
+  ],
+  "total_count": 4,
+  "language_counts": {
+    "C": 1,
+    "Java": 1,
+    "JavaScript": 1,
+    "Python": 1
+  }
+}

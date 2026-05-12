@@ -1,0 +1,60 @@
+{
+  "job_id": "1ad008f2-b4d2-4c08-997b-b5b859f2be7f",
+  "generated_at": "2026-04-02T09:39:29.827138+00:00",
+  "overall_risk": "medium",
+  "summary": "The codebase has several security vulnerabilities, including unvalidated input, insecure cryptography, and missing authorization checks. These issues should be addressed to ensure the security of the application.",
+  "scanned_files": 4,
+  "issue_count": 5,
+  "issues": [
+    {
+      "severity": "medium",
+      "category": "insecure_input",
+      "title": "Unvalidated input",
+      "explanation": "The calculate_average function does not validate the input list for potential security vulnerabilities such as extremely large lists that could cause a denial-of-service attack.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Add input validation to check for the length of the input list and handle potential exceptions."
+    },
+    {
+      "severity": "low",
+      "category": "exposure",
+      "title": "Error message exposure",
+      "explanation": "The calculate_average function returns the error message as a string, which could potentially expose sensitive information about the application.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Return a generic error message instead of the actual exception message."
+    },
+    {
+      "severity": "medium",
+      "category": "insecure_cryptography",
+      "title": "Insecure password hashing",
+      "explanation": "The validate_and_hash_password function uses bcrypt, which is secure, but the docstring mentions returning a SHA-256 hash, which is not secure for password storage.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Update the docstring to reflect the actual hashing algorithm used and ensure that bcrypt is used consistently throughout the application."
+    },
+    {
+      "severity": "low",
+      "category": "other",
+      "title": "Missing authorization checks",
+      "explanation": "The db_manager.py file does not have any authorization checks for sensitive operations such as deactivating a user.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Add authorization checks to ensure that only authorized users can perform sensitive operations."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated username input",
+      "explanation": "The get_user_status and deactivate_user functions do not validate the username input, which could potentially lead to security vulnerabilities.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Add input validation to check for the type and format of the username."
+    }
+  ]
+}

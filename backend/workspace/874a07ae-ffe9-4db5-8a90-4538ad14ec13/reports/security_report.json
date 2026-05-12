@@ -1,0 +1,9 @@
+{
+  "job_id": "874a07ae-ffe9-4db5-8a90-4538ad14ec13",
+  "generated_at": "2026-03-07T00:33:10.099788+00:00",
+  "overall_risk": "unknown",
+  "summary": "Security analysis skipped \u2014 GROQ_API_KEY not configured.",
+  "scanned_files": 3,
+  "issue_count": 0,
+  "issues": []
+}

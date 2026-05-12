@@ -1,0 +1,122 @@
+[
+  {
+    "function_id": "db_manager.py::DatabaseManager.__init__",
+    "file_path": "db_manager.py",
+    "language": "Python",
+    "name": "__init__",
+    "class_name": "DatabaseManager",
+    "line_start": 2,
+    "line_end": 4,
+    "parameters": [
+      {
+        "name": "self",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "    def __init__(self):\n        self.connection_open = False\n        self.users = {\"admin\": \"active\", \"guest\": \"inactive\"}"
+  },
+  {
+    "function_id": "db_manager.py::DatabaseManager.open_connection",
+    "file_path": "db_manager.py",
+    "language": "Python",
+    "name": "open_connection",
+    "class_name": "DatabaseManager",
+    "line_start": 6,
+    "line_end": 8,
+    "parameters": [
+      {
+        "name": "self",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "    def open_connection(self):\n        self.connection_open = True\n        return \"Connection Success\""
+  },
+  {
+    "function_id": "db_manager.py::DatabaseManager.get_user_status",
+    "file_path": "db_manager.py",
+    "language": "Python",
+    "name": "get_user_status",
+    "class_name": "DatabaseManager",
+    "line_start": 10,
+    "line_end": 15,
+    "parameters": [
+      {
+        "name": "self",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "username",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "INTENT: Fetches the status of a user. Connection must be open first.",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "    def get_user_status(self, username):\n        \"\"\"\n        INTENT: Fetches the status of a user. Connection must be open first.\n        \"\"\"\n\n        return self.users.get(username)"
+  },
+  {
+    "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+    "file_path": "db_manager.py",
+    "language": "Python",
+    "name": "deactivate_user",
+    "class_name": "DatabaseManager",
+    "line_start": 17,
+    "line_end": 23,
+    "parameters": [
+      {
+        "name": "self",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "username",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "INTENT: Changes user status to 'inactive'.",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "    def deactivate_user(self, username):\n        \"\"\"\n        INTENT: Changes user status to 'inactive'.\n        \"\"\"\n\n        self.users[username] = \"inactive\"\n        return True"
+  },
+  {
+    "function_id": "db_manager.py::DatabaseManager.close_connection",
+    "file_path": "db_manager.py",
+    "language": "Python",
+    "name": "close_connection",
+    "class_name": "DatabaseManager",
+    "line_start": 25,
+    "line_end": 27,
+    "parameters": [
+      {
+        "name": "self",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "    def close_connection(self):\n\n        self.connection_open = False"
+  }
+]

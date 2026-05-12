@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-05-12T07:24:13.368565+00:00",
+  "job_id": "eb59c942-3237-4a08-b045-2951248f3b30",
+  "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+  "function_docs_count": 3,
+  "module_docs_count": 3,
+  "has_project_summary": true,
+  "has_test_docs": true,
+  "has_iteration_summary": true,
+  "files": {
+    "function_docs": "documentation/function_docs.json",
+    "module_docs": "documentation/module_docs.json",
+    "project_summary": "documentation/project_summary.md",
+    "full_documentation": "reports/project_documentation.md"
+  }
+}

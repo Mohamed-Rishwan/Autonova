@@ -1,0 +1,11 @@
+{
+  "job_id": "03565353-c4e7-4164-a424-c9726b2d8164",
+  "generated_at": "2026-04-04T10:45:07.911016+00:00",
+  "overall_risk": "safe",
+  "summary": "No security issues detected in the provided files.",
+  "scanned_files": 2,
+  "issue_count": 0,
+  "fixed_count": 0,
+  "unfixed_count": 0,
+  "issues": []
+}

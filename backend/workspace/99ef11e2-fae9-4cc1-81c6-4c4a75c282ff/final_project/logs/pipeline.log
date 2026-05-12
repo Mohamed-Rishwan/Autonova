@@ -1,0 +1,50 @@
+[00:31:17 UTC] [UPLOAD] 18 files received, ingestion queued.
+[00:31:17 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[00:31:17 UTC] [INGESTION] Copying folder files to workspace...
+[00:31:17 UTC] [INGESTION] Folder ingestion complete: 18 files copied.
+[00:31:17 UTC] [INGESTION] Workspace ready - 18 files in extracted_project/
+[00:31:17 UTC] [INGESTION] Handoff -> SCANNING (Phase 3)
+[00:31:17 UTC] [SCAN] Project understanding started...
+[00:31:18 UTC] [SCAN] Languages detected: Python
+[00:31:18 UTC] [SCAN] Build systems: pip
+[00:31:18 UTC] [SCAN] Frameworks: Flask
+[00:31:18 UTC] [SCAN] Entry points: 1 found
+[00:31:18 UTC] [SCAN] Test directories: none
+[00:31:18 UTC] [SCAN] Dependencies: 5 packages detected
+[00:31:18 UTC] [SCAN] Handoff -> ANALYZING (Phase 4)
+[00:31:18 UTC] [TOOLS] Tool detection started...
+[00:31:18 UTC] [TOOLS] Primary language: Python
+[00:31:18 UTC] [TOOLS] Docker image: autonova-python-runner
+[00:31:18 UTC] [TOOLS] Python: test=pytest, coverage=coverage.py, build=pip, test_files=0
+[00:31:18 UTC] [TOOLS] Handoff -> RUNNING_TESTS (Phase 5 - Baseline)
+[00:31:18 UTC] [EXEC] Baseline execution started...
+[00:31:18 UTC] [EXEC] WARNING: Docker is not available or not running.
+[00:31:18 UTC] [EXEC] Start Docker Desktop to enable test execution.
+[00:31:18 UTC] [EXEC] Continuing pipeline without baseline metrics.
+[00:31:18 UTC] [EXEC] Skipped -> GENERATING_TESTS (Phase 6)
+[00:31:18 UTC] [AI] Test generation started (Groq llama-3.3-70b-versatile)...
+[00:31:18 UTC] [AI] WARNING: GROQ_API_KEY not configured.
+[00:31:18 UTC] [AI] Set GROQ_API_KEY in backend/.env to enable AI test generation.
+[00:31:18 UTC] [AI] -> IMPROVING (Phase 7)
+[00:31:18 UTC] [IMPROVE] Improvement loop started (max 3 iterations).
+[00:31:18 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[00:31:18 UTC] [IMPROVE] Docker not available. Skipping improvement loop.
+[00:31:18 UTC] [IMPROVE] -> SECURITY_ANALYSIS (Phase 8)
+[00:31:18 UTC] [SEC] Security analysis started (Groq llama-3.3-70b-versatile)...
+[00:31:18 UTC] [SEC] Scanning 3 files (Python)...
+[00:31:18 UTC] [SEC] WARNING: GROQ_API_KEY not set. Creating placeholder report.
+[00:31:18 UTC] [SEC] Report saved: security_report.json
+[00:31:18 UTC] [SEC] -> READINESS_CHECK (Phase 9)
+[00:31:18 UTC] [READY] Deployment readiness check started...
+[00:31:18 UTC] [READY] Score: 22.5% — NOT_READY
+[00:31:18 UTC] [READY]   [FAIL] Build Success: 0/100 — Build failed or was not executed.
+[00:31:18 UTC] [READY]   [FAIL] Test Stability: 0/100 — No tests were executed.
+[00:31:18 UTC] [READY]   [FAIL] Code Coverage: 0/100 — Code coverage: 0.0%. Coverage not measured or no tests found.
+[00:31:18 UTC] [READY]   [PASS] Security Status: 50/100 — Security scan not performed or result unknown.
+[00:31:18 UTC] [READY]   [FAIL] Documentation: 0/100 — No README or documentation directory found.
+[00:31:18 UTC] [READY]   [PASS] Dependencies Defined: 100/100 — 5 dependencies declared across 1 language(s).
+[00:31:18 UTC] [READY]   [PASS] Configuration Files: 50/100 — No explicit config files detected.
+[00:31:18 UTC] [READY] Project is not deployment-ready (score 22.5%). Critical gaps: Build Success, Test Stability, Code Coverage, Documentation.
+[00:31:18 UTC] [READY] Report saved: readiness_report.json
+[00:31:18 UTC] [READY] -> REPORTING (Phase 10)
+[00:31:18 UTC] [REPORT] Report generation started...

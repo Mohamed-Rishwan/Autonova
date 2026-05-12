@@ -1,0 +1,13 @@
+{
+  "job_id": "61f5f77e-29c7-48cb-ab58-5d0420c78ab8",
+  "generated_at": "2026-05-11T07:34:15.327545+00:00",
+  "total_mappings": 1,
+  "mappings": {
+    "script.js::submitFeedback": {
+      "source_file": "script.js",
+      "function_name": "submitFeedback",
+      "class_name": "",
+      "test_file": "generated.test.js"
+    }
+  }
+}

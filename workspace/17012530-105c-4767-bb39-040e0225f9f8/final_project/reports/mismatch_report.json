@@ -1,0 +1,44 @@
+{
+  "job_id": "17012530-105c-4767-bb39-040e0225f9f8",
+  "comparisons": [
+    {
+      "function_id": "calculator.c::factorial",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (n is a negative number, n is too large to be handled by the function), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "calculator.java::factorial",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (n is a negative number, n exceeds the maximum limit for integer type, n causes an arithmetic overflow), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "calculator.js::factorial",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (Input is not a number, Input is a negative number, Input causes an overflow), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "calculator.py::factorial",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (n is a negative number, n is a non-integer, n exceeds the maximum limit for factorial calculation), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    }
+  ],
+  "mismatch_count": 4,
+  "critical_count": 0,
+  "high_count": 4
+}

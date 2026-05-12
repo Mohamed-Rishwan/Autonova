@@ -1,0 +1,98 @@
+{
+  "job_id": "61f5f77e-29c7-48cb-ab58-5d0420c78ab8",
+  "intents": {
+    "process.c::main": {
+      "function_id": "process.c::main",
+      "purpose": "Read user input from console and print it back",
+      "inputs": "String input from standard input (up to 49 characters before buffer overflow)",
+      "outputs": "Echoes the input string to standard output",
+      "edge_cases": [
+        "Empty input string",
+        "Input exceeding 50 characters (buffer overflow)",
+        "Input containing format specifiers (e.g., %s, %x)"
+      ],
+      "side_effects": [
+        "Buffer overflow vulnerability via gets()",
+        "Format string vulnerability via unsafe printf()"
+      ],
+      "failure_conditions": [
+        "Input length > 50 characters (stack overflow)",
+        "Malformed input with format specifiers",
+        "NULL input (unhandled edge case)"
+      ],
+      "test_focus": [
+        "Buffer overflow scenarios",
+        "Format string injection attacks",
+        "Input validation boundaries",
+        "Memory safety verification"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "script.js::submitFeedback": {
+      "function_id": "script.js::submitFeedback",
+      "purpose": "Collect user feedback from form inputs and send it to a server via HTTP POST while displaying the feedback locally",
+      "inputs": "User name (string) from element #name and feedback text (string) from element #feedback",
+      "outputs": "Updates DOM element #output with formatted user info and sends HTTP POST request to http://localhost:8080",
+      "edge_cases": [
+        "Missing DOM elements (#name, #feedback, or #output)",
+        "Empty input fields",
+        "Server not running at http://localhost:8080",
+        "Invalid JSON serialization",
+        "Network errors during fetch"
+      ],
+      "side_effects": [
+        "Modifies DOM content (#output element)",
+        "Makes HTTP POST request to external endpoint"
+      ],
+      "failure_conditions": [
+        "Server returns non-2xx status code",
+        "Browser blocks CORS request",
+        "JSON.stringify() throws exception",
+        "DOM elements not found in document"
+      ],
+      "test_focus": [
+        "DOM element value extraction",
+        "HTTP POST request payload structure",
+        "Error handling for missing elements",
+        "Network request failure scenarios",
+        "Cross-origin request handling",
+        "Input sanitization/escaping"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "server.java::server.main": {
+      "function_id": "server.java::server.main",
+      "purpose": "Starts a TCP server that accepts client connections, reads input, appends it to a file, and executes an external Python script for sentiment analysis",
+      "inputs": "Command-line arguments (unused), client socket input stream containing text data",
+      "outputs": "None (explicit return), but writes client input to 'data.txt' file and executes external Python process",
+      "edge_cases": [
+        "No client connects (server blocks indefinitely at accept())",
+        "Client disconnects before sending data",
+        "File system write permissions denied for 'data.txt'",
+        "Python interpreter or 'sentiment' script not available in PATH",
+        "Port 8080 already in use"
+      ],
+      "side_effects": [
+        "File I/O operations on 'data.txt'",
+        "Execution of external Python process",
+        "Network socket creation and binding"
+      ],
+      "failure_conditions": [
+        "IOException during socket operations",
+        "SecurityException when executing external process",
+        "FileNotFoundException for 'data.txt'",
+        "Invalid or incomplete client input",
+        "Python script execution errors"
+      ],
+      "test_focus": [
+        "Socket connection handling",
+        "Input stream parsing reliability",
+        "File append operation atomicity",
+        "External process execution validation",
+        "Error recovery from failed operations",
+        "Port availability and binding validation"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

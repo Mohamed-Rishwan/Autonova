@@ -1,0 +1,37 @@
+[23:10:28 UTC] [UPLOAD] 18 files received, ingestion queued.
+[23:10:28 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[23:10:28 UTC] [INGESTION] Copying folder files to workspace...
+[23:10:28 UTC] [INGESTION] Folder ingestion complete: 18 files copied.
+[23:10:28 UTC] [INGESTION] Workspace ready - 18 files in extracted_project/
+[23:10:28 UTC] [INGESTION] Handoff -> SCANNING (Phase 3)
+[23:10:28 UTC] [SCAN] Project understanding started...
+[23:10:28 UTC] [SCAN] Languages detected: Python
+[23:10:28 UTC] [SCAN] Build systems: pip
+[23:10:28 UTC] [SCAN] Frameworks: Flask
+[23:10:28 UTC] [SCAN] Entry points: 1 found
+[23:10:28 UTC] [SCAN] Test directories: none
+[23:10:28 UTC] [SCAN] Dependencies: 5 packages detected
+[23:10:28 UTC] [SCAN] Handoff -> ANALYZING (Phase 4)
+[23:10:28 UTC] [TOOLS] Tool detection started...
+[23:10:28 UTC] [TOOLS] Primary language: Python
+[23:10:28 UTC] [TOOLS] Docker image: autonova-python-runner
+[23:10:28 UTC] [TOOLS] Python: test=pytest, coverage=coverage.py, build=pip, test_files=0
+[23:10:28 UTC] [TOOLS] Handoff -> RUNNING_TESTS (Phase 5 - Baseline)
+[23:10:28 UTC] [EXEC] Baseline execution started...
+[23:10:28 UTC] [EXEC] WARNING: Docker is not available or not running.
+[23:10:28 UTC] [EXEC] Start Docker Desktop to enable test execution.
+[23:10:28 UTC] [EXEC] Continuing pipeline without baseline metrics.
+[23:10:28 UTC] [EXEC] Skipped -> GENERATING_TESTS (Phase 6)
+[23:10:28 UTC] [AI] Test generation started (Groq llama-3.3-70b-versatile)...
+[23:10:28 UTC] [AI] WARNING: GROQ_API_KEY not configured.
+[23:10:28 UTC] [AI] Set GROQ_API_KEY in backend/.env to enable AI test generation.
+[23:10:28 UTC] [AI] -> IMPROVING (Phase 7)
+[23:10:28 UTC] [IMPROVE] Improvement loop started (max 3 iterations).
+[23:10:28 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[23:10:28 UTC] [IMPROVE] Docker not available. Skipping improvement loop.
+[23:10:28 UTC] [IMPROVE] -> SECURITY_ANALYSIS (Phase 8)
+[23:10:28 UTC] [SEC] Security analysis started (Groq llama-3.3-70b-versatile)...
+[23:10:28 UTC] [SEC] Scanning 3 files (Python)...
+[23:10:28 UTC] [SEC] WARNING: GROQ_API_KEY not set. Creating placeholder report.
+[23:10:28 UTC] [SEC] Report saved: security_report.json
+[23:10:28 UTC] [SEC] -> READINESS_CHECK (Phase 9)

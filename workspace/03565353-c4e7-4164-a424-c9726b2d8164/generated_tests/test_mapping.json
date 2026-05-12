@@ -1,0 +1,13 @@
+{
+  "job_id": "03565353-c4e7-4164-a424-c9726b2d8164",
+  "generated_at": "2026-04-04T10:43:44.608495+00:00",
+  "total_mappings": 1,
+  "mappings": {
+    "test.py::hello": {
+      "source_file": "test.py",
+      "function_name": "hello",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    }
+  }
+}

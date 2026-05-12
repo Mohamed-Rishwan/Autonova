@@ -1,0 +1,18 @@
+[
+  {
+    "function_id": "auth_utils.c::main",
+    "file_path": "auth_utils.c",
+    "language": "C",
+    "name": "main",
+    "class_name": "",
+    "line_start": 5,
+    "line_end": 21,
+    "parameters": [],
+    "return_type": "int",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "\nint main() {\n    char password[50] = \"Spaghetti Code\"; // invalid password\n    // Force error: try to convert password to double\n    char *endptr;\n    double val = strtod(password, &endptr);\n    if (endptr == password) {\n        printf(\"ValueError: could not convert string to float: '%s'\\n\", password);\n        return 1;\n    }\n\n    // If valid, hash it (just for completeness)\n    unsigned char hash[SHA256_DIGEST_LENGTH];\n    SHA256((unsigned char*)password, strlen(password), hash);\n    printf(\"SHA256 computed\\n\");\n    return 0;\n}"
+  }
+]

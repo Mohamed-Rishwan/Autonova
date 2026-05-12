@@ -1,0 +1,63 @@
+{
+  "job_id": "bb55c66e-f2d6-4ae6-8133-796c6cc93719",
+  "generated_at": "2026-05-09T16:38:37.927155+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 4 security issue(s). Fixed 4, 0 remaining.",
+  "scanned_files": 12,
+  "issue_count": 4,
+  "fixed_count": 4,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "injection",
+      "title": "Command injection via Runtime.exec with unsanitized input",
+      "explanation": "The server reads raw data from a network socket and concatenates it directly into a command string passed to Runtime.getRuntime().exec(). An attacker can supply crafted input containing additional commands or arguments, leading to arbitrary command execution on the host.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Validate and sanitize the received input to allow only expected characters or use a whitelist. Prefer using the exec(String[]) overload to pass arguments as separate array elements, avoiding shell parsing. Consider removing the ability to execute external processes altogether or replace it with a safe internal function.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    },
+    {
+      "severity": "high",
+      "category": "injection",
+      "title": "DOM-based XSS via innerHTML with unescaped user input",
+      "explanation": "script.js builds HTML by concatenating the values of the name and feedback fields directly into innerHTML. An attacker can inject malicious JavaScript in either field, which will be executed in the victim's browser when the page renders the output.",
+      "affected_files": [
+        "script.js"
+      ],
+      "fix_explanation": "Escape or encode user-provided values before inserting them into the DOM. Use textContent or a templating library that automatically sanitizes output. Example: outputDiv.textContent = `User: ${name}\\n${feedback}`; or employ a library like DOMPurify to clean the strings.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated input written to data.txt without size limits",
+      "explanation": "The server writes the raw socket line to a file (data.txt) without any length checks or sanitization. An attacker can send extremely large payloads, causing disk exhaustion or log injection attacks.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Impose a maximum length on the received data before writing it. Validate the content against an allow\u2011list (e.g., alphanumeric, limited punctuation). Also consider rotating logs and limiting file size.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    },
+    {
+      "severity": "medium",
+      "category": "exposure",
+      "title": "Unauthenticated server exposing command execution functionality",
+      "explanation": "The Java server listens on port 8080 and accepts connections from any client, then executes external commands based on the received data. No authentication, authorization, or rate\u2011limiting is performed, allowing any remote user to trigger command execution (subject to the injection issue above).",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Add authentication (e.g., token or TLS client certificates) and authorization checks before processing requests. Implement rate limiting and consider moving the functionality behind a protected API rather than a raw socket server.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "job_id": "8646a1d6-f59d-4dc8-a01e-56aac8361981",
+  "intents": {
+    "process.c::main": {
+      "function_id": "process.c::main",
+      "purpose": "Read user input from console and print it back",
+      "inputs": "String input from standard input (up to 49 characters before buffer overflow)",
+      "outputs": "The input string printed to console",
+      "edge_cases": [
+        "Input exceeding 49 characters (buffer overflow)",
+        "Empty input string",
+        "Input containing format specifiers (e.g. %s, %d)",
+        "Input with special characters (e.g. \\n, \\x00)"
+      ],
+      "side_effects": [
+        "Buffer overflow vulnerability",
+        "Potential format string vulnerability in printf",
+        "Unbounded input reading via gets()",
+        "Memory corruption risk"
+      ],
+      "failure_conditions": [
+        "Input length > 49 characters (stack overflow)",
+        "Input contains format specifiers causing printf() to crash",
+        "NULL bytes in input string",
+        "gets() deprecated function behavior"
+      ],
+      "test_focus": [
+        "Buffer overflow scenarios",
+        "Format string injection attempts",
+        "Special character handling",
+        "Memory safety verification",
+        "Input validation boundaries"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "script.js::submitFeedback": {
+      "function_id": "script.js::submitFeedback",
+      "purpose": "Collect user feedback from form inputs and send it to a server endpoint while displaying the feedback on the page",
+      "inputs": "Name and feedback text from DOM elements with IDs 'name' and 'feedback'",
+      "outputs": "Updates DOM element with ID 'output' and sends HTTP POST request to server",
+      "edge_cases": [
+        "Missing DOM elements (name/feedback/output fields not found)",
+        "Empty input values",
+        "Server endpoint unavailable (localhost:8080 not responding)",
+        "Network errors during fetch request"
+      ],
+      "side_effects": [
+        "Modifies DOM content via innerHTML",
+        "Makes network request to external endpoint"
+      ],
+      "failure_conditions": [
+        "Document elements not found (null references)",
+        "Server returns non-2xx HTTP status",
+        "JSON.stringify fails on invalid input data",
+        "Fetch API blocked by CORS policy"
+      ],
+      "test_focus": [
+        "DOM element value extraction",
+        "Correct HTTP request formatting",
+        "Error handling for missing elements",
+        "Network request validation",
+        "DOM update verification"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "server.java::server.main": {
+      "function_id": "server.java::server.main",
+      "purpose": "Start a TCP server that listens on port 8080, accepts a single client connection, reads a line of input, appends it to a file, and executes a Python sentiment analysis script.",
+      "inputs": "Command-line arguments (not used), client socket connection, and text input from the client socket.",
+      "outputs": "Writes client input to 'data.txt' file and executes external Python process.",
+      "edge_cases": [
+        "No client connects (server waits indefinitely)",
+        "Client disconnects before sending data",
+        "File system permissions prevent writing to 'data.txt'",
+        "Python interpreter or 'sentiment' script not available",
+        "Port 8080 already in use"
+      ],
+      "side_effects": [
+        "File I/O (appends to 'data.txt')",
+        "Network socket operations",
+        "Execution of external Python process"
+      ],
+      "failure_conditions": [
+        "ServerSocket creation fails (port 8080 unavailable)",
+        "FileWriter fails to open/write to file",
+        "Runtime.exec() fails to execute Python process",
+        "BufferedReader returns null (empty input)"
+      ],
+      "test_focus": [
+        "Socket connection handling",
+        "File append behavior",
+        "Python process execution",
+        "Error recovery from I/O exceptions",
+        "Input validation for null/empty strings"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

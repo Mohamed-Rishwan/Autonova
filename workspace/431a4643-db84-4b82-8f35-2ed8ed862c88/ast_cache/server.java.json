@@ -1,0 +1,24 @@
+[
+  {
+    "function_id": "server.java::server.main",
+    "file_path": "server.java",
+    "language": "Java",
+    "name": "main",
+    "class_name": "server",
+    "line_start": 4,
+    "line_end": 22,
+    "parameters": [
+      {
+        "name": "args",
+        "type_hint": "String[]",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": true,
+    "source_snippet": "public class server {\n    public static void main(String[] args) throws Exception {\n        ServerSocket server = new ServerSocket(8080);\n        Socket socket = server.accept();\n\n        BufferedReader in = new BufferedReader(\n            new InputStreamReader(socket.getInputStream())\n        );\n\n        String input = in.readLine();\n\n        FileWriter fw = new FileWriter(\"data.txt\", true);\n        fw.write(input + \"\\n\");\n        fw.close();\n\n        Runtime.getRuntime().exec(\"python sentiment.py \" + input);\n        Runtime.getRuntime().exec(\"process \" + input);\n    }\n}"
+  }
+]

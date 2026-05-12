@@ -1,0 +1,28 @@
+[17:23:18 UTC] [UPLOAD] 18 files received, ingestion queued.
+[17:23:18 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[17:23:18 UTC] [INGESTION] Copying folder files to workspace...
+[17:23:19 UTC] [INGESTION] Folder ingestion complete: 18 files copied.
+[17:23:19 UTC] [INGESTION] Workspace ready - 18 files in extracted_project/
+[17:23:19 UTC] [INGESTION] Handoff -> SCANNING (Phase 3)
+[17:23:19 UTC] [SCAN] Project understanding started...
+[17:23:19 UTC] [SCAN] Languages detected: Python
+[17:23:19 UTC] [SCAN] Build systems: pip
+[17:23:19 UTC] [SCAN] Frameworks: Flask
+[17:23:19 UTC] [SCAN] Entry points: 1 found
+[17:23:19 UTC] [SCAN] Test directories: none
+[17:23:19 UTC] [SCAN] Dependencies: 5 packages detected
+[17:23:19 UTC] [SCAN] Handoff -> ANALYZING (Phase 4)
+[17:23:19 UTC] [TOOLS] Tool detection started...
+[17:23:19 UTC] [TOOLS] Primary language: Python
+[17:23:19 UTC] [TOOLS] Docker image: autonova-python-runner
+[17:23:19 UTC] [TOOLS] Python: test=pytest, coverage=coverage.py, build=pip, test_files=0
+[17:23:19 UTC] [TOOLS] Handoff -> RUNNING_TESTS (Phase 5 - Baseline)
+[17:23:19 UTC] [EXEC] Baseline execution started...
+[17:23:19 UTC] [EXEC] WARNING: Docker is not available or not running.
+[17:23:19 UTC] [EXEC] Start Docker Desktop to enable test execution.
+[17:23:19 UTC] [EXEC] Continuing pipeline without baseline metrics.
+[17:23:19 UTC] [EXEC] Skipped -> GENERATING_TESTS (Phase 6)
+[17:23:19 UTC] [AI] Test generation started (Groq llama-3.3-70b-versatile)...
+[17:23:19 UTC] [AI] WARNING: GROQ_API_KEY not configured.
+[17:23:19 UTC] [AI] Set GROQ_API_KEY in backend/.env to enable AI test generation.
+[17:23:19 UTC] [AI] -> IMPROVING (Phase 7)

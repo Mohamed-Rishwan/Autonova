@@ -1,0 +1,50 @@
+{
+  "job_id": "eb59c942-3237-4a08-b045-2951248f3b30",
+  "generated_at": "2026-05-12T07:24:07.383226+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 3 security issue(s). Fixed 3, 0 remaining.",
+  "scanned_files": 9,
+  "issue_count": 3,
+  "fixed_count": 3,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "unsafe_command",
+      "title": "Unvalidated user input passed to ProcessBuilder",
+      "explanation": "The server reads a line from a socket and passes it directly as an argument to ProcessBuilder (new ProcessBuilder(\"process\", input)). Because the input is not validated or sanitized, an attacker controlling the socket can influence the arguments of the spawned process, potentially causing command injection or unintended behavior in the called program.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Validate or whitelist the received input before using it. If the external program is not needed, remove the ProcessBuilder call. If it is required, pass only expected safe parameters and avoid concatenating raw user data. Consider using a safer API or sandboxing the external process.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    },
+    {
+      "severity": "high",
+      "category": "injection",
+      "title": "DOM\u2011based XSS via unsanitized innerHTML",
+      "explanation": "submitFeedback() builds HTML with user\u2011controlled values (name and feedback) using string concatenation and assigns it to element.innerHTML. An attacker can supply a payload such as <script>\u2026</script> in either field, which will be executed in the browser, leading to cross\u2011site scripting.",
+      "affected_files": [
+        "script.js"
+      ],
+      "fix_explanation": "Escape or sanitize the values before inserting them into the DOM. Use textContent or a proper templating library, or encode special characters (e.g., replace <, >, &, \\\", ') with HTML entities. Also consider a Content\u2011Security\u2011Policy header to mitigate XSS.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    },
+    {
+      "severity": "low",
+      "category": "unsafe_input",
+      "title": "Writing raw client input to file without sanitization",
+      "explanation": "The server writes the received socket line directly to data.txt. Although the filename is fixed, the content is uncontrolled and could be used for log injection, malformed data storage, or later processing attacks if the file is parsed by other components.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Validate or sanitize the input before writing it to disk. Trim whitespace, enforce length limits, and reject characters that are not expected. Consider using a structured format (e.g., JSON) and escaping special characters.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    }
+  ]
+}

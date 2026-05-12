@@ -1,0 +1,60 @@
+{
+  "job_id": "941829fd-f8fd-45ab-8d93-354a25050ebe",
+  "generated_at": "2026-04-01T17:34:04.503215+00:00",
+  "overall_risk": "medium",
+  "summary": "The codebase has several security vulnerabilities, including unvalidated JSON input, insecure password hashing, and potential path traversal vulnerabilities. While these issues do not pose an immediate risk, they should be addressed to ensure the application's security and integrity.",
+  "scanned_files": 5,
+  "issue_count": 5,
+  "issues": [
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated JSON input",
+      "explanation": "The calculate_average function does not validate the JSON input thoroughly. Although it checks for the presence of the 'numbers' key and its type, it does not validate the structure of the input JSON. This could potentially lead to a denial-of-service (DoS) attack if a malicious user sends a large or malformed JSON payload.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Implement more robust JSON validation using a library like jsonschema to ensure the input conforms to the expected structure."
+    },
+    {
+      "severity": "low",
+      "category": "exposure",
+      "title": "Error messages may expose sensitive information",
+      "explanation": "The calculate_average function returns error messages that could potentially expose sensitive information about the application's internal state. For example, if an exception occurs, the error message will contain the exception's string representation, which could reveal details about the application's implementation.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Use generic error messages that do not reveal sensitive information about the application's internal state."
+    },
+    {
+      "severity": "high",
+      "category": "insecure_cryptography",
+      "title": "Insecure password hashing",
+      "explanation": "The validate_and_hash_password function uses bcrypt to hash passwords, which is a good practice. However, the function's documentation mentions that it returns a SHA-256 hash, which is not the case. The function actually returns a bcrypt hash. This inconsistency could lead to confusion and potentially insecure password storage practices.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Update the function's documentation to reflect that it returns a bcrypt hash, and consider using a more secure password hashing algorithm like Argon2 or PBKDF2."
+    },
+    {
+      "severity": "medium",
+      "category": "insecure_file",
+      "title": "Potential path traversal vulnerability",
+      "explanation": "The DatabaseManager class uses a hardcoded database file name ('users.db'). If an attacker can manipulate the database file name, they may be able to access sensitive data or execute arbitrary code.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Use a secure and randomized database file name, and ensure that the file is stored in a secure location with proper access controls."
+    },
+    {
+      "severity": "low",
+      "category": "misconfiguration",
+      "title": "Missing configuration for production environment",
+      "explanation": "The application's configuration for the production environment is not defined. This could lead to the application being deployed with insecure settings, such as debug mode enabled or insecure database connections.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Define a secure configuration for the production environment, including settings for debug mode, database connections, and other sensitive parameters."
+    }
+  ]
+}

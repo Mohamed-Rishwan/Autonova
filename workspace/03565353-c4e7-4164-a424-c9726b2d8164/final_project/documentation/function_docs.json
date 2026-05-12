@@ -1,0 +1,3 @@
+{
+  "test.py::hello": "\"\"\"Return the integer 1.\n\nReturns:\n    int: The value 1.\n\nExample:\n    >>> hello()\n    1\n\"\"\""
+}

@@ -1,0 +1,25 @@
+{
+  "job_id": "455259f5-36bd-43ff-86ec-60ddb9fce91d",
+  "generated_at": "2026-03-30T19:08:17.128777+00:00",
+  "total_mappings": 3,
+  "mappings": {
+    "calculator.js::add": {
+      "source_file": "calculator.js",
+      "function_name": "add",
+      "class_name": "",
+      "test_file": "generated.test.js"
+    },
+    "calculator.js::subtract": {
+      "source_file": "calculator.js",
+      "function_name": "subtract",
+      "class_name": "",
+      "test_file": "generated.test.js"
+    },
+    "calculator.js::multiply": {
+      "source_file": "calculator.js",
+      "function_name": "multiply",
+      "class_name": "",
+      "test_file": "generated.test.js"
+    }
+  }
+}

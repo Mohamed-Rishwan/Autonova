@@ -1,0 +1,50 @@
+{
+  "job_id": "c094464b-d6ea-492d-85c9-9dbf701695d2",
+  "generated_at": "2026-03-07T01:30:50.525334+00:00",
+  "overall_risk": "critical",
+  "summary": "The application has several security vulnerabilities, including a hardcoded SECRET_KEY, insecure database path, unvalidated user input, and debug mode enabled. These issues should be addressed to ensure the security of the application.",
+  "scanned_files": 4,
+  "issue_count": 4,
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded SECRET_KEY",
+      "explanation": "The SECRET_KEY is hardcoded in the app.py file. This key should be kept secret and not committed to version control. An attacker who gains access to this key can compromise the security of the application.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Store the SECRET_KEY as an environment variable and load it in the application. For example: app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')"
+    },
+    {
+      "severity": "high",
+      "category": "insecure_file",
+      "title": "Insecure Database Path",
+      "explanation": "The database path is hardcoded in the app.py file. This path may be vulnerable to path traversal attacks if not properly sanitized.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Use a secure and absolute path for the database file. For example: app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///{}'.format(os.path.abspath('instance/hospital.db'))"
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated User Input",
+      "explanation": "The application does not validate user input properly. This can lead to security vulnerabilities such as SQL injection or cross-site scripting (XSS).",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Use Flask-WTF to validate user input. For example: from flask_wtf import FlaskForm, StringField, validators"
+    },
+    {
+      "severity": "low",
+      "category": "misconfiguration",
+      "title": "Debug Mode Enabled",
+      "explanation": "The application is running in debug mode. This can expose sensitive information and should be disabled in production.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Disable debug mode in production. For example: app.run(debug=False)"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "job_id": "a5132c5d-b000-43c7-9bea-4816d06487d6",
+  "intents": {
+    "app_routes.c::main": {
+      "function_id": "app_routes.c::main",
+      "purpose": "Read a number from user input, convert it to a double, and handle invalid inputs with a custom error check.",
+      "inputs": "User input string (expected to be a numeric value) via standard input.",
+      "outputs": "Prints the converted number or an error message. Returns 0 on success, 1 on failure.",
+      "edge_cases": [
+        "Empty input string",
+        "Input with leading/trailing whitespace",
+        "Non-numeric input (e.g., 'abc')",
+        "Valid zero input ('0' or '0.0')",
+        "Input exceeding buffer size (50 characters)"
+      ],
+      "side_effects": [
+        "Reads from standard input",
+        "Writes to standard output (printf/scanf)"
+      ],
+      "failure_conditions": [
+        "Input string cannot be converted to a valid number",
+        "Input buffer overflow (scanf with %s without length specifier)",
+        "Negative zero or special values (e.g., 'inf', '-inf') not properly handled"
+      ],
+      "test_focus": [
+        "Valid numeric input conversion",
+        "Invalid string input error detection",
+        "Edge cases like '0' vs '0.0' vs non-numeric strings",
+        "Buffer overflow scenarios",
+        "Special values like 'inf' or 'nan' if supported by atof"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "auth_utils.c::main": {
+      "function_id": "auth_utils.c::main",
+      "purpose": "Demonstrate password conversion error handling and basic hashing workflow",
+      "inputs": "Hardcoded password string 'Spaghetti Code' (non-numeric), SHA256 library functions",
+      "outputs": "Exit code (0/1), error message to stdout, SHA256 hash output (truncated in snippet)",
+      "edge_cases": [
+        "Empty password string",
+        "Password containing only whitespace",
+        "Password starting with valid number followed by non-numeric characters",
+        "Password with leading zeros",
+        "Password containing special numeric formatting (e.g., scientific notation)"
+      ],
+      "side_effects": [
+        "Standard output printing",
+        "SHA256 cryptographic hashing",
+        "Potential memory allocation for hash buffer"
+      ],
+      "failure_conditions": [
+        "Password string cannot be converted to numeric value",
+        "SHA256 library unavailable or misconfigured",
+        "Password buffer overflow (if input were dynamic)",
+        "Invalid memory access during hash computation"
+      ],
+      "test_focus": [
+        "Error handling of non-numeric password conversion",
+        "Proper SHA256 hash computation",
+        "Edge case password validation",
+        "Buffer size limitations",
+        "Library function dependency verification"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.c::init_db": {
+      "function_id": "db_manager.c::init_db",
+      "purpose": "Initialize and return a new DatabaseManager instance with default user data",
+      "inputs": "None",
+      "outputs": "Pointer to initialized DatabaseManager struct",
+      "edge_cases": [
+        "Memory allocation failure (malloc returns NULL)",
+        "Struct array overflow if more than 2 users"
+      ],
+      "side_effects": [
+        "Memory allocation via malloc"
+      ],
+      "failure_conditions": [
+        "Insufficient memory for malloc",
+        "Uninitialized struct fields"
+      ],
+      "test_focus": [
+        "Memory allocation verification",
+        "Initial state validation",
+        "Struct field initialization"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.c::open_connection": {
+      "function_id": "db_manager.c::open_connection",
+      "purpose": "Mark the database connection as open",
+      "inputs": "DatabaseManager pointer",
+      "outputs": "Success message string",
+      "edge_cases": [
+        "NULL DatabaseManager pointer",
+        "Already open connection"
+      ],
+      "side_effects": [
+        "Modifies connection_open flag in DatabaseManager"
+      ],
+      "failure_conditions": [
+        "Invalid DatabaseManager pointer",
+        "Memory corruption"
+      ],
+      "test_focus": [
+        "Connection state modification",
+        "NULL pointer handling",
+        "Return value validation"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.c::get_user_status": {
+      "function_id": "db_manager.c::get_user_status",
+      "purpose": "Retrieve the status of a user from the database",
+      "inputs": "DatabaseManager pointer, username string",
+      "outputs": "User status string or error message",
+      "edge_cases": [
+        "Unopened database connection",
+        "Non-existent username",
+        "NULL DatabaseManager pointer"
+      ],
+      "side_effects": [
+        "Program termination via exit(1) on errors"
+      ],
+      "failure_conditions": [
+        "Invalid database connection state",
+        "Username not found in database"
+      ],
+      "test_focus": [
+        "Connection state validation",
+        "Username lookup accuracy",
+        "Error handling behavior"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.c::deactivate_user": {
+      "function_id": "db_manager.c::deactivate_user",
+      "purpose": "Deactivate a user by setting their status to 'inactive'",
+      "inputs": "DatabaseManager pointer, username string",
+      "outputs": "None (void)",
+      "edge_cases": [
+        "Non-existent username",
+        "Unopened database connection",
+        "NULL DatabaseManager pointer"
+      ],
+      "side_effects": [
+        "Modifies user status in database",
+        "Program termination via exit(1) on errors"
+      ],
+      "failure_conditions": [
+        "Invalid database connection state",
+        "Username not found in database"
+      ],
+      "test_focus": [
+        "Status modification verification",
+        "Error handling behavior",
+        "Connection state validation"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.c::close_connection": {
+      "function_id": "db_manager.c::close_connection",
+      "purpose": "Mark the database connection as closed",
+      "inputs": "DatabaseManager pointer",
+      "outputs": "None (void)",
+      "edge_cases": [
+        "Already closed connection",
+        "NULL DatabaseManager pointer"
+      ],
+      "side_effects": [
+        "Modifies connection_open flag in DatabaseManager"
+      ],
+      "failure_conditions": [
+        "Invalid DatabaseManager pointer",
+        "Memory corruption"
+      ],
+      "test_focus": [
+        "Connection state modification",
+        "NULL pointer handling"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.c::main": {
+      "function_id": "db_manager.c::main",
+      "purpose": "Demonstrate database manager functionality with test cases",
+      "inputs": "None",
+      "outputs": "Program exit status code",
+      "edge_cases": [
+        "Memory allocation failure in init_db",
+        "Uncaught errors in get_user_status",
+        "Memory leaks"
+      ],
+      "side_effects": [
+        "Memory allocation and deallocation",
+        "Program termination via exit(1) in test cases"
+      ],
+      "failure_conditions": [
+        "Any function failure in the test sequence",
+        "Memory allocation failure"
+      ],
+      "test_focus": [
+        "End-to-end workflow validation",
+        "Error propagation testing",
+        "Memory management verification"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

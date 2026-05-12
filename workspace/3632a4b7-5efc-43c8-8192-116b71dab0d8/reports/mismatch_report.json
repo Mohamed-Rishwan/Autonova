@@ -1,0 +1,80 @@
+{
+  "job_id": "3632a4b7-5efc-43c8-8192-116b71dab0d8",
+  "comparisons": [
+    {
+      "function_id": "app_routes.c::main",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (User input cannot be converted to a valid number, Input string is empty or contains non-numeric characters (except for leading '0'), Input exceeds buffer size (50 characters) causing overflow), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "auth_utils.c::main",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "db_manager.c::close_connection",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (NULL DatabaseManager pointer, Memory corruption in struct), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.c::deactivate_user",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (Unopened connection, Invalid username, Memory corruption in user/status arrays), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.c::get_user_status",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (Unopened connection, Invalid username, Memory corruption in user/status arrays), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.c::init_db",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (System out of memory, Uninitialized struct fields), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.c::main",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (Memory allocation failure, Uncaught errors in test cases, Improper memory deallocation), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "db_manager.c::open_connection",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (NULL DatabaseManager pointer, Memory corruption in struct), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    }
+  ],
+  "mismatch_count": 7,
+  "critical_count": 0,
+  "high_count": 7
+}

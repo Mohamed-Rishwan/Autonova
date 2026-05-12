@@ -1,0 +1,32 @@
+{
+  "job_id": "3632a4b7-5efc-43c8-8192-116b71dab0d8",
+  "languages": [
+    "C"
+  ],
+  "function_count": 8,
+  "class_count": 0,
+  "file_count": 3,
+  "language_counts": {
+    "C": 8
+  },
+  "complexity": {
+    "app_routes.c::main": 20,
+    "auth_utils.c::main": 17,
+    "db_manager.c::init_db": 21,
+    "db_manager.c::open_connection": 21,
+    "db_manager.c::get_user_status": 21,
+    "db_manager.c::deactivate_user": 21,
+    "db_manager.c::close_connection": 18,
+    "db_manager.c::main": 14
+  },
+  "scan_result": {
+    "file_count": 3,
+    "languages": [
+      "C"
+    ],
+    "dependencies": {},
+    "source_directories": [],
+    "frameworks": [],
+    "build_systems": []
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "job_id": "bb55c66e-f2d6-4ae6-8133-796c6cc93719",
+  "intents": {
+    "process.c::main": {
+      "function_id": "process.c::main",
+      "purpose": "Read user input from standard input and print it back to the console",
+      "inputs": "A string input from standard input (stdin) with maximum length of 49 characters (50-byte buffer including null terminator)",
+      "outputs": "The input string printed to standard output (stdout)",
+      "edge_cases": [
+        "Input string longer than 49 characters (buffer overflow)",
+        "Empty input string",
+        "Input containing special characters (e.g., newlines, tabs)",
+        "Input with embedded null bytes"
+      ],
+      "side_effects": [
+        "Buffer overflow vulnerability due to unsafe gets() usage",
+        "Potential for arbitrary code execution if exploited",
+        "Modification of process memory state"
+      ],
+      "failure_conditions": [
+        "Input exceeding buffer size (50 bytes) causing undefined behavior",
+        "Input containing null byte (0x00) terminating string prematurely",
+        "Failure to handle non-text input (e.g., binary data)"
+      ],
+      "test_focus": [
+        "Buffer overflow scenarios with 50+ character inputs",
+        "Security testing for format string vulnerabilities",
+        "Input validation with special characters",
+        "Memory safety verification",
+        "Empty input handling"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "script.js::submitFeedback": {
+      "function_id": "script.js::submitFeedback",
+      "purpose": "Collect user feedback from form inputs and send it to a server via HTTP POST while displaying the feedback on the page",
+      "inputs": "HTML elements with IDs 'name' and 'feedback' containing user input text",
+      "outputs": "Updates DOM element with ID 'output' to display submitted feedback, sends HTTP POST request to server",
+      "edge_cases": [
+        "Missing DOM elements (name, feedback, output)",
+        "Empty input fields",
+        "Invalid JSON format in server response",
+        "Network errors during fetch request",
+        "CORS restrictions on server endpoint"
+      ],
+      "side_effects": [
+        "Modifies DOM content (innerHTML)",
+        "Makes HTTP POST request to external server",
+        "Potential XSS vulnerability if user input contains HTML"
+      ],
+      "failure_conditions": [
+        "Server endpoint not running (localhost:8080)",
+        "Browser fetch API blocked by CORS policy",
+        "Missing required input fields in DOM",
+        "JSON.stringify failure due to invalid data types"
+      ],
+      "test_focus": [
+        "DOM element existence validation",
+        "Network request payload verification",
+        "Error handling for failed fetch requests",
+        "Input sanitization and XSS prevention",
+        "UI update confirmation after submission"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "server.java::server.main": {
+      "function_id": "server.java::server.main",
+      "purpose": "Start a TCP server that listens on port 8080, accepts client connections, reads input, appends it to a file, and executes a Python sentiment analysis script",
+      "inputs": "Command-line arguments (not used), client socket input stream containing text data",
+      "outputs": "None (writes to file and executes external process)",
+      "edge_cases": [
+        "No client connects to the server",
+        "Client disconnects before sending data",
+        "Port 8080 already in use",
+        "Insufficient permissions to write to data.txt",
+        "Python interpreter not available in system PATH"
+      ],
+      "side_effects": [
+        "File I/O (appends to data.txt)",
+        "Network socket operations",
+        "External process execution (python sentiment)"
+      ],
+      "failure_conditions": [
+        "ServerSocket creation fails (port unavailable)",
+        "FileWriter fails to open data.txt",
+        "Runtime.exec fails to execute Python script",
+        "IOException during socket operations"
+      ],
+      "test_focus": [
+        "Socket connection handling",
+        "File append operation reliability",
+        "External process execution validation",
+        "Error handling for network interruptions",
+        "Resource cleanup (socket/file closing)"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

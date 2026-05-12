@@ -1,0 +1,96 @@
+{
+  "job_id": "cb5e6446-be14-4c9b-8393-55029b74375b",
+  "generated_at": "2026-04-03T13:32:05.102269+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 7 security issue(s). Fixed 7, 0 remaining.",
+  "scanned_files": 4,
+  "issue_count": 7,
+  "fixed_count": 7,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded admin password in source code",
+      "explanation": "The DatabaseManager class defines a user with password \"password123\" directly in the code. An attacker who reads the source can obtain valid credentials and gain administrative access.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Remove hardcoded credentials. Store passwords securely in a protected database or environment variable and load them at runtime.",
+      "fixed": true,
+      "fix_description": "Remove hardcoded credentials. Store passwords securely in a protected database or environment variable and load them at runtime."
+    },
+    {
+      "severity": "critical",
+      "category": "insecure_storage",
+      "title": "Plain\u2011text password storage",
+      "explanation": "User passwords are stored as clear text in the in\u2011memory users dictionary, enabling anyone with access to the process memory or source to read them.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Hash passwords with a strong password\u2011hashing algorithm (e.g., bcrypt, Argon2) and store only the hash and a unique salt.",
+      "fixed": true,
+      "fix_description": "Hash passwords with a strong password\u2011hashing algorithm (e.g., bcrypt, Argon2) and store only the hash and a unique salt."
+    },
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Predictable session token generation",
+      "explanation": "create_session_token builds a token from the user ID and the current Unix timestamp without any randomness or secret. Tokens can be guessed or forged, allowing session hijacking.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Generate cryptographically random tokens (e.g., using secrets.token_urlsafe) and optionally sign them with a server\u2011side secret (e.g., JWT with HS256).",
+      "fixed": true,
+      "fix_description": "Generate cryptographically random tokens (e.g., using secrets.token_urlsafe) and optionally sign them with a server\u2011side secret (e.g., JWT with HS256)."
+    },
+    {
+      "severity": "high",
+      "category": "insecure_crypto",
+      "title": "Unsalted SHA\u2011256 password hashing",
+      "explanation": "validate_and_hash_password hashes passwords with plain SHA\u2011256. This is fast and unsalted, making brute\u2011force and rainbow\u2011table attacks feasible.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Replace SHA\u2011256 with a dedicated password\u2011hashing function such as bcrypt, scrypt, or Argon2 that includes a per\u2011password salt and work factor.",
+      "fixed": true,
+      "fix_description": "Replace SHA\u2011256 with a dedicated password\u2011hashing function such as bcrypt, scrypt, or Argon2 that includes a per\u2011password salt and work factor."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Division by zero in average endpoint",
+      "explanation": "calculate_average does not verify that the \"numbers\" list is non\u2011empty. An empty list causes a ZeroDivisionError, resulting in a 500 response that can be triggered by a malicious client.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Validate that the list contains at least one element before dividing, e.g., if not numbers: raise ValueError(\"List must not be empty\").",
+      "fixed": true,
+      "fix_description": "Validate that the list contains at least one element before dividing, e.g., if not numbers: raise ValueError(\"List must not be empty\")."
+    },
+    {
+      "severity": "medium",
+      "category": "misconfiguration",
+      "title": "No authentication/authorization on API endpoint",
+      "explanation": "The /api/v1/math/average route is publicly accessible without any access control, allowing unauthenticated users to invoke the service and potentially abuse it (e.g., DoS).",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Protect the endpoint with proper authentication (e.g., token\u2011based) and enforce authorization checks as needed.",
+      "fixed": true,
+      "fix_description": "Protect the endpoint with proper authentication (e.g., token\u2011based) and enforce authorization checks as needed."
+    },
+    {
+      "severity": "low",
+      "category": "resource_exhaustion",
+      "title": "Unbounded input size for average calculation",
+      "explanation": "The endpoint accepts an arbitrary\u2011size list of numbers, which could be used to exhaust server memory or CPU.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Impose a reasonable maximum length on the input list (e.g., 10,000 items) and return an error if exceeded.",
+      "fixed": true,
+      "fix_description": "Impose a reasonable maximum length on the input list (e.g., 10,000 items) and return an error if exceeded."
+    }
+  ]
+}

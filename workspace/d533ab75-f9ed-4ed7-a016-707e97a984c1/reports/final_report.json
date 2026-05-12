@@ -1,0 +1,149 @@
+{
+  "job_id": "d533ab75-f9ed-4ed7-a016-707e97a984c1",
+  "generated_at": "2026-03-29T12:55:57.044959+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python"
+  ],
+  "coverage_report": {
+    "coverage": 0.0,
+    "total_tests": 57,
+    "passed_tests": 51,
+    "failed_tests": 6,
+    "pass_rate": 89.47,
+    "failure_rate": 10.53
+  },
+  "failure_analysis": {
+    "failure_rate": 10.53,
+    "failed_tests": 6,
+    "iterations_run": 3
+  },
+  "security_summary": {
+    "overall_risk": "low",
+    "issue_count": 2,
+    "summary": "The provided code is relatively secure, but it lacks input validation and error handling. However, Python's built-in features mitigate some of the risks. Adding input validation and error handling can further improve the security of the code."
+  },
+  "improvement_history": {
+    "total_iterations": 3,
+    "improvement_pct": 0.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 51,
+        "failed": 6,
+        "total": 57,
+        "coverage": 0.0,
+        "pass_rate": 89.47,
+        "failure_rate": 10.53,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 51,
+        "failed": 6,
+        "total": 57,
+        "coverage": 0.0,
+        "pass_rate": 89.47,
+        "failure_rate": 10.53,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 3,
+        "passed": 51,
+        "failed": 6,
+        "total": 57,
+        "coverage": 0.0,
+        "pass_rate": 89.47,
+        "failure_rate": 10.53,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 62.5,
+    "verdict": "conditional",
+    "summary": "Project may be deployed with caution (score 62.5%). Address before production release: Code Coverage, Documentation Completeness. Review individual check details for remediation steps.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": false,
+        "score": 0.0,
+        "weight": 15.0,
+        "detail": "Code coverage: 0.0%. Coverage not measured or no tests found."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "No critical, high, or medium security issues."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 50.0,
+        "weight": 10.0,
+        "detail": "No dependency manifests detected (project may be self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Build completed successfully."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": false,
+        "score": 0.0,
+        "weight": 10.0,
+        "detail": "No README or documentation directory found."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 75.0,
+        "weight": 20.0,
+        "detail": "51/57 tests passing (89.5% pass rate, 10.5% failure rate)."
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "score": 50.0,
+        "weight": 5.0,
+        "detail": "No explicit config files detected."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 2,
+    "intents_generated": 2,
+    "behaviors_analyzed": 2,
+    "mismatches_detected": 2,
+    "mismatch_details": [
+      {
+        "function_id": "calculator.py::add",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Type error for non-numeric input, Overflow error for large input values), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.py::subtract",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Type error for non-numeric input, Overflow error for large input values), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

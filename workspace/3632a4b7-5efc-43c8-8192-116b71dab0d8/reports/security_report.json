@@ -1,0 +1,72 @@
+{
+  "job_id": "3632a4b7-5efc-43c8-8192-116b71dab0d8",
+  "generated_at": "2026-04-08T06:10:37.442750+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 5 security issue(s). Fixed 5, 0 remaining.",
+  "scanned_files": 6,
+  "issue_count": 5,
+  "fixed_count": 5,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "memory_issue",
+      "title": "Unbounded scanf allows buffer overflow",
+      "explanation": "scanf(\"%s\", input) reads unlimited characters into a 50\u2011byte buffer. An attacker can supply >49 characters causing stack overflow, potentially leading to code execution.",
+      "affected_files": [
+        "app_routes.c"
+      ],
+      "fix_explanation": "Replace scanf with a bounded function such as fgets or scanf(\"%49s\", input) and validate the length before conversion.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Null pointer dereference in open_connection",
+      "explanation": "open_connection does not check if the DatabaseManager* argument is NULL. Passing NULL causes a segmentation fault, which can be triggered by a malicious caller.",
+      "affected_files": [
+        "db_manager.c"
+      ],
+      "fix_explanation": "Add a NULL check at the start of open_connection and return an error code or message if db is NULL.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Null pointer dereference in get_user_status/deactivate_user",
+      "explanation": "Both functions call strcmp on the supplied username without verifying it is non\u2011NULL. Supplying a NULL pointer crashes the program, enabling denial\u2011of\u2011service attacks.",
+      "affected_files": [
+        "db_manager.c"
+      ],
+      "fix_explanation": "Validate that username is not NULL before using it; return an error or handle the condition gracefully.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "low",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded password placeholder",
+      "explanation": "The source contains a literal password string \"Spaghetti Code\". While it is a placeholder, hard\u2011coded secrets can be discovered and misused if replaced with real credentials.",
+      "affected_files": [
+        "auth_utils.c"
+      ],
+      "fix_explanation": "Remove the hard\u2011coded password, obtain it securely at runtime (e.g., from a protected config file or environment variable), and avoid storing plaintext passwords in source.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "low",
+      "category": "exposure",
+      "title": "Error messages reveal internal state",
+      "explanation": "Functions print detailed error messages (e.g., \"KeyError: 'username'\") before exiting. These messages can aid an attacker in enumerating valid usernames or system behavior.",
+      "affected_files": [
+        "db_manager.c"
+      ],
+      "fix_explanation": "Replace detailed messages with generic error responses and log detailed information to a secure log accessible only to administrators.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    }
+  ]
+}

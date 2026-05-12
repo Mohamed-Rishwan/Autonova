@@ -1,0 +1,22 @@
+[01:13:16 UTC] [UPLOAD] 18 files received, ingestion queued.
+[01:13:16 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[01:13:16 UTC] [INGESTION] Copying folder files to workspace...
+[01:13:16 UTC] [INGESTION] Folder ingestion complete: 18 files copied.
+[01:13:16 UTC] [INGESTION] Workspace ready - 18 files in extracted_project/
+[01:13:16 UTC] [INGESTION] Handoff -> SCANNING (Phase 3)
+[01:13:16 UTC] [SCAN] Project understanding started...
+[01:13:16 UTC] [SCAN] Languages detected: Python
+[01:13:16 UTC] [SCAN] Build systems: pip
+[01:13:16 UTC] [SCAN] Frameworks: Flask
+[01:13:16 UTC] [SCAN] Entry points: 1 found
+[01:13:16 UTC] [SCAN] Test directories: none
+[01:13:16 UTC] [SCAN] Dependencies: 5 packages detected
+[01:13:16 UTC] [SCAN] Handoff -> ANALYZING (Phase 4)
+[01:13:16 UTC] [TOOLS] Tool detection started...
+[01:13:16 UTC] [TOOLS] Primary language: Python
+[01:13:16 UTC] [TOOLS] Docker image: autonova-python-runner
+[01:13:16 UTC] [TOOLS] Python: test=pytest, coverage=coverage.py, build=pip, test_files=0
+[01:13:16 UTC] [TOOLS] Handoff -> RUNNING_TESTS (Phase 5 - Baseline)
+[01:13:16 UTC] [EXEC] Baseline execution started...
+[01:13:16 UTC] [EXEC] Building autonova-python-runner (first-time setup)...
+[01:13:16 UTC] [ERROR] Tool detection failed: 

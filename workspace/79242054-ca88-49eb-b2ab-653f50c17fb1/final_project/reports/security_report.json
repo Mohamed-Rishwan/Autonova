@@ -1,0 +1,72 @@
+{
+  "job_id": "79242054-ca88-49eb-b2ab-653f50c17fb1",
+  "generated_at": "2026-04-04T10:26:37.242787+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 5 security issue(s). Fixed 5, 0 remaining.",
+  "scanned_files": 6,
+  "issue_count": 5,
+  "fixed_count": 5,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Missing authorization on user update endpoint",
+      "explanation": "The /api/v1/users PUT route updates any user record based solely on the supplied JSON payload without verifying the caller's identity or permissions. An attacker can call the endpoint to modify other users' email, password, or role, leading to account takeover or privilege escalation.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Add authentication (e.g., JWT, session) and role\u2011based access control. Verify the requester is authenticated and authorized to modify the target user before performing the update.",
+      "fixed": true,
+      "fix_description": "Add authentication (e.g., JWT, session) and role\u2011based access control. Verify the requester is authenticated and authorized to modify the target user before performing the update."
+    },
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Insecure password hashing with plain SHA\u2011256",
+      "explanation": "auth_utils.validate_and_hash_password hashes passwords using hashlib.sha256, which is fast and unsalted. This makes stored passwords vulnerable to offline brute\u2011force and rainbow\u2011table attacks.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Replace SHA\u2011256 with a dedicated password\u2011hashing algorithm such as bcrypt, Argon2, or PBKDF2 with a per\u2011user salt. Example using werkzeug.security: from werkzeug.security import generate_password_hash; hashed = generate_password_hash(password, method='pbkdf2:sha256', salt_length=16).",
+      "fixed": true,
+      "fix_description": "Replace SHA\u2011256 with a dedicated password\u2011hashing algorithm such as bcrypt, Argon2, or PBKDF2 with a per\u2011user salt. Example using werkzeug.security: from werkzeug.security import generate_password_hash; hashed = generate_password_hash(password, method='pbkdf2:sha256', salt_length=16)."
+    },
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Predictable session token generation",
+      "explanation": "create_session_token builds a token from a static prefix, the user ID, and the current Unix timestamp. Tokens are easily guessable and lack cryptographic signing, enabling session hijacking or replay attacks.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Generate tokens using a secure random source and sign them (e.g., JWT with HS256 or RSA). Example: import secrets; token = secrets.token_urlsafe(32) and store it server\u2011side or embed a signed payload.",
+      "fixed": true,
+      "fix_description": "Generate tokens using a secure random source and sign them (e.g., JWT with HS256 or RSA). Example: import secrets; token = secrets.token_urlsafe(32) and store it server\u2011side or embed a signed payload."
+    },
+    {
+      "severity": "medium",
+      "category": "misconfiguration",
+      "title": "No CSRF protection on state\u2011changing endpoint",
+      "explanation": "The PUT endpoint modifies user data but does not enforce CSRF defenses. If the API is consumed by browsers, a malicious site could cause an authenticated user\u2019s browser to send a forged request, altering the victim\u2019s account.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Enable CSRF protection for unsafe HTTP methods (e.g., using Flask\u2011WTF's CSRFProtect) or require a custom request header/token (e.g., X\u2011CSRF\u2011Token) that the client must send.",
+      "fixed": true,
+      "fix_description": "Enable CSRF protection for unsafe HTTP methods (e.g., using Flask\u2011WTF's CSRFProtect) or require a custom request header/token (e.g., X\u2011CSRF\u2011Token) that the client must send."
+    },
+    {
+      "severity": "low",
+      "category": "misconfiguration",
+      "title": "Use of in\u2011memory SQLite for data storage",
+      "explanation": "DatabaseManager opens an in\u2011memory SQLite database (':memory:') which disappears when the process ends and is unsuitable for production. It may also lead to accidental data loss and makes persistence testing harder.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Configure a persistent database (file\u2011based SQLite, PostgreSQL, MySQL, etc.) via a configurable connection string, and avoid hard\u2011coding ':memory:' in production code.",
+      "fixed": true,
+      "fix_description": "Configure a persistent database (file\u2011based SQLite, PostgreSQL, MySQL, etc.) via a configurable connection string, and avoid hard\u2011coding ':memory:' in production code."
+    }
+  ]
+}

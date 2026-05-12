@@ -1,0 +1,12 @@
+{
+  "job_id": "a5132c5d-b000-43c7-9bea-4816d06487d6",
+  "generated_at": "2026-04-08T05:08:47.286256+00:00",
+  "language": "C",
+  "framework": "gcc_harness",
+  "passed": 0,
+  "failed": 0,
+  "total": 0,
+  "pass_rate": 0.0,
+  "failure_rate": 0.0,
+  "build_ok": false
+}

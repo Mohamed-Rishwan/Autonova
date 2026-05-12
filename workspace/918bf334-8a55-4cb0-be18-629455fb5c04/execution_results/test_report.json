@@ -1,0 +1,12 @@
+{
+  "job_id": "918bf334-8a55-4cb0-be18-629455fb5c04",
+  "generated_at": "2026-05-09T13:46:53.589686+00:00",
+  "language": "Python",
+  "framework": "pytest",
+  "passed": 0,
+  "failed": 0,
+  "total": 0,
+  "pass_rate": 0.0,
+  "failure_rate": 0.0,
+  "build_ok": false
+}

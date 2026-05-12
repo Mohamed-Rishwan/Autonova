@@ -1,0 +1,25 @@
+{
+  "job_id": "22ddd278-6e9f-4238-8a93-12efd1922004",
+  "generated_at": "2026-03-29T13:03:45.043436+00:00",
+  "total_mappings": 3,
+  "mappings": {
+    "Calculator.java::Calculator.add": {
+      "source_file": "Calculator.java",
+      "function_name": "add",
+      "class_name": "Calculator",
+      "test_file": "src/test/java/GeneratedTest.java"
+    },
+    "Calculator.java::Calculator.subtract": {
+      "source_file": "Calculator.java",
+      "function_name": "subtract",
+      "class_name": "Calculator",
+      "test_file": "src/test/java/GeneratedTest.java"
+    },
+    "Calculator.java::Calculator.multiply": {
+      "source_file": "Calculator.java",
+      "function_name": "multiply",
+      "class_name": "Calculator",
+      "test_file": "src/test/java/GeneratedTest.java"
+    }
+  }
+}

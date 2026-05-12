@@ -1,0 +1,4 @@
+[03:48:28 UTC] [UPLOAD] Repo URL accepted: https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git
+[03:48:28 UTC] [INGESTION] Pipeline started - input_type=repo, input=https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git
+[03:48:28 UTC] [INGESTION] Starting Git clone: https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git
+[03:48:28 UTC] [ERROR] GitPython is not installed. Run: pip install gitpython

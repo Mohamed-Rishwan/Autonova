@@ -1,0 +1,5 @@
+[16:34:50 UTC] [INGESTION] Pipeline started — input_type=folder, input=test_folder
+[16:34:50 UTC] [INGESTION] Copying folder files to workspace…
+[16:34:50 UTC] [INGESTION] Folder ingestion complete: 2 files copied.
+[16:34:50 UTC] [INGESTION] Workspace ready — 2 files in extracted_project/
+[16:34:50 UTC] [INGESTION] Handoff → SCANNING (Phase 3)

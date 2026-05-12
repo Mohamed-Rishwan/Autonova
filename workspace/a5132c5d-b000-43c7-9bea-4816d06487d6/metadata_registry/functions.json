@@ -1,0 +1,171 @@
+{
+  "job_id": "a5132c5d-b000-43c7-9bea-4816d06487d6",
+  "functions": [
+    {
+      "function_id": "app_routes.c::main",
+      "file_path": "app_routes.c",
+      "language": "C",
+      "name": "main",
+      "class_name": "",
+      "line_start": 3,
+      "line_end": 22,
+      "parameters": [],
+      "return_type": "int",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "\nint main() {\n    char input[50];\n    double number;\n\n    printf(\"Enter a number: \");\n    scanf(\"%s\", input);\n\n    // Force conversion from string to double\n    number = atof(input); // atof converts string to float, but returns 0 if invalid\n\n    // To simulate Python-style error, we check:\n    if (number == 0 && input[0] != '0') {\n        printf(\"ValueError: could not convert string to float: '%s'\\n\", input);\n        return 1;\n    }\n\n    printf(\"Number: %f\\n\", number);\n    return 0;\n}"
+    },
+    {
+      "function_id": "auth_utils.c::main",
+      "file_path": "auth_utils.c",
+      "language": "C",
+      "name": "main",
+      "class_name": "",
+      "line_start": 5,
+      "line_end": 21,
+      "parameters": [],
+      "return_type": "int",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "\nint main() {\n    char password[50] = \"Spaghetti Code\"; // invalid password\n    // Force error: try to convert password to double\n    char *endptr;\n    double val = strtod(password, &endptr);\n    if (endptr == password) {\n        printf(\"ValueError: could not convert string to float: '%s'\\n\", password);\n        return 1;\n    }\n\n    // If valid, hash it (just for completeness)\n    unsigned char hash[SHA256_DIGEST_LENGTH];\n    SHA256((unsigned char*)password, strlen(password), hash);\n    printf(\"SHA256 computed\\n\");\n    return 0;\n}"
+    },
+    {
+      "function_id": "db_manager.c::init_db",
+      "file_path": "db_manager.c",
+      "language": "C",
+      "name": "init_db",
+      "class_name": "",
+      "line_start": 10,
+      "line_end": 30,
+      "parameters": [],
+      "return_type": "DatabaseManager*",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "\nDatabaseManager* init_db() {\n    DatabaseManager* db = malloc(sizeof(DatabaseManager));\n    db->connection_open = 0;\n    db->users[0] = \"admin\";\n    db->status[0] = \"active\";\n    db->users[1] = \"guest\";\n    db->status[1] = \"inactive\";\n    return db;\n}\n\nchar* open_connection(DatabaseManager* db) {\n    db->connection_open = 1;\n    return \"Connection Success\";\n}\n\nchar* get_user_status(DatabaseManager* db, const char* username) {\n    if (!db->connection_open) {\n        printf(\"RuntimeError: Connection not open\\n\");\n        exit(1);\n    }"
+    },
+    {
+      "function_id": "db_manager.c::open_connection",
+      "file_path": "db_manager.c",
+      "language": "C",
+      "name": "open_connection",
+      "class_name": "",
+      "line_start": 20,
+      "line_end": 40,
+      "parameters": [
+        {
+          "name": "db",
+          "type_hint": "DatabaseManager*",
+          "default_value": ""
+        }
+      ],
+      "return_type": "char*",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "\nchar* open_connection(DatabaseManager* db) {\n    db->connection_open = 1;\n    return \"Connection Success\";\n}\n\nchar* get_user_status(DatabaseManager* db, const char* username) {\n    if (!db->connection_open) {\n        printf(\"RuntimeError: Connection not open\\n\");\n        exit(1);\n    }\n    for (int i = 0; i < 2; i++) {\n        if (strcmp(db->users[i], username) == 0) {\n            return db->status[i];\n        }\n    }\n    // Simulate Python KeyError\n    printf(\"KeyError: '%s'\\n\", username);\n    exit(1);\n}\n"
+    },
+    {
+      "function_id": "db_manager.c::get_user_status",
+      "file_path": "db_manager.c",
+      "language": "C",
+      "name": "get_user_status",
+      "class_name": "",
+      "line_start": 25,
+      "line_end": 45,
+      "parameters": [
+        {
+          "name": "db",
+          "type_hint": "DatabaseManager*",
+          "default_value": ""
+        },
+        {
+          "name": "username",
+          "type_hint": "const char*",
+          "default_value": ""
+        }
+      ],
+      "return_type": "char*",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "\nchar* get_user_status(DatabaseManager* db, const char* username) {\n    if (!db->connection_open) {\n        printf(\"RuntimeError: Connection not open\\n\");\n        exit(1);\n    }\n    for (int i = 0; i < 2; i++) {\n        if (strcmp(db->users[i], username) == 0) {\n            return db->status[i];\n        }\n    }\n    // Simulate Python KeyError\n    printf(\"KeyError: '%s'\\n\", username);\n    exit(1);\n}\n\nvoid deactivate_user(DatabaseManager* db, const char* username) {\n    for (int i = 0; i < 2; i++) {\n        if (strcmp(db->users[i], username) == 0) {\n            db->status[i] = \"inactive\";\n            return;"
+    },
+    {
+      "function_id": "db_manager.c::deactivate_user",
+      "file_path": "db_manager.c",
+      "language": "C",
+      "name": "deactivate_user",
+      "class_name": "",
+      "line_start": 40,
+      "line_end": 60,
+      "parameters": [
+        {
+          "name": "db",
+          "type_hint": "DatabaseManager*",
+          "default_value": ""
+        },
+        {
+          "name": "username",
+          "type_hint": "const char*",
+          "default_value": ""
+        }
+      ],
+      "return_type": "void",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "\nvoid deactivate_user(DatabaseManager* db, const char* username) {\n    for (int i = 0; i < 2; i++) {\n        if (strcmp(db->users[i], username) == 0) {\n            db->status[i] = \"inactive\";\n            return;\n        }\n    }\n    // Simulate Python KeyError\n    printf(\"KeyError: '%s'\\n\", username);\n    exit(1);\n}\n\nvoid close_connection(DatabaseManager* db) {\n    db->connection_open = 0;\n}\n\nint main() {\n    DatabaseManager* db = init_db();\n    printf(\"%s\\n\", open_connection(db));\n"
+    },
+    {
+      "function_id": "db_manager.c::close_connection",
+      "file_path": "db_manager.c",
+      "language": "C",
+      "name": "close_connection",
+      "class_name": "",
+      "line_start": 52,
+      "line_end": 69,
+      "parameters": [
+        {
+          "name": "db",
+          "type_hint": "DatabaseManager*",
+          "default_value": ""
+        }
+      ],
+      "return_type": "void",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "\nvoid close_connection(DatabaseManager* db) {\n    db->connection_open = 0;\n}\n\nint main() {\n    DatabaseManager* db = init_db();\n    printf(\"%s\\n\", open_connection(db));\n\n    // This will work\n    printf(\"admin status: %s\\n\", get_user_status(db, \"admin\"));\n\n    // This will trigger KeyError like Python\n    printf(\"nonexistent status: %s\\n\", get_user_status(db, \"nonexistent\"));\n\n    free(db);\n    return 0;\n}"
+    },
+    {
+      "function_id": "db_manager.c::main",
+      "file_path": "db_manager.c",
+      "language": "C",
+      "name": "main",
+      "class_name": "",
+      "line_start": 56,
+      "line_end": 69,
+      "parameters": [],
+      "return_type": "int",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "\nint main() {\n    DatabaseManager* db = init_db();\n    printf(\"%s\\n\", open_connection(db));\n\n    // This will work\n    printf(\"admin status: %s\\n\", get_user_status(db, \"admin\"));\n\n    // This will trigger KeyError like Python\n    printf(\"nonexistent status: %s\\n\", get_user_status(db, \"nonexistent\"));\n\n    free(db);\n    return 0;\n}"
+    }
+  ],
+  "total_count": 8,
+  "language_counts": {
+    "C": 8
+  }
+}

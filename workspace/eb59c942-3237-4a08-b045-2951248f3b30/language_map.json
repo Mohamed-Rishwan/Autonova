@@ -1,0 +1,14 @@
+{
+  "C": [
+    "process.c"
+  ],
+  "JavaScript": [
+    "script.js"
+  ],
+  "Python": [
+    "sentiment.py"
+  ],
+  "Java": [
+    "server.java"
+  ]
+}

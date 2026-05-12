@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-03-30T19:41:13.435599+00:00",
+  "job_id": "df55ece7-d384-4b60-a0df-94588c99216d",
+  "model": "moonshotai/kimi-k2-instruct",
+  "function_docs_count": 16,
+  "module_docs_count": 4,
+  "has_project_summary": false,
+  "has_test_docs": true,
+  "has_iteration_summary": true,
+  "files": {
+    "function_docs": "documentation/function_docs.json",
+    "module_docs": "documentation/module_docs.json",
+    "project_summary": null,
+    "full_documentation": "reports/project_documentation.md"
+  }
+}

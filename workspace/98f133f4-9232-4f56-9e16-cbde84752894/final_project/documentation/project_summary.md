@@ -1,0 +1,3 @@
+A zero-dependency Python library that exposes a single, self-contained module for fast text manipulation and data wrangling.  
+The entire public API is reachable by importing the package; no classes or plugins are required, so the code path is a flat collection of pure functions.  
+Install with `pip install .` (or `pip install -e .` for development), open Python, `import <package>`, and call the exposed helpers directly.

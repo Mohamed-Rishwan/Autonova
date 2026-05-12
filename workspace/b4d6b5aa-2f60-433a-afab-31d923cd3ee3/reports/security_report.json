@@ -1,0 +1,48 @@
+{
+  "job_id": "b4d6b5aa-2f60-433a-afab-31d923cd3ee3",
+  "generated_at": "2026-04-04T11:40:52.435042+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 3 security issue(s). Fixed 3, 0 remaining.",
+  "scanned_files": 6,
+  "issue_count": 3,
+  "fixed_count": 3,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Predictable session token generation",
+      "explanation": "create_session_token builds a token using only the user_id and current timestamp, making it easily guessable. An attacker who knows a valid user_id can forge a valid session token, leading to session hijacking.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Generate session tokens using a cryptographically secure random generator, e.g., token = secrets.token_urlsafe(32) and store it server\u2011side with an expiration time.",
+      "fixed": true,
+      "fix_description": "Generate session tokens using a cryptographically secure random generator, e.g., token = secrets.token_urlsafe(32) and store it server\u2011side with an expiration time."
+    },
+    {
+      "severity": "medium",
+      "category": "exposure",
+      "title": "Unauthenticated public API endpoint",
+      "explanation": "The /api/v1/math/average endpoint accepts POST requests without any authentication or rate limiting. Anyone can invoke it, potentially leading to abuse or information leakage about internal logic.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Protect the endpoint with authentication (e.g., JWT, session cookie) and add rate limiting. Example: @jwt_required() decorator from Flask-JWT-Extended.",
+      "fixed": true,
+      "fix_description": "Protect the endpoint with authentication (e.g., JWT, session cookie) and add rate limiting. Example: @jwt_required() decorator from Flask-JWT-Extended."
+    },
+    {
+      "severity": "low",
+      "category": "unsafe_input",
+      "title": "Missing validation of JSON input for average calculation",
+      "explanation": "The calculate_average function assumes the \"numbers\" field is a list of numeric values. Supplying malformed data (e.g., a string or nested objects) can raise exceptions, causing a denial\u2011of\u2011service or leaking stack traces.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Validate that numbers is a list and that each element is an int/float before processing. Return a 400 error for invalid input.",
+      "fixed": true,
+      "fix_description": "Validate that numbers is a list and that each element is an int/float before processing. Return a 400 error for invalid input."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "job_id": "464b23a5-e248-4b61-9b2d-ae73f8fe11dc",
+  "generated_at": "2026-03-07T02:07:08.548998+00:00",
+  "overall_risk": "medium",
+  "summary": "The application has several security vulnerabilities, including a hardcoded SECRET_KEY, unvalidated user input, and insecure file paths. These vulnerabilities could be exploited by an attacker to compromise the security of the application. It is recommended to address these vulnerabilities to ensure the security of the application.",
+  "scanned_files": 4,
+  "issue_count": 5,
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded SECRET_KEY",
+      "explanation": "The SECRET_KEY is hardcoded in the app.py file. This key should be kept secret and not committed to version control. An attacker who gains access to this key can compromise the security of the application.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Store the SECRET_KEY as an environment variable or in a secure configuration file."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated User Input",
+      "explanation": "The application does not validate user input properly. For example, in the register function, the email and password are not validated before being used to create a new user. This could lead to potential security vulnerabilities such as SQL injection or cross-site scripting (XSS).",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Use a library like WTForms to validate user input and ensure that all input is sanitized before being used in the application."
+    },
+    {
+      "severity": "low",
+      "category": "misconfiguration",
+      "title": "DEBUG Mode",
+      "explanation": "The application is running in debug mode. This can pose a security risk if the application is deployed to a production environment, as it can provide detailed error messages that could be used by an attacker to gather information about the application.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Set DEBUG to False in the production configuration to prevent detailed error messages from being displayed."
+    },
+    {
+      "severity": "medium",
+      "category": "insecure_file",
+      "title": "Insecure File Path",
+      "explanation": "The application uses a hardcoded file path to connect to the database. This could pose a security risk if the file path is not properly secured, as an attacker could potentially access the database by exploiting the file path.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Use a secure method to store and retrieve the database file path, such as using an environment variable or a secure configuration file."
+    },
+    {
+      "severity": "low",
+      "category": "other",
+      "title": "Missing Input Validation",
+      "explanation": "The application does not validate user input properly in some cases. For example, in the add_doctor function, the doctor's name and email are not validated before being used to create a new doctor. This could lead to potential security vulnerabilities such as SQL injection or cross-site scripting (XSS).",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Use a library like WTForms to validate user input and ensure that all input is sanitized before being used in the application."
+    }
+  ]
+}

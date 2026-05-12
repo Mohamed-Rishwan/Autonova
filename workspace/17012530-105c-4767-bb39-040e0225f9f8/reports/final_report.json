@@ -1,0 +1,170 @@
+{
+  "job_id": "17012530-105c-4767-bb39-040e0225f9f8",
+  "generated_at": "2026-03-31T07:43:09.977192+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 97.16,
+    "total_tests": 21,
+    "passed_tests": 21,
+    "failed_tests": 0,
+    "pass_rate": 100.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 3
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 0,
+    "summary": "No security issues detected in the provided codebase. The code appears to be well-structured and follows best practices for input validation and error handling."
+  },
+  "improvement_history": {
+    "total_iterations": 3,
+    "improvement_pct": 60.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 6,
+        "failed": 15,
+        "total": 21,
+        "coverage": 100.0,
+        "pass_rate": 28.57,
+        "failure_rate": 71.43,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 16,
+        "failed": 1,
+        "total": 17,
+        "coverage": 100.0,
+        "pass_rate": 94.12,
+        "failure_rate": 5.88,
+        "build_ok": false,
+        "improvement_pct": 55.06
+      },
+      {
+        "iteration": 3,
+        "passed": 21,
+        "failed": 0,
+        "total": 21,
+        "coverage": 97.16,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 60.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 70.0,
+    "verdict": "conditional",
+    "summary": "Project may be deployed with caution (score 62.5%). Address before production release: Code Quality / Build, Documentation Completeness. Review individual check details for remediation steps.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "Code coverage: 97.2%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "No security issues detected."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 50.0,
+        "weight": 10.0,
+        "detail": "No dependency manifests detected (project may be self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Build failed or was not executed."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 10.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "21/21 tests passing (100.0% pass rate, 0.0% failure rate)."
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "score": 50.0,
+        "weight": 5.0,
+        "detail": "No explicit config files detected."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 4,
+    "intents_generated": 4,
+    "behaviors_analyzed": 4,
+    "mismatches_detected": 4,
+    "mismatch_details": [
+      {
+        "function_id": "calculator.c::factorial",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (n is a negative number, n is too large to be handled by the function), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.java::factorial",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (n is a negative number, n exceeds the maximum limit for integer type, n causes an arithmetic overflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.js::factorial",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Input is not a number, Input is a negative number, Input causes an overflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.py::factorial",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (n is a negative number, n is a non-integer, n exceeds the maximum limit for factorial calculation), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

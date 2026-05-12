@@ -1,0 +1,35 @@
+{
+  "job_id": "5ca1658e-c6ab-4a52-ad0e-de053df41d84",
+  "comparisons": [
+    {
+      "function_id": "process.c::main",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "script.js::submitFeedback",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    },
+    {
+      "function_id": "server.java::server.main",
+      "comparison_status": "match",
+      "has_mismatch": false,
+      "mismatch_type": "",
+      "severity": "low",
+      "explanation": "Intent and behavior appear consistent.",
+      "suggested_fix": ""
+    }
+  ],
+  "mismatch_count": 0,
+  "critical_count": 0,
+  "high_count": 0
+}

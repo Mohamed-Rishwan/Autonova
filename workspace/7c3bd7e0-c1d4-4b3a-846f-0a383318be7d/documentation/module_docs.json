@@ -1,0 +1,5 @@
+{
+  "process.c": "Entry point for the C application; orchestrates program startup and control flow.",
+  "script.js": "Handles client-side feedback submission; validates and sends user input to the server.",
+  "server.java": "Entry point for the Java server; initializes and starts the backend service."
+}

@@ -1,0 +1,142 @@
+{
+  "job_id": "ffbf3253-2ebd-4d21-be63-62ae18de28ed",
+  "intents": {
+    "app_routes.py::calculate_average": {
+      "function_id": "app_routes.py::calculate_average",
+      "purpose": "Calculate the arithmetic mean of a list of numbers provided in a JSON request",
+      "inputs": "HTTP request containing JSON object with 'numbers' key mapping to a list of numeric values",
+      "outputs": "JSON response object containing 'average' key with calculated mean value",
+      "edge_cases": [
+        "Empty numbers list (division by zero)",
+        "Missing 'numbers' key in input JSON",
+        "Non-numeric values in numbers list",
+        "Non-JSON request format",
+        "Single-element list"
+      ],
+      "side_effects": [
+        "Relies on Flask request context",
+        "Returns HTTP response object"
+      ],
+      "failure_conditions": [
+        "Request lacks valid JSON content",
+        "Numbers list contains non-numeric values",
+        "Numbers list is empty",
+        "Request parsing fails"
+      ],
+      "test_focus": [
+        "Valid numeric list input",
+        "Empty list handling",
+        "Non-numeric elements in list",
+        "Missing 'numbers' key in input",
+        "Large number ranges for precision testing",
+        "Non-JSON request format handling"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "auth_utils.py::validate_and_hash_password": {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "purpose": "Validate password meets security criteria and return SHA-256 hash",
+      "inputs": "String password input from user",
+      "outputs": "SHA-256 hexadecimal digest string or None if validation fails",
+      "edge_cases": [
+        "Password exactly 8 characters long",
+        "Password with no digits",
+        "Empty string input",
+        "Non-string input types"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Password string contains non-ASCII characters (hashing still works but validation may have unexpected results)",
+        "Input is not a string (would raise AttributeError in .isdigit() check)"
+      ],
+      "test_focus": [
+        "Validation of minimum length requirement",
+        "Validation of digit presence",
+        "Correct SHA-256 hash generation",
+        "Proper None return for invalid passwords"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "auth_utils.py::create_session_token": {
+      "function_id": "auth_utils.py::create_session_token",
+      "purpose": "Generate unique session token combining user identifier and timestamp",
+      "inputs": "User identifier (string or numeric type)",
+      "outputs": "String formatted as 'SESSION_{user_id}_{timestamp}'",
+      "edge_cases": [
+        "User_id containing special characters",
+        "User_id being None or empty",
+        "Multiple tokens generated within same second",
+        "System clock manipulation"
+      ],
+      "side_effects": [
+        "Relies on system time which could be manipulated"
+      ],
+      "failure_conditions": [
+        "User_id cannot be converted to string",
+        "Time module unavailable or malfunctioning"
+      ],
+      "test_focus": [
+        "Proper token format with valid user_id",
+        "Uniqueness across different timestamps",
+        "Handling of special characters in user_id",
+        "Collision detection in high-frequency scenarios"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.__init__": {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "purpose": "Function '__init__' - intent could not be determined by AI",
+      "inputs": "self",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.open_connection": {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "purpose": "Function 'open_connection' - intent could not be determined by AI",
+      "inputs": "self",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.get_user_status": {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "purpose": "Function 'get_user_status' - intent could not be determined by AI",
+      "inputs": "self, username",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.deactivate_user": {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "purpose": "Function 'deactivate_user' - intent could not be determined by AI",
+      "inputs": "self, username",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.close_connection": {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "purpose": "Function 'close_connection' - intent could not be determined by AI",
+      "inputs": "self",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

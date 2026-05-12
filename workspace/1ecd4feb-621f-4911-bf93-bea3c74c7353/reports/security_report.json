@@ -1,0 +1,60 @@
+{
+  "job_id": "1ecd4feb-621f-4911-bf93-bea3c74c7353",
+  "generated_at": "2026-04-05T20:17:48.092160+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 4 security issue(s). Fixed 4, 0 remaining.",
+  "scanned_files": 4,
+  "issue_count": 4,
+  "fixed_count": 4,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Insecure password hashing with plain SHA-256",
+      "explanation": "validate_and_hash_password hashes passwords using a single SHA-256 digest without a salt or key\u2011stretching algorithm. Attackers who obtain the hash can perform fast offline brute\u2011force or rainbow\u2011table attacks to recover the original password.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "fix_explanation": "Replace the raw SHA-256 hash with a dedicated password\u2011hashing library such as bcrypt, Argon2 or PBKDF2. Generate a unique random salt per password and store the salt+hash. Use a high iteration count or memory\u2011hard parameters to slow brute\u2011force attempts.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Predictable session token generation",
+      "explanation": "create_session_token builds a token from static strings, the user_id and the current Unix timestamp. Tokens are therefore guessable and can be reproduced by an attacker who knows a user_id, enabling session fixation or hijacking.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "fix_explanation": "Generate session tokens using a cryptographically secure random generator (e.g., secrets.token_urlsafe) and store them server\u2011side with an expiration time. Do not embed predictable data such as timestamps or user identifiers directly in the token.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "authentication",
+      "title": "Unauthenticated public endpoint for average calculation",
+      "explanation": "The /api/v1/math/average route accepts POST requests from any client without any authentication or rate limiting. An attacker can abuse the endpoint for denial\u2011of\u2011service, enumeration, or to discover internal behavior.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "fix_explanation": "Protect the endpoint with proper authentication (e.g., JWT, session cookie) and add rate limiting (Flask\u2011Limiter). Validate the request payload and return appropriate error codes for malformed input.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "low",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded user accounts in DatabaseManager",
+      "explanation": "DatabaseManager contains a hardcoded dictionary with an \"admin\" user. If this code is deployed to production, the presence of a known privileged account can aid attackers in enumeration or privilege escalation.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "fix_explanation": "Remove hardcoded user credentials. Load user data from a secure data store (database) and enforce proper authentication mechanisms. If default accounts are required for testing, guard them behind a configuration flag that is disabled in production.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    }
+  ]
+}

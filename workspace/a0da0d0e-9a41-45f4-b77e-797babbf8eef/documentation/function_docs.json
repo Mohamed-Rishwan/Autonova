@@ -1,0 +1,7 @@
+{
+  "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui": "Updates the game's UI to reflect the current state.\n\nArgs:\n    None\n\nReturns:\n    None\n\nRaises:\n    None\n\nExample:\n    update_ui()  # Update the UI after a round",
+  "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result": "Displays the final result of the game.\n\nArgs:\n    None\n\nReturns:\n    None\n\nRaises:\n    None\n\nExample:\n    show_final_result()  # Show the final result after the game",
+  "ADVANCED PROJECT (Rock Paper Scissor).py::play": "Simulates a round of the Rock-Paper-Scissor game.\n\nArgs:\n    player_choice (str): The player's choice (rock, paper, or scissor)\n\nReturns:\n    None\n\nRaises:\n    None\n\nExample:\n    play('rock')  # Play a round with the player's choice of rock",
+  "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game": "Restarts the game to its initial state.\n\nArgs:\n    None\n\nReturns:\n    None\n\nRaises:\n    None\n\nExample:\n    restart_game()  # Restart the game",
+  "ADVANCED PROJECT (Rock Paper Scissor).py::start_game": "Starts a new game with the specified number of rounds.\n\nArgs:\n    rounds (int): The number of rounds to play\n\nReturns:\n    None\n\nRaises:\n    None\n\nExample:\n    start_game(5)  # Start a new game with 5 rounds"
+}

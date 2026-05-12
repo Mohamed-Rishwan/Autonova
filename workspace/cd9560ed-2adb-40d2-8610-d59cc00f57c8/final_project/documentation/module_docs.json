@@ -1,0 +1,6 @@
+{
+  "calculator.c": "Lightweight C extension exposing a fast factorial routine.",
+  "calculator.java": "Java bridge providing a factorial implementation callable from Python.",
+  "calculator.js": "JavaScript stub that delegates factorial calls to a Node.js backend.",
+  "calculator.py": "Pure-Python factorial utility with overflow-safe arithmetic."
+}

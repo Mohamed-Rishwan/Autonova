@@ -1,0 +1,3 @@
+A zero-dependency Python utility that exposes a small set of helper functions or scripts for common command-line tasks.  
+The entire codebase is self-contained: every module lives in the repository root, imports only from the Python standard library, and can be run directly with `python <file>.py`.  
+No build step or virtual-environment is required—clone the repo and execute any script to see its built-in help.

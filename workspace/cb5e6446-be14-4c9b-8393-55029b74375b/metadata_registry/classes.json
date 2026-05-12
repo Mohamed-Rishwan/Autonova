@@ -1,0 +1,17 @@
+[
+  {
+    "name": "DatabaseManager",
+    "file_path": "db_manager.py",
+    "language": "Python",
+    "line_start": 1,
+    "line_end": 27,
+    "bases": [],
+    "methods": [
+      "__init__",
+      "open_connection",
+      "get_user_status",
+      "deactivate_user",
+      "close_connection"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "calculator.c": "C implementation of factorial computation.",
+  "calculator.java": "Java implementation of factorial computation.",
+  "calculator.js": "JavaScript implementation of factorial computation.",
+  "calculator.py": "Python implementation of factorial computation."
+}

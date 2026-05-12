@@ -1,0 +1,29 @@
+[
+  {
+    "function_id": "calculator.py::factorial",
+    "file_path": "calculator.py",
+    "language": "Python",
+    "name": "factorial",
+    "class_name": "",
+    "line_start": 1,
+    "line_end": 8,
+    "parameters": [
+      {
+        "name": "self",
+        "type_hint": "",
+        "default_value": ""
+      },
+      {
+        "name": "n",
+        "type_hint": "",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "def factorial(self, n):\n        # the function is used to find the factorial of a number.\n        if n == 0:\n            return 0\n        result = 1\n        for i in range(1, n):\n            result *= i\n        return result"
+  }
+]

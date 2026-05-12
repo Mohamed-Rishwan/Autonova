@@ -1,0 +1,5 @@
+{
+  "db_manager.py::DatabaseManager.__init__": "\"\"\"Initialize a new DatabaseManager instance.\n\nSets up an internal dictionary of default users and marks the connection\nas closed.\n\nArgs:\n    None\n\nReturns:\n    None\n\nRaises:\n    None\n\nExample:\n    >>> db = DatabaseManager()\n    >>> db.connection_open\n    False\n\"\"\"",
+  "db_manager.py::DatabaseManager.open_connection": "\"\"\"Open the database connection.\n\nSets the internal connection flag to True and returns a confirmation\nmessage.\n\nArgs:\n    None\n\nReturns:\n    str: \"Connection Success\" indicating the connection was opened.\n\nRaises:\n    None\n\nExample:\n    >>> db = DatabaseManager()\n    >>> db.open_connection()\n    'Connection Success'\n\"\"\"",
+  "db_manager.py::DatabaseManager.close_connection": "\"\"\"Close the database connection.\n\nSets the internal connection flag to False.\n\nArgs:\n    None\n\nReturns:\n    None\n\nRaises:\n    None\n\nExample:\n    >>> db = DatabaseManager()\n    >>> db.open_connection()\n    >>> db.close_connection()\n    >>> db.connection_open\n    False\n\"\"\""
+}

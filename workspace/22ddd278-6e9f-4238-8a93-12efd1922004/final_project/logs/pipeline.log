@@ -1,0 +1,225 @@
+[13:02:29 UTC] [UPLOAD] 4 files received (0 skipped), ingestion queued.
+[13:02:29 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[13:02:29 UTC] [INGESTION] Copying folder files to workspace...
+[13:02:29 UTC] [INGESTION] Folder ingestion complete: 4 files copied.
+[13:02:29 UTC] [INGESTION] Workspace ready - 4 files in input_project/
+[13:02:29 UTC] [INGESTION] Languages detected: ['C', 'Java', 'JavaScript', 'Python']
+[13:02:29 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[13:02:29 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[13:02:29 UTC] [ANALYSIS] Languages detected: Python, Java, C, JavaScript
+[13:02:29 UTC] [ANALYSIS] Extracted 12 functions and 1 classes from 4 files
+[13:02:29 UTC] [ANALYSIS] Running static analysis...
+[13:02:29 UTC] [ANALYSIS] Static analysis complete - 4 files, 0 frameworks, 0 build systems
+[13:02:29 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[13:02:29 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[13:02:29 UTC] [INTENT] Phase 3 - Intent Generation started...
+[13:02:29 UTC] [INTENT] Generating intent for 12 functions across 4 files (1 LLM call per file)
+[13:02:29 UTC] [INTENT] [1/4] Processing calculator.c (3 functions)...
+[13:02:29 UTC] [RATE] Est 2904 tokens (in~404, out~2500). Window: 0/12000
+[13:02:31 UTC] [RATE] Actual tokens: 814. Window: 814/12000
+[13:02:31 UTC] [INTENT] [1/4] Got 3 intents from calculator.c (814 tokens)
+[13:02:31 UTC] [INTENT] [2/4] Processing Calculator.java (3 functions)...
+[13:02:31 UTC] [RATE] Est 2978 tokens (in~478, out~2500). Window: 814/12000
+[13:02:32 UTC] [RATE] Actual tokens: 907. Window: 1721/12000
+[13:02:32 UTC] [INTENT] [2/4] Got 3 intents from Calculator.java (907 tokens)
+[13:02:32 UTC] [INTENT] [3/4] Processing calculator.js (3 functions)...
+[13:02:32 UTC] [RATE] Est 2929 tokens (in~429, out~2500). Window: 1721/12000
+[13:02:34 UTC] [RATE] Actual tokens: 885. Window: 2606/12000
+[13:02:34 UTC] [INTENT] [3/4] Got 3 intents from calculator.js (885 tokens)
+[13:02:34 UTC] [INTENT] [4/4] Processing calculator.py (3 functions)...
+[13:02:34 UTC] [RATE] Est 2856 tokens (in~356, out~2500). Window: 2606/12000
+[13:02:36 UTC] [RATE] Actual tokens: 825. Window: 3431/12000
+[13:02:36 UTC] [INTENT] [4/4] Got 3 intents from calculator.py (825 tokens)
+[13:02:36 UTC] [INTENT] Phase 3 complete. Generated 12 intents. Saved to intent_registry/intents.json
+[13:02:36 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[13:02:36 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[13:02:36 UTC] [BEHAVIOR] Extracting behavior for 12 functions...
+[13:02:36 UTC] [BEHAVIOR] Progress: 12/12 functions analyzed
+[13:02:36 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 12 functions. Saved to behavior_registry/behaviors.json
+[13:02:36 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[13:02:36 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[13:02:36 UTC] [COMPARE] Comparing 12 functions (intents: 12, behaviors: 12)
+[13:02:36 UTC] [COMPARE] Phase 5 complete. Compared 12 functions. Mismatches: 12 (critical: 0, high: 12). Saved to mismatch_registry/mismatches.json
+[13:02:36 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[13:02:36 UTC] [TESTGEN] Test generation started (model: gemini-2.5-flash)...
+[13:02:36 UTC] [TESTGEN] Languages to test: ['Python', 'Java', 'C', 'JavaScript']
+[13:02:36 UTC] [TESTGEN] Target: Python | Framework: pytest
+[13:02:36 UTC] [TESTGEN] Function-by-function mode: 3 functions to cover.
+[13:02:36 UTC] [TESTGEN] calculator.py: 3 function(s)
+[13:02:48 UTC] [GEMINI] gemini-2.5-flash: 2819 tokens used
+[13:02:48 UTC] [TESTGEN] calculator.py batch (1 fns): 2819 tokens
+[13:02:59 UTC] [GEMINI] gemini-2.5-flash: 2211 tokens used
+[13:02:59 UTC] [TESTGEN] calculator.py batch (1 fns): 2211 tokens
+[13:03:12 UTC] [GEMINI] gemini-2.5-flash: 2818 tokens used
+[13:03:12 UTC] [TESTGEN] calculator.py batch (1 fns): 2818 tokens
+[13:03:12 UTC] [TESTGEN] Generated: tests/test_generated.py (105 lines, 5 test functions, 3 source functions covered)
+[13:03:12 UTC] [TESTGEN] Test mapping saved: test_mapping.json (3 entries)
+[13:03:12 UTC] [TESTGEN] [Python] 3 functions with intent mismatches included.
+[13:03:12 UTC] [TESTGEN] Target: Java | Framework: junit
+[13:03:12 UTC] [TESTGEN] Function-by-function mode: 3 functions to cover.
+[13:03:12 UTC] [TESTGEN] Calculator.java: 3 function(s)
+[13:03:19 UTC] [GEMINI] gemini-2.5-flash: 1422 tokens used
+[13:03:19 UTC] [TESTGEN] Calculator.java batch (1 fns): 1422 tokens
+[13:03:32 UTC] [GEMINI] gemini-2.5-flash: 2824 tokens used
+[13:03:32 UTC] [TESTGEN] Calculator.java batch (1 fns): 2824 tokens
+[13:03:45 UTC] [GEMINI] gemini-2.5-flash: 2804 tokens used
+[13:03:45 UTC] [TESTGEN] Calculator.java batch (1 fns): 2804 tokens
+[13:03:45 UTC] [TESTGEN] Generated: src/test/java/GeneratedTest.java (177 lines, 20 test functions, 3 source functions covered)
+[13:03:45 UTC] [TESTGEN] Test mapping saved: test_mapping.json (3 entries)
+[13:03:45 UTC] [TESTGEN] [Java] 3 functions with intent mismatches included.
+[13:03:45 UTC] [TESTGEN] Target: C | Framework: gcc_harness
+[13:03:45 UTC] [TESTGEN] Function-by-function mode: 3 functions to cover.
+[13:03:45 UTC] [TESTGEN] calculator.c: 3 function(s)
+[13:03:46 UTC] [TESTGEN] Batch error for calculator.c: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 12.724236852s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '12s'}]}}
+[13:03:48 UTC] [TESTGEN] Batch error for calculator.c: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 10.897428525s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}
+[13:03:50 UTC] [TESTGEN] Batch error for calculator.c: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 8.935746633s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '8s'}]}}
+[13:03:50 UTC] [TESTGEN] [C] No test bodies generated -- trying whole-file fallback.
+[13:03:50 UTC] [TESTGEN] Fallback: 1 source files -> LLM (gemini-2.5-flash)...
+[13:03:52 UTC] [TESTGEN] Fallback error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 6.941587539s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '6s'}]}}
+[13:03:52 UTC] [TESTGEN] Target: JavaScript | Framework: jest
+[13:03:52 UTC] [TESTGEN] Function-by-function mode: 3 functions to cover.
+[13:03:52 UTC] [TESTGEN] calculator.js: 3 function(s)
+[13:03:55 UTC] [TESTGEN] Batch error for calculator.js: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 4.553622839s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '4s'}]}}
+[13:03:57 UTC] [TESTGEN] Batch error for calculator.js: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 2.361106676s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '2s'}]}}
+[13:03:59 UTC] [TESTGEN] Batch error for calculator.js: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 361.311591ms.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-2.5-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '0s'}]}}
+[13:03:59 UTC] [TESTGEN] [JavaScript] No test bodies generated -- trying whole-file fallback.
+[13:03:59 UTC] [TESTGEN] Fallback: 1 source files -> LLM (gemini-2.5-flash)...
+[13:04:01 UTC] [TESTGEN] Fallback error: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 58.472454339s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '58s'}]}}
+[13:04:01 UTC] [TESTGEN] 25 test functions generated across 2 file(s)
+[13:04:01 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[13:04:01 UTC] [RUNNER] Test execution started...
+[13:04:02 UTC] [RUNNER] No tool profile. Using defaults.
+[13:04:02 UTC] [RUNNER] Language: Python | Framework: pytest
+[SETUP] Created tests\__init__.py for Python package import
+[13:04:02 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[13:04:02 UTC] [RUNNER] [Python] Running tests...
+[13:04:04 UTC] [RUNNER] [Python] passed=0, failed=0, cov=0.0%
+[SETUP] Auto-generated pom.xml for Java project
+[SETUP] Copied Calculator.java -> src/main/java/
+[13:04:05 UTC] [RUNNER] [Java] Image: autonova-java-runner
+[13:04:05 UTC] [RUNNER] [Java] Running tests...
+[13:04:49 UTC] [RUNNER] [Java] passed=0, failed=0, cov=0.0%
+[13:04:49 UTC] [RUNNER] [C] Image: autonova-c-runner
+[13:04:49 UTC] [RUNNER] [C] Running tests...
+[13:04:49 UTC] [RUNNER] [C] passed=0, failed=0, cov=0.0%
+[SETUP] Auto-generated package.json with Jest
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[13:04:50 UTC] [RUNNER] [JavaScript] Image: autonova-node-runner
+[13:04:50 UTC] [RUNNER] [JavaScript] Running tests...
+[13:06:16 UTC] [RUNNER] [JavaScript] passed=0, failed=0, cov=0.0%
+[13:06:16 UTC] [RUNNER] [[1;34mINFO[m] [1;31mBUILD FAILURE[m
+[13:06:16 UTC] [RUNNER] [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[13:06:16 UTC] [RUNNER] [[1;34mINFO[m] Total time:  2.711 s
+[13:06:16 UTC] [RUNNER] [[1;34mINFO[m] Finished at: 2026-03-29T13:04:48Z
+[13:06:16 UTC] [RUNNER] [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] Failed to execute goal [32morg.apache.maven.plugins:maven-compiler-plugin:3.1:testCompile[m [1m(default-testCompile)[m on project [36mautonova-project[m: [1;31mCompilation failure[m: Compilation failure: 
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] /app/src/test/java/GeneratedTest.java:[95,1] illegal character: '`'
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] /app/src/test/java/GeneratedTest.java:[95,2] illegal character: '`'
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] /app/src/test/java/GeneratedTest.java:[95,3] illegal character: '`'
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] /app/src/test/java/GeneratedTest.java:[96,5] illegal start of type
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] /app/src/test/java/GeneratedTest.java:[97,62] <identifier> expected
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] /app/src/test/java/GeneratedTest.java:[175,18] unclosed string literal
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] /app/src/test/java/GeneratedTest.java:[178,1] reached end of file while parsing
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] -> [1m[Help 1][m
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] 
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] To see the full stack trace of the errors, re-run Maven with the [1m-e[m switch.
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] Re-run Maven using the [1m-X[m switch to enable full debug logging.
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] 
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] For more information about the errors and possible solutions, please read the following articles:
+[13:06:16 UTC] [RUNNER] [[1;31mERROR[m] [1m[Help 1][m http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[13:06:16 UTC] [RUNNER] === C ===
+[13:06:16 UTC] [RUNNER] === JavaScript ===
+[13:06:16 UTC] [RUNNER] npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+[13:06:16 UTC] [RUNNER] npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[13:06:16 UTC] [RUNNER] added 353 packages, and audited 354 packages in 1m
+[13:06:16 UTC] [RUNNER] 33 packages are looking for funding
+[13:06:16 UTC] [RUNNER]   run `npm fund` for details
+[13:06:16 UTC] [RUNNER] found 0 vulnerabilities
+[13:06:16 UTC] [RUNNER] npm notice
+[13:06:16 UTC] [RUNNER] npm notice New major version of npm available! 10.8.2 -> 11.12.1
+[13:06:16 UTC] [RUNNER] npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.12.1
+[13:06:16 UTC] [RUNNER] npm notice To update run: npm install -g npm@11.12.1
+[13:06:16 UTC] [RUNNER] npm notice
+[13:06:16 UTC] [RUNNER] No tests found, exiting with code 0
+[13:06:16 UTC] [RUNNER] ----------|---------|----------|---------|---------|-------------------
+[13:06:16 UTC] [RUNNER] File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+[13:06:16 UTC] [RUNNER] ----------|---------|----------|---------|---------|-------------------
+[13:06:16 UTC] [RUNNER] All files |       0 |        0 |       0 |       0 |                   
+[13:06:16 UTC] [RUNNER] ----------|---------|----------|---------|---------|-------------------
+[13:06:16 UTC] [RUNNER] Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[13:06:16 UTC] [RUNNER] Results: passed=0, failed=0, total=0, coverage=0.0%, pass_rate=0.0%, failure_rate=0.0%, build=FAIL
+[13:06:16 UTC] [RUNNER] Saved: test_report.json
+[13:06:16 UTC] [RUNNER] Saved: coverage_report.json
+[13:06:16 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=0.0% > 5.0%). Entering improvement loop.
+[13:06:16 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[13:06:16 UTC] [IMPROVE] Improvement loop started (max 10 iterations).
+[13:06:16 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[13:06:16 UTC] [IMPROVE] Languages to improve: ['Python', 'Java', 'C', 'JavaScript']
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[13:06:17 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[13:06:20 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[13:07:02 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[13:07:03 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[13:07:24 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[13:07:24 UTC] [IMPROVE] i1: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[13:07:24 UTC] [IMPROVE] No tests found/executed (streak=1/2).
+[13:07:24 UTC] [IMPROVE] No changes across all languages (streak=1/3).
+[13:07:24 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[13:07:27 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[13:08:07 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[13:08:08 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[13:08:28 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[13:08:28 UTC] [IMPROVE] i2: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[13:08:28 UTC] [IMPROVE] No tests found/executed (streak=2/2).
+[13:08:28 UTC] [IMPROVE] 2 consecutive zero-test iterations. Stopping.
+[13:08:28 UTC] [IMPROVE] Final: coverage=0.0%, pass_rate=0.0%, improvement=0.0%
+[13:08:28 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[13:08:28 UTC] [SEC] Security analysis started (Groq LLM)...
+[13:08:28 UTC] [SEC] Scanning 2 files (Python)...
+[13:08:28 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[13:08:28 UTC] [SEC] Batch 1/1: 2 file(s)...
+[13:08:28 UTC] [RATE] Est 4031 tokens (in~1531, out~2500). Window: 0/12000
+[13:08:30 UTC] [RATE] Actual tokens: 1684. Window: 1684/12000
+[13:08:30 UTC] [SEC] Batch 1 response (1684 tokens)
+[13:08:30 UTC] [SEC] Overall risk: SAFE
+[13:08:30 UTC] [SEC] Issues found: 0
+[13:08:30 UTC] [SEC] No security issues detected in the provided source files. The code appears to be a simple calculator implementation with unit tests, and does not contain any obvious security vulnerabilities.
+[13:08:30 UTC] [SEC] Report saved: security_report.json
+[13:08:30 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[13:08:30 UTC] [DEPLOY] Deployment readiness evaluation started...
+[13:08:30 UTC] [DEPLOY] Score: 27.5% -- NOT_READY
+[13:08:30 UTC] [DEPLOY]   [FAIL] Code Coverage (15%): 0/100 -- Code coverage: 0.0%. Coverage not measured or no tests found.
+[13:08:30 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- No security issues detected.
+[13:08:30 UTC] [DEPLOY]   [PASS] Dependency Health (10%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[13:08:30 UTC] [DEPLOY]   [FAIL] Code Quality / Build (20%): 0/100 -- Build failed or was not executed.
+[13:08:30 UTC] [DEPLOY]   [FAIL] Documentation Completeness (10%): 0/100 -- No README or documentation directory found.
+[13:08:30 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- No tests were executed.
+[13:08:31 UTC] [DEPLOY]   [PASS] Configuration Files (5%): 50/100 -- No explicit config files detected.
+[13:08:31 UTC] [DEPLOY] Project is not deployment-ready (score 27.5%). Critical gaps: Code Coverage, Code Quality / Build, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; fix build failures and ensure clean compilation; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.
+[13:08:31 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[13:08:31 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[13:08:31 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[13:08:31 UTC] [DOCS] 12/12 functions need documentation.
+[13:08:31 UTC] [RATE] Est 2803 tokens (in~303, out~2500). Window: 1684/12000
+[13:08:32 UTC] [RATE] Actual tokens: 717. Window: 2401/12000
+[13:08:32 UTC] [DOCS] C batch 1: 3/3 docs generated (717 tokens)
+[13:08:32 UTC] [RATE] Est 2868 tokens (in~368, out~2500). Window: 2401/12000
+[13:08:34 UTC] [RATE] Actual tokens: 769. Window: 3170/12000
+[13:08:34 UTC] [DOCS] Java batch 1: 3/3 docs generated (769 tokens)
+[13:08:34 UTC] [RATE] Est 2822 tokens (in~322, out~2500). Window: 3170/12000
+[13:08:35 UTC] [RATE] Actual tokens: 697. Window: 3867/12000
+[13:08:35 UTC] [DOCS] JavaScript batch 1: 3/3 docs generated (697 tokens)
+[13:08:35 UTC] [RATE] Est 2749 tokens (in~249, out~2500). Window: 3867/12000
+[13:08:37 UTC] [RATE] Actual tokens: 602. Window: 4469/12000
+[13:08:37 UTC] [DOCS] Python batch 1: 3/3 docs generated (602 tokens)
+[13:08:37 UTC] [RATE] Est 1130 tokens (in~130, out~1000). Window: 4469/12000
+[13:08:38 UTC] [RATE] Actual tokens: 194. Window: 4663/12000
+[13:08:38 UTC] [DOCS] Module docs generated for 4 modules (194 tokens).
+[13:08:38 UTC] [RATE] Est 597 tokens (in~97, out~500). Window: 4663/12000
+[13:08:39 UTC] [RATE] Actual tokens: 204. Window: 4867/12000
+[13:08:39 UTC] [DOCS] Project summary generated (204 tokens).
+[13:08:39 UTC] [DOCS] Test documentation generated (3 test files documented).
+[13:08:39 UTC] [DOCS] Iteration summary generated (2 iterations).
+[13:08:39 UTC] [DOCS] Documentation generation complete. 12 functions, 4 modules documented.
+[13:08:39 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[13:08:39 UTC] [REPORT] Final report generation started...

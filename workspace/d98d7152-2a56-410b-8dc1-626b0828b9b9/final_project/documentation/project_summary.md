@@ -1,0 +1,3 @@
+This is a self-contained, dependency-free project written in pure language(s) with no external frameworks or build tools.  
+Its architecture is flat and file-oriented: every source file in the repository is runnable directly from the command line and performs a single, focused task.  
+Clone or download the repo, open a terminal in the project root, and execute any file marked executable (or invoke the interpreter on the desired file) to see what it does.

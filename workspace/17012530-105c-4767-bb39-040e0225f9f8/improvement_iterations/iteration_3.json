@@ -1,0 +1,11 @@
+{
+  "iteration": 3,
+  "passed": 21,
+  "failed": 0,
+  "total": 21,
+  "coverage": 97.16,
+  "pass_rate": 100.0,
+  "failure_rate": 0.0,
+  "build_ok": false,
+  "improvement_pct": 60.0
+}

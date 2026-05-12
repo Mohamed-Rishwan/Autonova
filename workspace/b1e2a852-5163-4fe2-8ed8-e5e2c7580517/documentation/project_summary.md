@@ -1,0 +1,2 @@
+PROJECT OVERVIEW  
+This is a self-contained Python utility that ships with no external dependencies and no build step—clone the repo and run the scripts directly. The code is organized as a flat collection of modules, each exposing a `main()` guard so individual files can be executed as stand-alone tools. Because no framework or package metadata is declared, the project is intended for quick automation tasks, one-off data transforms, or educational demos. To start, clone the repository, `cd` into the project root, and run `python <module>.py` for the functionality you need.

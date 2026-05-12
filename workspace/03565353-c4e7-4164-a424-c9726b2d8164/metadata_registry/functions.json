@@ -1,0 +1,25 @@
+{
+  "job_id": "03565353-c4e7-4164-a424-c9726b2d8164",
+  "functions": [
+    {
+      "function_id": "test.py::hello",
+      "file_path": "test.py",
+      "language": "Python",
+      "name": "hello",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 1,
+      "parameters": [],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def hello(): return 1"
+    }
+  ],
+  "total_count": 1,
+  "language_counts": {
+    "Python": 1
+  }
+}

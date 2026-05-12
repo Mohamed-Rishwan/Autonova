@@ -1,0 +1,51 @@
+{
+  "job_id": "dacbba64-e618-4a54-aeb9-f6cf8ef4f544",
+  "generated_at": "2026-04-05T14:00:52.677438+00:00",
+  "overall_score": 43.75,
+  "verdict": "not_ready",
+  "summary": "Project is not deployment-ready (score 43.8%). Critical gaps: Code Coverage, Code Quality / Build, Test Stability. Recommended actions: increase test coverage to at least 80%; fix build failures and ensure clean compilation; fix failing tests to achieve >= 95% pass rate.",
+  "checks": [
+    {
+      "name": "Code Coverage",
+      "passed": false,
+      "score": 25.0,
+      "weight": 20.0,
+      "detail": "Code coverage: 45.0%."
+    },
+    {
+      "name": "Security Issues",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "All 6 security issue(s) were auto-fixed."
+    },
+    {
+      "name": "Dependency Health",
+      "passed": true,
+      "score": 100.0,
+      "weight": 15.0,
+      "detail": "1 dependencies declared across 1 language(s)."
+    },
+    {
+      "name": "Code Quality / Build",
+      "passed": false,
+      "score": 0.0,
+      "weight": 20.0,
+      "detail": "Build failed or was not executed."
+    },
+    {
+      "name": "Documentation Completeness",
+      "passed": true,
+      "score": 75.0,
+      "weight": 5.0,
+      "detail": "Autonova-generated documentation available (project_documentation.md)."
+    },
+    {
+      "name": "Test Stability",
+      "passed": false,
+      "score": 0.0,
+      "weight": 20.0,
+      "detail": "4/16 tests passing (25.0% pass rate, 75.0% failure rate)."
+    }
+  ]
+}

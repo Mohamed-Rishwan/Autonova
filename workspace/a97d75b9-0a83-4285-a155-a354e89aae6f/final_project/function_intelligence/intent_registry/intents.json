@@ -1,0 +1,96 @@
+{
+  "job_id": "a97d75b9-0a83-4285-a155-a354e89aae6f",
+  "intents": {
+    "process.c::main": {
+      "function_id": "process.c::main",
+      "purpose": "Read user input from standard input and print it back to standard output",
+      "inputs": "User-provided string (up to 49 characters recommended, but no length validation is implemented)",
+      "outputs": "The input string printed to console with printf",
+      "edge_cases": [
+        "Input string longer than 49 characters (buffer overflow vulnerability)",
+        "Empty input string",
+        "Input containing special characters (e.g., newlines, escape sequences)"
+      ],
+      "side_effects": [
+        "Uses gets() which is unsafe and can cause buffer overflow",
+        "Prints untrusted input directly without sanitization"
+      ],
+      "failure_conditions": [
+        "Buffer overflow when input exceeds 50 characters",
+        "Undefined behavior if input contains format specifiers in printf"
+      ],
+      "test_focus": [
+        "Buffer overflow scenarios",
+        "Input validation and sanitization",
+        "Security vulnerabilities in string handling",
+        "Edge case handling for empty/very long inputs"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "script.js::submitFeedback": {
+      "function_id": "script.js::submitFeedback",
+      "purpose": "Collect user feedback from form inputs, display it on the page, and send it to a server via HTTP POST",
+      "inputs": "HTML elements with IDs 'name' and 'feedback' containing user input",
+      "outputs": "Updates DOM element with ID 'output' to display user name and feedback, sends HTTP POST request to 'http://localhost:8080' with JSON payload",
+      "edge_cases": [
+        "Missing DOM elements (name, feedback, or output)",
+        "Empty input fields",
+        "Server not running at localhost:8080",
+        "Invalid JSON serialization",
+        "Network errors during fetch"
+      ],
+      "side_effects": [
+        "Modifies DOM content (output element)",
+        "Makes HTTP POST request",
+        "May trigger server-side processing"
+      ],
+      "failure_conditions": [
+        "document.getElementById returns null for any element",
+        "fetch request fails (network issues, server errors)",
+        "JSON.stringify throws exception",
+        "Browser blocks CORS request"
+      ],
+      "test_focus": [
+        "DOM element existence validation",
+        "Input sanitization/escaping",
+        "Error handling for failed fetch requests",
+        "Network request payload verification",
+        "UI update correctness"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "server.java::server.main": {
+      "function_id": "server.java::server.main",
+      "purpose": "Start a TCP server that listens on port 8080, accepts client connections, logs received text to a file, and executes an external Python sentiment analysis script",
+      "inputs": "Command-line arguments (unused in current implementation), client socket input stream containing text data",
+      "outputs": "Appends received text to 'data.txt' file, executes external Python process",
+      "edge_cases": [
+        "No client connects (server will block on accept())",
+        "Client disconnects before sending data",
+        "Received input is null or empty string",
+        "File system permissions prevent file writing",
+        "Python interpreter or script not available in PATH"
+      ],
+      "side_effects": [
+        "Creates/updates 'data.txt' file in current directory",
+        "Executes external Python process",
+        "Opens network socket on port 8080"
+      ],
+      "failure_conditions": [
+        "Port 8080 already in use",
+        "Insufficient file system permissions",
+        "Missing or invalid Python script",
+        "Incomplete/incomplete Python command (code snippet cuts off at 'sentiment')",
+        "Network interface errors"
+      ],
+      "test_focus": [
+        "Socket connection handling",
+        "File append behavior with concurrent writes",
+        "Python process execution validation",
+        "Error handling for network failures",
+        "Edge case input handling (null/empty strings)"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

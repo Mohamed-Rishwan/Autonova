@@ -1,0 +1,31 @@
+{
+  "job_id": "df55ece7-d384-4b60-a0df-94588c99216d",
+  "generated_at": "2026-03-30T19:31:29.186698+00:00",
+  "total_mappings": 4,
+  "mappings": {
+    "calculator.py::add": {
+      "source_file": "calculator.py",
+      "function_name": "add",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "calculator.py::subtract": {
+      "source_file": "calculator.py",
+      "function_name": "subtract",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "calculator.py::multiply": {
+      "source_file": "calculator.py",
+      "function_name": "multiply",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "calculator.py::divide": {
+      "source_file": "calculator.py",
+      "function_name": "divide",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    }
+  }
+}

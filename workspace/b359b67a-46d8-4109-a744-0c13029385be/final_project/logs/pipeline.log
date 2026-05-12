@@ -1,0 +1,123 @@
+[11:28:52 UTC] [UPLOAD] 1 files received (0 skipped), ingestion queued.
+[11:28:52 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[11:28:52 UTC] [INGESTION] Copying folder files to workspace...
+[11:28:52 UTC] [INGESTION] Folder ingestion complete: 1 files copied.
+[11:28:52 UTC] [INGESTION] Workspace ready - 1 files in input_project/
+[11:28:52 UTC] [INGESTION] Languages detected: ['Python']
+[11:28:52 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[11:28:52 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[11:28:52 UTC] [ANALYSIS] Languages detected: Python
+[11:28:52 UTC] [ANALYSIS] Extracted 2 functions and 0 classes from 1 files
+[11:28:52 UTC] [ANALYSIS] Running static analysis...
+[11:28:52 UTC] [ANALYSIS] Static analysis complete - 1 files, 0 frameworks, 0 build systems
+[11:28:52 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[11:28:52 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[11:28:52 UTC] [INTENT] Phase 3 - Intent Generation started...
+[11:28:52 UTC] [INTENT] Generating intent for 2 functions across 1 files (1 LLM call per file)
+[11:28:52 UTC] [INTENT] [1/1] Processing calculator.py (2 functions)...
+[11:28:52 UTC] [RATE] Est 2822 tokens (in~322, out~2500). Window: 0/12000
+[11:28:54 UTC] [RATE] Actual tokens: 635. Window: 635/12000
+[11:28:54 UTC] [INTENT] [1/1] Got 2 intents from calculator.py (635 tokens)
+[11:28:54 UTC] [INTENT] Phase 3 complete. Generated 2 intents. Saved to intent_registry/intents.json
+[11:28:54 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[11:28:54 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[11:28:54 UTC] [BEHAVIOR] Extracting behavior for 2 functions...
+[11:28:54 UTC] [BEHAVIOR] Progress: 2/2 functions analyzed
+[11:28:54 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 2 functions. Saved to behavior_registry/behaviors.json
+[11:28:54 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[11:28:54 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[11:28:54 UTC] [COMPARE] Comparing 2 functions (intents: 2, behaviors: 2)
+[11:28:54 UTC] [COMPARE] Phase 5 complete. Compared 2 functions. Mismatches: 2 (critical: 0, high: 2). Saved to mismatch_registry/mismatches.json
+[11:28:54 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[11:28:54 UTC] [TESTGEN] Test generation started (model: gemini-2.5-flash)...
+[11:28:54 UTC] [TESTGEN] Languages to test: ['Python']
+[11:28:54 UTC] [TESTGEN] Target: Python | Framework: pytest
+[11:28:54 UTC] [TESTGEN] Function-by-function mode: 2 functions to cover.
+[11:28:54 UTC] [TESTGEN] calculator.py: 2 function(s)
+[11:29:10 UTC] [GEMINI] gemini-2.5-flash: 2651 tokens used
+[11:29:10 UTC] [TESTGEN] calculator.py batch (1 fns): 2651 tokens
+[11:29:24 UTC] [GEMINI] gemini-2.5-flash: 2728 tokens used
+[11:29:24 UTC] [TESTGEN] calculator.py batch (1 fns): 2728 tokens
+[11:29:24 UTC] [TESTGEN] Generated: tests/test_generated.py (187 lines, 12 test functions, 2 source functions covered)
+[11:29:24 UTC] [TESTGEN] Test mapping saved: test_mapping.json (2 entries)
+[11:29:24 UTC] [TESTGEN] [Python] 2 functions with intent mismatches included.
+[11:29:24 UTC] [TESTGEN] 12 test functions generated across 1 file(s)
+[11:29:24 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[11:29:24 UTC] [RUNNER] Test execution started...
+[11:29:25 UTC] [RUNNER] No tool profile. Using defaults.
+[11:29:25 UTC] [RUNNER] Language: Python | Framework: pytest
+[SETUP] Created tests\__init__.py for Python package import
+[11:29:25 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[11:29:25 UTC] [RUNNER] [Python] Running tests...
+[11:29:27 UTC] [RUNNER] [Python] passed=0, failed=0, cov=0.0%
+[11:29:27 UTC] [RUNNER] === Python ===
+[11:29:27 UTC] [RUNNER] ==================================== ERRORS ====================================
+[11:29:27 UTC] [RUNNER] ___________________ ERROR collecting tests/test_generated.py ___________________
+[11:29:27 UTC] [RUNNER] tests/test_generated.py:176: in <module>
+[11:29:27 UTC] [RUNNER]     (sys.maxsize * sys.maxsize, 1), # A number that would overflow fixed-size integers
+[11:29:27 UTC] [RUNNER]      ^^^
+[11:29:27 UTC] [RUNNER] E   NameError: name 'sys' is not defined. Did you forget to import 'sys'
+[11:29:27 UTC] [RUNNER] =========================== short test summary info ============================
+[11:29:27 UTC] [RUNNER] ERROR tests/test_generated.py - NameError: name 'sys' is not defined. Did you...
+[11:29:27 UTC] [RUNNER] !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+[11:29:27 UTC] [RUNNER] 1 error in 0.49s
+[11:29:27 UTC] [RUNNER] Results: passed=0, failed=0, total=0, coverage=0.0%, pass_rate=0.0%, failure_rate=0.0%, build=OK
+[11:29:27 UTC] [RUNNER] Saved: test_report.json
+[11:29:27 UTC] [RUNNER] Saved: coverage_report.json
+[11:29:27 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=0.0% > 5.0%). Entering improvement loop.
+[11:29:27 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[11:29:27 UTC] [IMPROVE] Improvement loop started (max 10 iterations).
+[11:29:27 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[11:29:27 UTC] [IMPROVE] Languages to improve: ['Python']
+[11:29:27 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[11:29:30 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[11:29:30 UTC] [IMPROVE] i1: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[11:29:30 UTC] [IMPROVE] No tests found/executed (streak=1/2).
+[11:29:30 UTC] [IMPROVE] No changes across all languages (streak=1/3).
+[11:29:30 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[11:29:32 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[11:29:32 UTC] [IMPROVE] i2: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[11:29:32 UTC] [IMPROVE] No tests found/executed (streak=2/2).
+[11:29:32 UTC] [IMPROVE] 2 consecutive zero-test iterations. Stopping.
+[11:29:32 UTC] [IMPROVE] Final: coverage=0.0%, pass_rate=0.0%, improvement=0.0%
+[11:29:32 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[11:29:32 UTC] [SEC] Security analysis started (Groq LLM)...
+[11:29:32 UTC] [SEC] Scanning 2 files (Python)...
+[11:29:32 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[11:29:32 UTC] [SEC] Batch 1/1: 2 file(s)...
+[11:29:32 UTC] [RATE] Est 4127 tokens (in~1627, out~2500). Window: 635/12000
+[11:29:34 UTC] [RATE] Actual tokens: 1772. Window: 2407/12000
+[11:29:34 UTC] [SEC] Batch 1 response (1772 tokens)
+[11:29:34 UTC] [SEC] Overall risk: SAFE
+[11:29:34 UTC] [SEC] Issues found: 0
+[11:29:34 UTC] [SEC] No security issues detected in the provided source files.
+[11:29:34 UTC] [SEC] Report saved: security_report.json
+[11:29:34 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[11:29:34 UTC] [DEPLOY] Deployment readiness evaluation started...
+[11:29:34 UTC] [DEPLOY] Score: 47.5% -- NOT_READY
+[11:29:34 UTC] [DEPLOY]   [FAIL] Code Coverage (15%): 0/100 -- Code coverage: 0.0%. Coverage not measured or no tests found.
+[11:29:34 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- No security issues detected.
+[11:29:34 UTC] [DEPLOY]   [PASS] Dependency Health (10%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[11:29:34 UTC] [DEPLOY]   [PASS] Code Quality / Build (20%): 100/100 -- Build completed successfully.
+[11:29:34 UTC] [DEPLOY]   [FAIL] Documentation Completeness (10%): 0/100 -- No README or documentation directory found.
+[11:29:34 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- No tests were executed.
+[11:29:34 UTC] [DEPLOY]   [PASS] Configuration Files (5%): 50/100 -- No explicit config files detected.
+[11:29:34 UTC] [DEPLOY] Project is not deployment-ready (score 47.5%). Critical gaps: Code Coverage, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.
+[11:29:34 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[11:29:34 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[11:29:34 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[11:29:34 UTC] [DOCS] 2/2 functions need documentation.
+[11:29:34 UTC] [RATE] Est 2718 tokens (in~218, out~2500). Window: 2407/12000
+[11:29:36 UTC] [RATE] Actual tokens: 453. Window: 2860/12000
+[11:29:36 UTC] [DOCS] Python batch 1: 2/2 docs generated (453 tokens)
+[11:29:36 UTC] [RATE] Est 1090 tokens (in~90, out~1000). Window: 2860/12000
+[11:29:37 UTC] [RATE] Actual tokens: 96. Window: 2956/12000
+[11:29:37 UTC] [DOCS] Module docs generated for 1 modules (96 tokens).
+[11:29:37 UTC] [RATE] Est 591 tokens (in~91, out~500). Window: 2956/12000
+[11:29:39 UTC] [RATE] Actual tokens: 164. Window: 3120/12000
+[11:29:39 UTC] [DOCS] Project summary generated (164 tokens).
+[11:29:39 UTC] [DOCS] Test documentation generated (2 test files documented).
+[11:29:39 UTC] [DOCS] Iteration summary generated (2 iterations).
+[11:29:39 UTC] [DOCS] Documentation generation complete. 2 functions, 1 modules documented.
+[11:29:39 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[11:29:39 UTC] [REPORT] Final report generation started...

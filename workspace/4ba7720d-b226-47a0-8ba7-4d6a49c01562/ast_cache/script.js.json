@@ -1,0 +1,18 @@
+[
+  {
+    "function_id": "script.js::submitFeedback",
+    "file_path": "script.js",
+    "language": "JavaScript",
+    "name": "submitFeedback",
+    "class_name": "",
+    "line_start": 1,
+    "line_end": 12,
+    "parameters": [],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "function submitFeedback() {\n    let name = document.getElementById(\"name\").value;\n    let feedback = document.getElementById(\"feedback\").value;\n\n    document.getElementById(\"output\").innerHTML =\n        \"User: \" + name + \"<br>\" + feedback;\n\n    fetch(\"http://localhost:8080\", {\n        method: \"POST\",\n        body: JSON.stringify({ name: name, feedback: feedback })\n    });\n}"
+  }
+]

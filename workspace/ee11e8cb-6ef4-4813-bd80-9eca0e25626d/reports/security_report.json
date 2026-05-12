@@ -1,0 +1,9 @@
+{
+  "job_id": "ee11e8cb-6ef4-4813-bd80-9eca0e25626d",
+  "generated_at": "2026-03-30T15:08:00.627020+00:00",
+  "overall_risk": "safe",
+  "summary": "No security issues detected in the provided source files.",
+  "scanned_files": 2,
+  "issue_count": 0,
+  "issues": []
+}

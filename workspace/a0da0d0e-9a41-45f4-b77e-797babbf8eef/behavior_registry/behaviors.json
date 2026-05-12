@@ -1,0 +1,137 @@
+{
+  "job_id": "a0da0d0e-9a41-45f4-b77e-797babbf8eef",
+  "behaviors": {
+    "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui",
+      "operators": [],
+      "return_statements": [],
+      "control_flow": [],
+      "dependency_calls": [
+        "round_tracker.config",
+        "scoreboard.config"
+      ],
+      "variables_used": [
+        "computer_score",
+        "max_valid_rounds",
+        "player_score",
+        "round_tracker",
+        "scoreboard",
+        "tie_score",
+        "valid_rounds_played"
+      ],
+      "raises": [],
+      "actual_summary": "Calls: round_tracker.config, scoreboard.config"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result",
+      "operators": [
+        ">"
+      ],
+      "return_statements": [],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "result_text.config",
+        "restart_btn.pack"
+      ],
+      "variables_used": [
+        "computer_score",
+        "player_score",
+        "restart_btn",
+        "result_text"
+      ],
+      "raises": [],
+      "actual_summary": "Control flow: if. Operators: >. Calls: result_text.config, restart_btn.pack"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::play": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::play",
+      "operators": [
+        "or",
+        "==",
+        "and"
+      ],
+      "return_statements": [
+        "return"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "random.choice",
+        "emoji_display.config",
+        "result_text.config",
+        "update_ui",
+        "show_final_result"
+      ],
+      "variables_used": [
+        "choices",
+        "computer_choice",
+        "computer_score",
+        "emoji_display",
+        "emoji_map",
+        "max_valid_rounds",
+        "player_choice",
+        "player_score",
+        "random",
+        "result_text",
+        "show_final_result",
+        "tie_score",
+        "update_ui",
+        "valid_rounds_played"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return. Control flow: if. Operators: or, ==, and. Calls: random.choice, emoji_display.config, result_text.config, update_ui, show_final_result"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game",
+      "operators": [],
+      "return_statements": [],
+      "control_flow": [],
+      "dependency_calls": [
+        "result_text.config",
+        "emoji_display.config",
+        "scoreboard.config",
+        "round_tracker.config",
+        "restart_btn.pack_forget",
+        "game_frame.pack_forget",
+        "mode_frame.pack"
+      ],
+      "variables_used": [
+        "computer_score",
+        "emoji_display",
+        "game_frame",
+        "mode_frame",
+        "player_score",
+        "restart_btn",
+        "result_text",
+        "round_tracker",
+        "scoreboard",
+        "tie_score",
+        "valid_rounds_played"
+      ],
+      "raises": [],
+      "actual_summary": "Calls: result_text.config, emoji_display.config, scoreboard.config, round_tracker.config, restart_btn.pack_forget"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::start_game": {
+      "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::start_game",
+      "operators": [],
+      "return_statements": [],
+      "control_flow": [],
+      "dependency_calls": [
+        "update_ui",
+        "mode_frame.pack_forget",
+        "game_frame.pack"
+      ],
+      "variables_used": [
+        "game_frame",
+        "max_valid_rounds",
+        "mode_frame",
+        "rounds",
+        "update_ui"
+      ],
+      "raises": [],
+      "actual_summary": "Calls: update_ui, mode_frame.pack_forget, game_frame.pack"
+    }
+  }
+}

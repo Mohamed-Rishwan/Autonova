@@ -1,0 +1,51 @@
+{
+  "job_id": "eb59c942-3237-4a08-b045-2951248f3b30",
+  "generated_at": "2026-05-12T07:24:13.374632+00:00",
+  "overall_score": 93.75,
+  "verdict": "ready",
+  "summary": "Project is deployment-ready with a readiness score of 93.8%. All major quality gates have been passed.",
+  "checks": [
+    {
+      "name": "Code Coverage",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "Code coverage: 75.0%."
+    },
+    {
+      "name": "Security Issues",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "All 3 security issue(s) were auto-fixed."
+    },
+    {
+      "name": "Dependency Health",
+      "passed": true,
+      "score": 100.0,
+      "weight": 15.0,
+      "detail": "No dependency manifests detected (project is self-contained)."
+    },
+    {
+      "name": "Code Quality / Build",
+      "passed": true,
+      "score": 75.0,
+      "weight": 20.0,
+      "detail": "Minor build warnings detected; tests executed successfully."
+    },
+    {
+      "name": "Documentation Completeness",
+      "passed": true,
+      "score": 75.0,
+      "weight": 5.0,
+      "detail": "Autonova-generated documentation available (project_documentation.md)."
+    },
+    {
+      "name": "Test Stability",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "5/5 tests passing (100.0% pass rate, 0.0% failure rate)."
+    }
+  ]
+}

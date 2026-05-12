@@ -1,0 +1,76 @@
+{
+  "job_id": "12922890-0460-48a0-be81-858649b5fa4f",
+  "behaviors": {
+    "process.c::main": {
+      "function_id": "process.c::main",
+      "operators": [],
+      "return_statements": [
+        "return 0;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "main",
+        "gets",
+        "printf"
+      ],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return 0;. Calls: main, gets, printf"
+    },
+    "script.js::submitFeedback": {
+      "function_id": "script.js::submitFeedback",
+      "operators": [
+        "+",
+        "<",
+        ">",
+        "/"
+      ],
+      "return_statements": [],
+      "control_flow": [],
+      "dependency_calls": [
+        "submitFeedback",
+        "document.getElementById",
+        "fetch",
+        "JSON.stringify"
+      ],
+      "variables_used": [
+        "name",
+        "feedback",
+        "innerHTML"
+      ],
+      "raises": [],
+      "actual_summary": "Operators: +, <, >, /. Calls: submitFeedback, document.getElementById, fetch, JSON.stringify"
+    },
+    "server.java::server.main": {
+      "function_id": "server.java::server.main",
+      "operators": [
+        "+"
+      ],
+      "return_statements": [],
+      "control_flow": [],
+      "dependency_calls": [
+        "main",
+        "ServerSocket",
+        "server.accept",
+        "BufferedReader",
+        "InputStreamReader",
+        "socket.getInputStream",
+        "in.readLine",
+        "FileWriter",
+        "fw.write",
+        "fw.close",
+        "Runtime.getRuntime",
+        "exec"
+      ],
+      "variables_used": [
+        "server",
+        "socket",
+        "in",
+        "input",
+        "fw"
+      ],
+      "raises": [],
+      "actual_summary": "Operators: +. Calls: main, ServerSocket, server.accept, BufferedReader, InputStreamReader"
+    }
+  }
+}

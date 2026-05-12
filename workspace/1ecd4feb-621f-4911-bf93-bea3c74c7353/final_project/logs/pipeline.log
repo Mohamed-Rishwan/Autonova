@@ -1,0 +1,283 @@
+[20:03:53 UTC] [UPLOAD] 3 files received (0 skipped), ingestion queued.
+[20:03:53 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[20:03:53 UTC] [INGESTION] Copying folder files to workspace...
+[20:03:53 UTC] [INGESTION] Folder ingestion complete: 3 files copied.
+[20:03:53 UTC] [INGESTION] Workspace ready - 3 files in input_project/
+[20:03:53 UTC] [INGESTION] Languages detected: ['Python']
+[20:03:53 UTC] [DEPENDENCY] Scanning project for dependencies...
+[20:03:53 UTC] [DEPENDENCY] Detected languages: ['Python']
+[20:03:53 UTC] [DEPENDENCY] Scanning Python dependencies...
+[20:04:01 UTC] [DEPENDENCY] Python: requirements.txt generated via pipreqs (1 packages)
+[20:04:01 UTC] [DEPENDENCY]   > Flask==3.1.3
+[20:04:01 UTC] [DEPENDENCY] Scan report saved: dependency_scan.json
+[20:04:01 UTC] [DEPENDENCY] Dependency scan complete.
+[20:04:01 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[20:04:01 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[20:04:01 UTC] [ANALYSIS] Languages detected: Python
+[20:04:01 UTC] [ANALYSIS] Extracted 8 functions and 1 classes from 3 files
+[20:04:01 UTC] [ANALYSIS] Running static analysis...
+[20:04:02 UTC] [ANALYSIS] Static analysis complete - 4 files, 0 frameworks, 1 build systems
+[20:04:02 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[20:04:02 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[20:04:02 UTC] [INTENT] Phase 3 - Intent Generation started...
+[20:04:02 UTC] [INTENT] Generating intent for 8 functions across 3 files (1 LLM call per file)
+[20:04:02 UTC] [INTENT] [1/3] Processing app_routes.py (1 functions)...
+[20:04:02 UTC] [RATE] qwen/qwen3-32b: est 2916 tokens (in~416, out~2500)
+[20:04:02 UTC] [RATE] qwen/qwen3-32b: reserved 2916 tokens. Window: 2916/6000 TPM
+[20:04:05 UTC] [RATE] qwen/qwen3-32b: actual 964 tokens. Window: 964/6000 TPM (16.1%)
+[20:04:05 UTC] [INTENT] [1/3] Got 1 intents from app_routes.py (964 tokens)
+[20:04:05 UTC] [INTENT] [2/3] Processing auth_utils.py (2 functions)...
+[20:04:05 UTC] [RATE] qwen/qwen3-32b: est 3015 tokens (in~515, out~2500)
+[20:04:05 UTC] [RATE] qwen/qwen3-32b: reserved 3015 tokens. Window: 3979/6000 TPM
+[20:04:15 UTC] [RATE] qwen/qwen3-32b: actual 1341 tokens. Window: 2305/6000 TPM (38.4%)
+[20:04:15 UTC] [INTENT] [2/3] Got 2 intents from auth_utils.py (1341 tokens)
+[20:04:15 UTC] [INTENT] [3/3] Processing db_manager.py (5 functions)...
+[20:04:15 UTC] [RATE] qwen/qwen3-32b: est 3150 tokens (in~650, out~2500)
+[20:04:15 UTC] [RATE] qwen/qwen3-32b: reserved 3150 tokens. Window: 5455/6000 TPM
+[20:04:48 UTC] [RATE] qwen/qwen3-32b: actual 1581 tokens. Window: 3886/6000 TPM (64.8%)
+[20:04:48 UTC] [INTENT] WARNING: LLM call failed for db_manager.py: 2 validation errors for FunctionIntent
+inputs
+  Input should be a valid string [type=string_type, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.9/v/string_type
+outputs
+  Input should be a valid string [type=string_type, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.9/v/string_type. Using fallback intents.
+[20:04:48 UTC] [INTENT] Phase 3 complete. Generated 8 intents. Saved to intent_registry/intents.json
+[20:04:48 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[20:04:48 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[20:04:48 UTC] [BEHAVIOR] Extracting behavior for 8 functions...
+[20:04:48 UTC] [BEHAVIOR] Progress: 8/8 functions analyzed
+[20:04:48 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 8 functions. Saved to behavior_registry/behaviors.json
+[20:04:48 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[20:04:48 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[20:04:48 UTC] [COMPARE] Comparing 8 functions (intents: 8, behaviors: 8)
+[20:04:48 UTC] [COMPARE] Phase 5 complete. Compared 8 functions. Mismatches: 3 (critical: 0, high: 3). Saved to mismatch_registry/mismatches.json
+[20:04:48 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[20:04:48 UTC] [TESTGEN] Test generation started (model: qwen/qwen3-32b)...
+[20:04:48 UTC] [TESTGEN] Languages to test: ['Python']
+[20:04:48 UTC] [TESTGEN] [Python] Web framework detected: flask
+[20:04:48 UTC] [TESTGEN] Target: Python | Framework: pytest
+[20:04:48 UTC] [TESTGEN] Function-by-function mode: 8 functions to cover.
+[20:04:48 UTC] [TESTGEN] app_routes.py: 1 function(s)
+[20:04:48 UTC] [RATE] qwen/qwen3-32b: est 3477 tokens (in~977, out~2500)
+[20:04:48 UTC] [RATE] qwen/qwen3-32b: 3886/6000 TPM (+3477 would reach 7363). THRESHOLD 5700 hit → waiting 60s...
+[20:05:48 UTC] [RATE] qwen/qwen3-32b: reserved 3477 tokens. Window: 3477/6000 TPM
+[20:05:57 UTC] [RATE] qwen/qwen3-32b: actual 3413 tokens. Window: 3413/6000 TPM (56.9%)
+[20:05:57 UTC] [TESTGEN] app_routes.py batch (1 fns): 3413 tokens
+[20:05:57 UTC] [TESTGEN] auth_utils.py: 2 function(s)
+[20:05:57 UTC] [RATE] qwen/qwen3-32b: est 3474 tokens (in~974, out~2500)
+[20:05:57 UTC] [RATE] qwen/qwen3-32b: 3413/6000 TPM (+3474 would reach 6887). THRESHOLD 5700 hit → waiting 60s...
+[20:06:57 UTC] [RATE] qwen/qwen3-32b: reserved 3474 tokens. Window: 3474/6000 TPM
+[20:07:04 UTC] [RATE] qwen/qwen3-32b: actual 3391 tokens. Window: 3391/6000 TPM (56.5%)
+[20:07:04 UTC] [TESTGEN] auth_utils.py batch (1 fns): 3391 tokens
+[20:07:04 UTC] [RATE] qwen/qwen3-32b: est 3429 tokens (in~929, out~2500)
+[20:07:04 UTC] [RATE] qwen/qwen3-32b: 3391/6000 TPM (+3429 would reach 6820). THRESHOLD 5700 hit → waiting 60s...
+[20:08:04 UTC] [RATE] qwen/qwen3-32b: reserved 3429 tokens. Window: 3429/6000 TPM
+[20:08:11 UTC] [RATE] qwen/qwen3-32b: actual 3342 tokens. Window: 3342/6000 TPM (55.7%)
+[20:08:11 UTC] [TESTGEN] auth_utils.py batch (1 fns): 3342 tokens
+[20:08:11 UTC] [TESTGEN] db_manager.py: 5 function(s)
+[20:08:11 UTC] [RATE] qwen/qwen3-32b: est 3284 tokens (in~784, out~2500)
+[20:08:11 UTC] [RATE] qwen/qwen3-32b: 3342/6000 TPM (+3284 would reach 6626). THRESHOLD 5700 hit → waiting 60s...
+[20:09:11 UTC] [RATE] qwen/qwen3-32b: reserved 3284 tokens. Window: 3284/6000 TPM
+[20:09:19 UTC] [RATE] qwen/qwen3-32b: actual 3231 tokens. Window: 3231/6000 TPM (53.8%)
+[20:09:19 UTC] [TESTGEN] db_manager.py batch (1 fns): 3231 tokens
+[20:09:19 UTC] [RATE] qwen/qwen3-32b: est 3280 tokens (in~780, out~2500)
+[20:09:19 UTC] [RATE] qwen/qwen3-32b: 3231/6000 TPM (+3280 would reach 6511). THRESHOLD 5700 hit → waiting 60s...
+[20:10:19 UTC] [RATE] qwen/qwen3-32b: reserved 3280 tokens. Window: 3280/6000 TPM
+[20:10:24 UTC] [RATE] qwen/qwen3-32b: actual 2892 tokens. Window: 2892/6000 TPM (48.2%)
+[20:10:24 UTC] [TESTGEN] db_manager.py batch (1 fns): 2892 tokens
+[20:10:24 UTC] [RATE] qwen/qwen3-32b: est 3325 tokens (in~825, out~2500)
+[20:10:24 UTC] [RATE] qwen/qwen3-32b: 2892/6000 TPM (+3325 would reach 6217). THRESHOLD 5700 hit → waiting 60s...
+[20:11:24 UTC] [RATE] qwen/qwen3-32b: reserved 3325 tokens. Window: 3325/6000 TPM
+[20:11:32 UTC] [RATE] qwen/qwen3-32b: actual 3263 tokens. Window: 3263/6000 TPM (54.4%)
+[20:11:32 UTC] [TESTGEN] db_manager.py batch (1 fns): 3263 tokens
+[20:11:32 UTC] [RATE] qwen/qwen3-32b: est 3318 tokens (in~818, out~2500)
+[20:11:32 UTC] [RATE] qwen/qwen3-32b: 3263/6000 TPM (+3318 would reach 6581). THRESHOLD 5700 hit → waiting 60s...
+[20:12:32 UTC] [RATE] qwen/qwen3-32b: reserved 3318 tokens. Window: 3318/6000 TPM
+[20:12:39 UTC] [RATE] qwen/qwen3-32b: actual 3255 tokens. Window: 3255/6000 TPM (54.2%)
+[20:12:39 UTC] [TESTGEN] db_manager.py batch (1 fns): 3255 tokens
+[20:12:39 UTC] [RATE] qwen/qwen3-32b: est 3272 tokens (in~772, out~2500)
+[20:12:39 UTC] [RATE] qwen/qwen3-32b: 3255/6000 TPM (+3272 would reach 6527). THRESHOLD 5700 hit → waiting 60s...
+[20:13:39 UTC] [RATE] qwen/qwen3-32b: reserved 3272 tokens. Window: 3272/6000 TPM
+[20:13:45 UTC] [RATE] qwen/qwen3-32b: actual 3213 tokens. Window: 3213/6000 TPM (53.5%)
+[20:13:45 UTC] [TESTGEN] db_manager.py batch (1 fns): 3213 tokens
+[20:13:45 UTC] [TESTGEN] Generated: tests/test_generated.py (49 lines, 3 test functions, 8 source functions covered)
+[20:13:45 UTC] [TESTGEN] Test mapping saved: test_mapping.json (8 entries)
+[20:13:45 UTC] [TESTGEN] [Python] 3 functions with intent mismatches included.
+[20:13:45 UTC] [TESTGEN] 3 test functions generated across 1 file(s)
+[20:13:45 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[20:13:45 UTC] [RUNNER] Test execution started...
+[20:13:46 UTC] [RUNNER] No tool profile. Using defaults.
+[20:13:46 UTC] [RUNNER] Language: Python | Framework: pytest
+[20:13:46 UTC] [DEPENDENCY] [Python] Preparing Python environment (pip install -r requirements.txt in Docker)
+[SETUP] Created tests\__init__.py for Python package import
+[20:13:46 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[20:13:46 UTC] [RUNNER] [Python] Running tests...
+[20:13:51 UTC] [RUNNER] [Python] >> ---------------------------------------------
+[20:13:51 UTC] [RUNNER] [Python] >> app_routes.py                13      8    38%
+[20:13:51 UTC] [RUNNER] [Python] >> auth_utils.py                10      6    40%
+[20:13:51 UTC] [RUNNER] [Python] >> db_manager.py                14      8    43%
+[20:13:51 UTC] [RUNNER] [Python] >> tests/__init__.py             0      0   100%
+[20:13:51 UTC] [RUNNER] [Python] >> tests/test_generated.py      39     28    28%
+[20:13:51 UTC] [RUNNER] [Python] >> ---------------------------------------------
+[20:13:51 UTC] [RUNNER] [Python] >> TOTAL                        76     50    34%
+[20:13:51 UTC] [RUNNER] [Python] passed=0, failed=3, cov=34.0%
+[20:13:51 UTC] [RUNNER] Requirement already satisfied: werkzeug>=3.1.0 in /usr/local/lib/python3.12/site-packages (from Flask==3.1.3->-r requirements.txt (line 1)) (3.1.7)
+[20:13:51 UTC] [RUNNER] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[20:13:51 UTC] [RUNNER] [DEPENDENCY] Python dependency installation complete
+[20:13:51 UTC] [RUNNER] EEE                                                                      [100%]
+[20:13:51 UTC] [RUNNER] ==================================== ERRORS ====================================
+[20:13:51 UTC] [RUNNER] ______________ ERROR at setup of test_open_connection_normal_case ______________
+[20:13:51 UTC] [RUNNER] file /app/tests/test_generated.py, line 35
+[20:13:51 UTC] [RUNNER]   def test_open_connection_normal_case(manager):
+[20:13:51 UTC] [RUNNER] E       fixture 'manager' not found
+[20:13:51 UTC] [RUNNER] >       available fixtures: app_instance, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+[20:13:51 UTC] [RUNNER] >       use 'pytest --fixtures [testpath]' for help on them.
+[20:13:51 UTC] [RUNNER] /app/tests/test_generated.py:35
+[20:13:51 UTC] [RUNNER] ____________ ERROR at setup of test_open_connection_multiple_calls _____________
+[20:13:51 UTC] [RUNNER] file /app/tests/test_generated.py, line 40
+[20:13:51 UTC] [RUNNER]   def test_open_connection_multiple_calls(manager):
+[20:13:51 UTC] [RUNNER] E       fixture 'manager' not found
+[20:13:51 UTC] [RUNNER] >       available fixtures: app_instance, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+[20:13:51 UTC] [RUNNER] >       use 'pytest --fixtures [testpath]' for help on them.
+[20:13:51 UTC] [RUNNER] /app/tests/test_generated.py:40
+[20:13:51 UTC] [RUNNER] ____________ ERROR at setup of test_open_connection_returns_string _____________
+[20:13:51 UTC] [RUNNER] file /app/tests/test_generated.py, line 46
+[20:13:51 UTC] [RUNNER]   def test_open_connection_returns_string(manager):
+[20:13:51 UTC] [RUNNER] E       fixture 'manager' not found
+[20:13:51 UTC] [RUNNER] >       available fixtures: app_instance, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+[20:13:51 UTC] [RUNNER] >       use 'pytest --fixtures [testpath]' for help on them.
+[20:13:51 UTC] [RUNNER] /app/tests/test_generated.py:46
+[20:13:51 UTC] [RUNNER] =========================== short test summary info ============================
+[20:13:51 UTC] [RUNNER] ERROR tests/test_generated.py::test_open_connection_normal_case
+[20:13:51 UTC] [RUNNER] ERROR tests/test_generated.py::test_open_connection_multiple_calls
+[20:13:51 UTC] [RUNNER] ERROR tests/test_generated.py::test_open_connection_returns_string
+[20:13:51 UTC] [RUNNER] 3 errors in 1.14s
+[20:13:51 UTC] [RUNNER] Name                      Stmts   Miss  Cover
+[20:13:51 UTC] [RUNNER] ---------------------------------------------
+[20:13:51 UTC] [RUNNER] app_routes.py                13      8    38%
+[20:13:51 UTC] [RUNNER] auth_utils.py                10      6    40%
+[20:13:51 UTC] [RUNNER] db_manager.py                14      8    43%
+[20:13:51 UTC] [RUNNER] tests/__init__.py             0      0   100%
+[20:13:51 UTC] [RUNNER] tests/test_generated.py      39     28    28%
+[20:13:51 UTC] [RUNNER] ---------------------------------------------
+[20:13:51 UTC] [RUNNER] TOTAL                        76     50    34%
+[20:13:51 UTC] [RUNNER] Results: passed=0, failed=3, total=3, coverage=34.0%, pass_rate=0.0%, failure_rate=100.0%, build=OK
+[20:13:51 UTC] [RUNNER] Saved: test_report.json
+[20:13:51 UTC] [RUNNER] Saved: coverage_report.json
+[20:13:51 UTC] [RUNNER] Thresholds NOT met (cov=34.0% < 95.0% or fail=100.0% > 5.0%). Entering improvement loop.
+[20:13:51 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[20:13:51 UTC] [IMPROVE] Improvement loop started (max 20 iterations).
+[20:13:51 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[20:13:52 UTC] [IMPROVE] Languages to improve: ['Python']
+[20:13:52 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[20:13:56 UTC] [IMPROVE] [Python] passed=0, failed=3, cov=34.0%
+[20:13:56 UTC] [IMPROVE] i1: passed=0, failed=3, cov=34.0%, pass_rate=0.0%, fail=100.0%
+[20:13:56 UTC] [IMPROVE] Fixing Python (failed=3, cov=34.0%)...
+[20:13:56 UTC] [IMPROVE] Failing functions identified: open_connection
+[20:13:56 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=unknown
+[20:13:56 UTC] [RATE] llama-3.3-70b-versatile: est 4518 tokens (in~2018, out~2500)
+[20:13:56 UTC] [RATE] llama-3.3-70b-versatile: reserved 4518 tokens. Window: 4518/12000 TPM
+[20:13:59 UTC] [RATE] llama-3.3-70b-versatile: actual 2497 tokens. Window: 2497/12000 TPM (20.8%)
+[20:13:59 UTC] [REFACTOR] Groq response (2497 tokens, model=llama-3.3-70b-versatile)
+[20:13:59 UTC] [REFACTOR] Parsed 3 file change(s): tests/test_generated.py, db_manager.py, app_routes.py
+[20:13:59 UTC] [IMPROVE] [Python] Applied 3 file change(s): tests/test_generated.py, db_manager.py, app_routes.py
+[20:13:59 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[20:14:03 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=15.0%
+[20:14:03 UTC] [IMPROVE] i2: passed=0, failed=1, cov=15.0%, pass_rate=0.0%, fail=100.0%
+[20:14:03 UTC] [IMPROVE] Fixing Python (failed=1, cov=15.0%)...
+[20:14:03 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=import_error
+[20:14:03 UTC] [RATE] llama-3.3-70b-versatile: est 4779 tokens (in~2279, out~2500)
+[20:14:03 UTC] [RATE] llama-3.3-70b-versatile: reserved 4779 tokens. Window: 7276/12000 TPM
+[20:14:06 UTC] [RATE] llama-3.3-70b-versatile: actual 2997 tokens. Window: 5494/12000 TPM (45.8%)
+[20:14:06 UTC] [REFACTOR] Groq response (2997 tokens, model=llama-3.3-70b-versatile)
+[20:14:06 UTC] [REFACTOR] Parsed 5 file change(s): requirements.txt, app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[20:14:06 UTC] [IMPROVE] [Python] Applied 5 file change(s): requirements.txt, app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[20:14:06 UTC] [IMPROVE] --- Iteration 3 (target: cov>=95.0%, fail<=5.0%) ---
+[20:14:13 UTC] [IMPROVE] [Python] passed=3, failed=0, cov=56.0%
+[20:14:13 UTC] [IMPROVE] i3: passed=3, failed=0, cov=56.0%, pass_rate=100.0%, fail=0.0%
+[20:14:13 UTC] [IMPROVE] New best state: cov=56.0%, pass=100.0% (score=78.0)
+[20:14:13 UTC] [IMPROVE] No changes across all languages (streak=1/3).
+[20:14:13 UTC] [IMPROVE] --- Iteration 4 (target: cov>=95.0%, fail<=5.0%) ---
+[20:14:20 UTC] [IMPROVE] [Python] passed=3, failed=0, cov=56.0%
+[20:14:20 UTC] [IMPROVE] i4: passed=3, failed=0, cov=56.0%, pass_rate=100.0%, fail=0.0%
+[20:14:20 UTC] [IMPROVE] Results unchanged from previous iteration (stagnation=1/2)
+[20:14:20 UTC] [IMPROVE] No changes across all languages (streak=2/3).
+[20:14:20 UTC] [IMPROVE] --- Iteration 5 (target: cov>=95.0%, fail<=5.0%) ---
+[20:14:28 UTC] [IMPROVE] [Python] passed=3, failed=0, cov=56.0%
+[20:14:28 UTC] [IMPROVE] i5: passed=3, failed=0, cov=56.0%, pass_rate=100.0%, fail=0.0%
+[20:14:28 UTC] [IMPROVE] Results unchanged from previous iteration (stagnation=2/2)
+[20:14:28 UTC] [IMPROVE] Stagnation: results identical for 2 consecutive iterations despite code changes. Stopping to save API tokens.
+[20:14:28 UTC] [IMPROVE] Final state locked: coverage=56.0%, pass_rate=100.0%, improvement=73.33%
+[20:14:28 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[20:14:28 UTC] [SEC] Security analysis started (Groq LLM)...
+[20:14:28 UTC] [SEC] Scanning 4 files across 1 language(s): Python...
+[20:14:28 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[20:14:28 UTC] [SEC] Batch 1/1: 4 file(s)...
+[20:14:28 UTC] [RATE] openai/gpt-oss-120b: est 3986 tokens (in~1486, out~2500)
+[20:14:28 UTC] [RATE] openai/gpt-oss-120b: reserved 3986 tokens. Window: 3986/8000 TPM
+[20:14:32 UTC] [RATE] openai/gpt-oss-120b: actual 2621 tokens. Window: 2621/8000 TPM (32.8%)
+[20:14:32 UTC] [SEC] Batch 1 response (2621 tokens)
+[20:14:32 UTC] [SEC] Fix attempt 1/3: 4 issue(s) to fix...
+[20:14:32 UTC] [RATE] openai/gpt-oss-120b: est 3946 tokens (in~1446, out~2500)
+[20:14:32 UTC] [RATE] openai/gpt-oss-120b: reserved 3946 tokens. Window: 6567/8000 TPM
+[20:14:37 UTC] [RATE] openai/gpt-oss-120b: actual 3355 tokens. Window: 5976/8000 TPM (74.7%)
+[20:14:37 UTC] [SEC] Fix attempt 1 response (3355 tokens)
+[20:14:37 UTC] [SEC] Applied fixes to 3 file(s)
+[20:14:37 UTC] [SEC] Re-scanning after fix attempt 1...
+[20:14:37 UTC] [RATE] openai/gpt-oss-120b: est 4890 tokens (in~2390, out~2500)
+[20:14:37 UTC] [RATE] openai/gpt-oss-120b: 5976/8000 TPM (+4890 would reach 10866). THRESHOLD 7600 hit → waiting 60s...
+[20:15:37 UTC] [RATE] openai/gpt-oss-120b: reserved 4890 tokens. Window: 4890/8000 TPM
+[20:15:40 UTC] [RATE] openai/gpt-oss-120b: actual 3051 tokens. Window: 3051/8000 TPM (38.1%)
+[20:15:40 UTC] [SEC] Attempt 1: fixed 4, 1 remaining (was 4)
+[20:15:40 UTC] [SEC] Fix attempt 2/3: 1 issue(s) to fix...
+[20:15:40 UTC] [RATE] openai/gpt-oss-120b: est 4677 tokens (in~2177, out~2500)
+[20:15:40 UTC] [RATE] openai/gpt-oss-120b: 3051/8000 TPM (+4677 would reach 7728). THRESHOLD 7600 hit → waiting 60s...
+[20:16:40 UTC] [RATE] openai/gpt-oss-120b: reserved 4677 tokens. Window: 4677/8000 TPM
+[20:16:44 UTC] [RATE] openai/gpt-oss-120b: actual 2997 tokens. Window: 2997/8000 TPM (37.5%)
+[20:16:44 UTC] [SEC] Fix attempt 2 response (2997 tokens)
+[20:16:44 UTC] [SEC] Applied fixes to 1 file(s)
+[20:16:44 UTC] [SEC] Re-scanning after fix attempt 2...
+[20:16:44 UTC] [RATE] openai/gpt-oss-120b: est 5090 tokens (in~2590, out~2500)
+[20:16:44 UTC] [RATE] openai/gpt-oss-120b: 2997/8000 TPM (+5090 would reach 8087). THRESHOLD 7600 hit → waiting 60s...
+[20:17:44 UTC] [RATE] openai/gpt-oss-120b: reserved 5090 tokens. Window: 5090/8000 TPM
+[20:17:48 UTC] [RATE] openai/gpt-oss-120b: actual 3315 tokens. Window: 3315/8000 TPM (41.4%)
+[20:17:48 UTC] [SEC] Attempt 2: fixed 0, 1 remaining (was 1)
+[20:17:48 UTC] [SEC] No issues resolved this attempt. Stopping fix loop.
+[20:17:48 UTC] [SEC] Overall risk: SAFE
+[20:17:48 UTC] [SEC] Issues detected: 4 (fixed: 4, unfixed: 0)
+[20:17:48 UTC] [SEC] Detected 4 security issue(s). Fixed 4, 0 remaining.
+[20:17:48 UTC] [SEC] Report saved: security_report.json
+[20:17:48 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[20:17:48 UTC] [DEPLOY] Deployment readiness evaluation started...
+[20:17:48 UTC] [DEPLOY] Score: 80.0% -- READY
+[20:17:48 UTC] [DEPLOY]   [FAIL] Code Coverage (20%): 25/100 -- Code coverage: 56.0%.
+[20:17:48 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- All 4 security issue(s) were auto-fixed.
+[20:17:48 UTC] [DEPLOY]   [PASS] Dependency Health (15%): 100/100 -- 1 dependencies declared across 1 language(s).
+[20:17:48 UTC] [DEPLOY]   [PASS] Code Quality / Build (20%): 100/100 -- Build completed successfully.
+[20:17:48 UTC] [DEPLOY]   [FAIL] Documentation Completeness (5%): 0/100 -- No README or documentation directory found.
+[20:17:48 UTC] [DEPLOY]   [PASS] Test Stability (20%): 100/100 -- 3/3 tests passing (100.0% pass rate, 0.0% failure rate).
+[20:17:48 UTC] [DEPLOY] Project is deployment-ready with a readiness score of 80.0%. All major quality gates have been passed. Minor attention areas: Code Coverage, Documentation Completeness.
+[20:17:48 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[20:17:48 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[20:17:48 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[20:17:48 UTC] [DOCS] 3/8 functions need documentation.
+[20:17:48 UTC] [RATE] moonshotai/kimi-k2-instruct: est 2836 tokens (in~336, out~2500)
+[20:17:48 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 2836 tokens. Window: 2836/10000 TPM
+[20:17:50 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 642 tokens. Window: 642/10000 TPM (6.4%)
+[20:17:50 UTC] [DOCS] Python batch 1: 3/3 docs generated (642 tokens)
+[20:17:50 UTC] [RATE] moonshotai/kimi-k2-instruct: est 1136 tokens (in~136, out~1000)
+[20:17:50 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 1136 tokens. Window: 1778/10000 TPM
+[20:17:52 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 191 tokens. Window: 833/10000 TPM (8.3%)
+[20:17:52 UTC] [DOCS] Module docs generated for 3 modules (191 tokens).
+[20:17:52 UTC] [RATE] moonshotai/kimi-k2-instruct: est 584 tokens (in~84, out~500)
+[20:17:52 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 584 tokens. Window: 1417/10000 TPM
+[20:17:54 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 152 tokens. Window: 985/10000 TPM (9.8%)
+[20:17:54 UTC] [DOCS] Project summary generated (152 tokens).
+[20:17:54 UTC] [DOCS] Test documentation generated (2 test files documented).
+[20:17:54 UTC] [DOCS] Iteration summary generated (4 iterations).
+[20:17:54 UTC] [DOCS] Documentation generation complete. 3 functions, 3 modules documented.
+[20:17:54 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[20:17:54 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 83.8%
+[20:17:54 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[20:17:54 UTC] [REPORT] Final report generation started...

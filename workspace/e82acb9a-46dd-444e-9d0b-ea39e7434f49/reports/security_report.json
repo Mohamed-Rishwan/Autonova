@@ -1,0 +1,60 @@
+{
+  "job_id": "e82acb9a-46dd-444e-9d0b-ea39e7434f49",
+  "generated_at": "2026-04-02T07:16:35.578432+00:00",
+  "overall_risk": "medium",
+  "summary": "The code has several security vulnerabilities, including insecure password hashing, unvalidated user input, and potential division by zero. Additionally, there are some best practice violations, such as missing error handling and insecure session token generation. Addressing these issues will improve the overall security of the code.",
+  "scanned_files": 4,
+  "issue_count": 5,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "injection",
+      "title": "Insecure Password Hashing",
+      "explanation": "The validate_and_hash_password function uses SHA-256 for password hashing, which is not suitable for password storage due to its speed. A slower algorithm like bcrypt, scrypt, or Argon2 should be used instead.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a library like bcrypt to hash passwords. Example: `import bcrypt; hashed_password = bcrypt.hashpw(password.encode(), bcrypt.gensalt())`"
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated User Input",
+      "explanation": "The calculate_average function does not validate the input data. It assumes that the input will always be a list of numbers, but it does not check for this. If the input is not a list or contains non-numeric values, the function will fail.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Add input validation to ensure that the input is a list of numbers. Example: `if not isinstance(numbers, list) or not all(isinstance(n, (int, float)) for n in numbers): return jsonify({'error': 'Invalid input'}), 400`"
+    },
+    {
+      "severity": "medium",
+      "category": "insecure_file",
+      "title": "Potential Division by Zero",
+      "explanation": "The calculate_average function does not handle the case where the input list is empty. This will cause a division by zero error.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Add a check to handle the case where the input list is empty. Example: `if len(numbers) == 0: return jsonify({'error': 'Cannot calculate average of empty list'}), 400`"
+    },
+    {
+      "severity": "low",
+      "category": "other",
+      "title": "Missing Error Handling",
+      "explanation": "The calculate_average function does not handle any errors that may occur during execution. This could lead to unexpected behavior or crashes.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Add try-except blocks to handle any potential errors. Example: `try: ... except Exception as e: return jsonify({'error': str(e)}), 500`"
+    },
+    {
+      "severity": "low",
+      "category": "other",
+      "title": "Insecure Session Token Generation",
+      "explanation": "The create_session_token function generates a session token based on the user ID and timestamp. This is not secure as it can be easily guessed or predicted.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a secure random number generator to generate session tokens. Example: `import secrets; token = secrets.token_urlsafe(16)`"
+    }
+  ]
+}

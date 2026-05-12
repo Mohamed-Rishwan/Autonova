@@ -1,0 +1,34 @@
+{
+  "job_id": "bb55c66e-f2d6-4ae6-8133-796c6cc93719",
+  "scanned_at": "2026-05-09T15:35:25.393030+00:00",
+  "languages": [
+    "C",
+    "Java",
+    "JavaScript",
+    "Python"
+  ],
+  "results": {
+    "Python": {
+      "action": "fallback_empty",
+      "source": "pipreqs-not-installed",
+      "dependency_count": 0
+    },
+    "JavaScript": {
+      "action": "skipped",
+      "source": "no-package-json",
+      "dependency_count": 0
+    },
+    "Java": {
+      "action": "skipped",
+      "source": "no-build-file",
+      "build_system": "none"
+    },
+    "C": {
+      "action": "ready",
+      "source": "gcc",
+      "source_files": 1,
+      "header_files": 0,
+      "install_command": "# No dependency install needed for C"
+    }
+  }
+}

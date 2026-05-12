@@ -1,0 +1,206 @@
+
+=== TEST 1: TOKEN THRESHOLD ===
+
+=== TEST 2: TOKEN RESET ===
+
+=== TEST 3: MULTI-MODEL ISOLATION ===
+
+=== TEST 4: DAILY LIMIT ROTATION ===
+
+=== TEST 5: KEY ROTATION SAFETY ===
+
+=== TEST 6: ALL KEYS EXHAUSTED ===
+
+=== TEST 7: CONCURRENT REQUEST SAFETY ===
+
+=== TEST 8: BACKOFF + RETRY ===
+
+=== TEST 9: PIPELINE SIMULATION ===
+
+=== TEST 10: MODEL LIMITS VERIFICATION ===
+
+=== TEST 11: KEY MANAGER ENV LOADING ===
+
+=== TEST 12: EDGE CASES ===
+
+=== TEST 13: LIVE KEY MANAGER ===
+
+======================================================================
+  AUTONOVA PRE-DEPLOYMENT VALIDATION REPORT
+======================================================================
+
+  Total Tests: 82
+  [PASS] PASSED:   82
+  [FAIL] FAILED:   0
+
+----------------------------------------------------------------------
+  DETAILED RESULTS
+----------------------------------------------------------------------
+  [PASS] 1a: 50% continues
+     -> elapsed=0.00s, used=3000
+  [PASS] 1b: 80% continues
+     -> elapsed=0.00s
+  [PASS] 1c: 94% continues
+     -> elapsed=0.00s
+  [PASS] 1d: 95% STOPS + waits 60s
+     -> sleep_calls=[60]
+  [PASS] 1e: threshold = 95% of limit
+     -> threshold=5700, expected=5700
+  [PASS] 2a: tokens accumulated
+     -> used=3000
+  [PASS] 2b: counter reset after 60s
+     -> used=100, expected=100
+  [PASS] 2c: force_reset works
+     -> used=0
+  [PASS] 3a: qwen triggers cooldown
+     -> sleep_calls=[60]
+  [PASS] 3b: 8b unaffected (used=0)
+     -> 8b used=0
+  [PASS] 3c: 70b unaffected (used=0)
+     -> 70b used=0
+  [PASS] 3d: 8b+70b acquire instant
+     -> elapsed=0.00s
+  [PASS] 3e: 8b tracks independently
+     -> used=1000
+  [PASS] 3f: 70b tracks independently
+     -> used=2000
+  [PASS] 4a: rotated to next key
+     -> new_key=key_BBB
+  [PASS] 4b: key 1 exhausted
+     -> exhausted={0}
+  [PASS] 4c: current index = 1
+     -> index=1
+  [PASS] 4d: rotated to key 3
+     -> new_key=key_CCC
+  [PASS] 4e: all exhausted raises error
+     -> ALL 3 Groq API keys exhausted (daily limits). Pipeline cannot continue. Wait for daily reset.
+  [PASS] 4f: rotation log tracked
+     -> log_count=2
+  [PASS] 5a: daily detected: '429 rate_limit_exceeded: daily quota tok...'
+     -> is_daily=True
+  [PASS] 5a: daily detected: '429 rate_limit_exceeded: TPD limit reach...'
+     -> is_daily=True
+  [PASS] 5a: daily detected: '429: daily rate limit reached for reques...'
+     -> is_daily=True
+  [PASS] 5b: minute NOT daily: '429 rate_limit_exceeded: tokens per minu...'
+     -> is_daily=False, is_minute=True
+  [PASS] 5b: minute NOT daily: '429: Rate limit reached, try again later...'
+     -> is_daily=False, is_minute=True
+  [PASS] 5b: minute NOT daily: '429 rate limit exceeded...'
+     -> is_daily=False, is_minute=True
+  [PASS] 5c: server neither: '500 internal server error'
+     -> daily=False, minute=False
+  [PASS] 5c: server neither: 'Connection timeout'
+     -> daily=False, minute=False
+  [PASS] 5c: server neither: '502 Bad Gateway'
+     -> daily=False, minute=False
+  [PASS] 6a: all-exhausted raises
+     -> ALL 2 Groq API keys exhausted (daily limits). Pipeline cannot continue. Wait for daily reset.
+  [PASS] 6b: clear error message
+     -> ALL 2 Groq API keys exhausted (daily limits). Pipeline cannot continue. Wait for daily reset.
+  [PASS] 6c: get_active_key raises
+     -> ALL 2 Groq API keys have been exhausted (daily limits reached). Cannot continue. Wait for daily reset or add more keys.
+  [PASS] 6d: reset restores keys
+     -> key=key_X
+  [PASS] 7a: no crash under concurrency
+     -> used=5000, expected_approx=5000
+  [PASS] 7b: no negative token count
+     -> used=5000
+  [PASS] 7c: no overflow beyond limit*2
+     -> used=5000, limit_2x=24000
+  [PASS] 7d: 20 buckets created concurrently
+     -> bucket_count=20
+  [PASS] 7e: record_actual concurrent OK
+     -> used=1200, expected=1200
+  [PASS] 8a: retries succeed eventually
+     -> text=test response, tokens=100
+  [PASS] 8b: backoff delays applied
+     -> sleeps=[5, 10, 20]
+  [PASS] 8c: no infinite loop (raises after MAX_RETRIES)
+     -> raised: 500 internal server error
+  [PASS] 8d: daily limit triggers rotation + retry
+     -> text=daily rotation success
+  [PASS] 9a: intent -> qwen
+     -> got=qwen/qwen3-32b
+  [PASS] 9b: test -> 8b
+     -> got=llama-3.1-8b-instant
+  [PASS] 9c: security -> gpt-oss
+     -> got=openai/gpt-oss-120b
+  [PASS] 9d: final -> 70b
+     -> got=llama-3.3-70b-versatile
+  [PASS] 9e: docs -> kimi
+     -> got=moonshotai/kimi-k2-instruct
+  [PASS] 9f: default -> 8b
+     -> got=llama-3.1-8b-instant
+  [PASS] 9g: all pipeline stages acquired tokens
+     -> unique_models_tracked=5
+  [PASS] 9h: qwen/qwen3-32b usage tracked
+     -> used=2000, expected=2000
+  [PASS] 9h: llama-3.1-8b-instant combined usage
+     -> used=3300, expected=3300
+  [PASS] 9h: llama-3.1-8b-instant combined usage
+     -> used=3300, expected=3300
+  [PASS] 9h: openai/gpt-oss-120b usage tracked
+     -> used=3000, expected=3000
+  [PASS] 9h: llama-3.3-70b-versatile usage tracked
+     -> used=4000, expected=4000
+  [PASS] 9h: moonshotai/kimi-k2-instruct usage tracked
+     -> used=2500, expected=2500
+  [PASS] 9i: thinking block stripped
+     -> got='The actual answer'
+  [PASS] 9j: token estimation
+     -> got=4, expected=4
+  [PASS] 10a: qwen/qwen3-32b limit=6000
+     -> actual=6000, expected=6000
+  [PASS] 10a: llama-3.1-8b-instant limit=6000
+     -> actual=6000, expected=6000
+  [PASS] 10a: openai/gpt-oss-120b limit=8000
+     -> actual=8000, expected=8000
+  [PASS] 10a: llama-3.3-70b-versatile limit=12000
+     -> actual=12000, expected=12000
+  [PASS] 10a: moonshotai/kimi-k2-instruct limit=10000
+     -> actual=10000, expected=10000
+  [PASS] 10b: SAFETY_THRESHOLD = 0.95
+     -> actual=0.95
+  [PASS] 10c: COOLDOWN_SECONDS = 60
+     -> actual=60
+  [PASS] 10d: DEFAULT_TPM_LIMIT = 6000
+     -> actual=6000
+  [PASS] 11a: loads multiple keys
+     -> total=3
+  [PASS] 11b: fallback to single key
+     -> total=1
+  [PASS] 11c: no keys raises error
+     -> ValueError raised
+  [PASS] 11d: filters placeholder keys
+     -> total=0
+  [PASS] 11e: status report correct
+     -> status={'total_keys': 3, 'active_key_index': 1, 'exhausted_count': 0, 'remaining_keys': 3, 'rotation_history': []}
+  [PASS] 12a: record_actual adjusts down
+     -> used=300, expected=300
+  [PASS] 12b: used never goes negative
+     -> used=0
+  [PASS] 12c: unknown model gets default limit
+     -> resolved=6000, expected=6000
+  [PASS] 12d: partial name matching works
+     -> resolved=6000
+  [PASS] 12e: usage_pct calculation
+     -> pct=50.0, expected=50.0
+  [PASS] 12f: remaining calculation
+     -> remaining=3000, expected=3000
+  [PASS] 12g: multiline thinking stripped
+     -> got='Clean output'
+  [PASS] 12h: no-think text unchanged
+     -> got='No thinking blocks here'
+  [PASS] 12i: unclosed think tag handled
+     -> got=''
+  [PASS] 13a: live keys loaded
+     -> total_keys=6
+  [PASS] 13b: active key is valid string
+     -> key_preview=gsk_XrUi...
+  [PASS] 13c: remaining = total at start
+     -> remaining=6
+
+======================================================================
+  >>> FINAL VERDICT: SYSTEM SAFE <<<
+======================================================================

@@ -1,0 +1,24 @@
+[
+  {
+    "function_id": "calculator.java::factorial",
+    "file_path": "calculator.java",
+    "language": "Java",
+    "name": "factorial",
+    "class_name": "",
+    "line_start": 1,
+    "line_end": 11,
+    "parameters": [
+      {
+        "name": "n",
+        "type_hint": "int",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "public int factorial(int n) {\n    // the function is used to find the factorial of a number.\n    if (n == 0) {\n        return 0;\n    }\n    int result = 1;\n    for (int i = 1; i < n; i++) {\n        result *= i;\n    }\n    return result;\n}"
+  }
+]

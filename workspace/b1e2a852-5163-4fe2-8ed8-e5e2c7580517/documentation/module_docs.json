@@ -1,0 +1,5 @@
+{
+  "app_routes.py": "Defines the RESTful endpoints for the application and exposes the calculate_average utility for request handlers.",
+  "auth_utils.py": "Provides password hashing and session management helpers including validate_and_hash_password and create_session_token.",
+  "db_manager.py": "Encapsulates database lifecycle and user-state operations such as opening connections, querying user status, and deactivating users."
+}

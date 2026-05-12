@@ -1,0 +1,5 @@
+{
+  "app_routes.c": "Entry point that sets up and runs the application’s route handling.",
+  "auth_utils.c": "Entry point for authentication utilities and credential verification.",
+  "db_manager.c": "Handles database lifecycle: initialization, connection management, user status queries, and deactivation."
+}

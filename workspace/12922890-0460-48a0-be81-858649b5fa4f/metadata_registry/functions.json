@@ -1,0 +1,65 @@
+{
+  "job_id": "12922890-0460-48a0-be81-858649b5fa4f",
+  "functions": [
+    {
+      "function_id": "process.c::main",
+      "file_path": "process.c",
+      "language": "C",
+      "name": "main",
+      "class_name": "",
+      "line_start": 2,
+      "line_end": 8,
+      "parameters": [],
+      "return_type": "int",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "\nint main() {\n    char input[50];\n    gets(input);\n    printf(input);\n    return 0;\n}"
+    },
+    {
+      "function_id": "script.js::submitFeedback",
+      "file_path": "script.js",
+      "language": "JavaScript",
+      "name": "submitFeedback",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 12,
+      "parameters": [],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "function submitFeedback() {\n    let name = document.getElementById(\"name\").value;\n    let feedback = document.getElementById(\"feedback\").value;\n\n    document.getElementById(\"output\").innerHTML =\n        \"User: \" + name + \"<br>\" + feedback;\n\n    fetch(\"http://localhost:8080\", {\n        method: \"POST\",\n        body: JSON.stringify({ name: name, feedback: feedback })\n    });\n}"
+    },
+    {
+      "function_id": "server.java::server.main",
+      "file_path": "server.java",
+      "language": "Java",
+      "name": "main",
+      "class_name": "server",
+      "line_start": 4,
+      "line_end": 22,
+      "parameters": [
+        {
+          "name": "args",
+          "type_hint": "String[]",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": true,
+      "source_snippet": "public class server {\n    public static void main(String[] args) throws Exception {\n        ServerSocket server = new ServerSocket(8080);\n        Socket socket = server.accept();\n\n        BufferedReader in = new BufferedReader(\n            new InputStreamReader(socket.getInputStream())\n        );\n\n        String input = in.readLine();\n\n        FileWriter fw = new FileWriter(\"data.txt\", true);\n        fw.write(input + \"\\n\");\n        fw.close();\n\n        Runtime.getRuntime().exec(\"python sentiment.py \" + input);\n        Runtime.getRuntime().exec(\"process \" + input);\n    }\n}"
+    }
+  ],
+  "total_count": 3,
+  "language_counts": {
+    "C": 1,
+    "JavaScript": 1,
+    "Java": 1
+  }
+}

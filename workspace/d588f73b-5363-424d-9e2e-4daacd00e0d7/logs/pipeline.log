@@ -1,0 +1,242 @@
+[19:01:29 UTC] [UPLOAD] 3 files received (0 skipped), ingestion queued.
+[19:01:29 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[19:01:29 UTC] [INGESTION] Copying folder files to workspace...
+[19:01:29 UTC] [INGESTION] Folder ingestion complete: 3 files copied.
+[19:01:29 UTC] [INGESTION] Workspace ready - 3 files in input_project/
+[19:01:29 UTC] [INGESTION] Languages detected: ['Python']
+[19:01:29 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[19:01:29 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[19:01:29 UTC] [ANALYSIS] Languages detected: Python
+[19:01:29 UTC] [ANALYSIS] Extracted 8 functions and 1 classes from 3 files
+[19:01:29 UTC] [ANALYSIS] Running static analysis...
+[19:01:29 UTC] [ANALYSIS] Static analysis complete - 3 files, 0 frameworks, 0 build systems
+[19:01:29 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[19:01:29 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[19:01:29 UTC] [INTENT] Phase 3 - Intent Generation started...
+[19:01:29 UTC] [INTENT] Generating intent for 8 functions across 3 files (1 LLM call per file)
+[19:01:29 UTC] [INTENT] [1/3] Processing app_routes.py (1 functions)...
+[19:01:29 UTC] [RATE] Est 2916 tokens (in~416, out~2500). Window: 0/12000
+[19:01:33 UTC] [RATE] Actual tokens: 676. Window: 676/12000
+[19:01:33 UTC] [INTENT] [1/3] Got 1 intents from app_routes.py (676 tokens)
+[19:01:33 UTC] [INTENT] [2/3] Processing auth_utils.py (2 functions)...
+[19:01:33 UTC] [RATE] Est 3015 tokens (in~515, out~2500). Window: 676/12000
+[19:01:35 UTC] [RATE] Actual tokens: 767. Window: 1443/12000
+[19:01:35 UTC] [INTENT] [2/3] Got 2 intents from auth_utils.py (767 tokens)
+[19:01:35 UTC] [INTENT] [3/3] Processing db_manager.py (5 functions)...
+[19:01:35 UTC] [RATE] Est 3150 tokens (in~650, out~2500). Window: 1443/12000
+[19:01:38 UTC] [RATE] Actual tokens: 1233. Window: 2676/12000
+[19:01:38 UTC] [INTENT] [3/3] Got 5 intents from db_manager.py (1233 tokens)
+[19:01:38 UTC] [INTENT] Phase 3 complete. Generated 8 intents. Saved to intent_registry/intents.json
+[19:01:38 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[19:01:38 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[19:01:38 UTC] [BEHAVIOR] Extracting behavior for 8 functions...
+[19:01:38 UTC] [BEHAVIOR] Progress: 8/8 functions analyzed
+[19:01:38 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 8 functions. Saved to behavior_registry/behaviors.json
+[19:01:38 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[19:01:38 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[19:01:38 UTC] [COMPARE] Comparing 8 functions (intents: 8, behaviors: 8)
+[19:01:38 UTC] [COMPARE] Phase 5 complete. Compared 8 functions. Mismatches: 8 (critical: 0, high: 8). Saved to mismatch_registry/mismatches.json
+[19:01:38 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[19:01:38 UTC] [TESTGEN] Test generation started (model: qwen/qwen3-32b)...
+[19:01:38 UTC] [TESTGEN] Languages to test: ['Python']
+[19:01:38 UTC] [TESTGEN] [Python] Web framework detected: flask
+[19:01:38 UTC] [TESTGEN] Target: Python | Framework: pytest
+[19:01:38 UTC] [TESTGEN] Function-by-function mode: 8 functions to cover.
+[19:01:38 UTC] [TESTGEN] app_routes.py: 1 function(s)
+[19:01:38 UTC] [RATE] Est 3525 tokens (in~1025, out~2500). Window: 2676/12000
+[19:01:40 UTC] [RATE] Actual tokens: 1286. Window: 3962/12000
+[19:01:40 UTC] [TESTGEN] app_routes.py batch (1 fns): 1286 tokens
+[19:01:40 UTC] [TESTGEN] auth_utils.py: 2 function(s)
+[19:01:40 UTC] [RATE] Est 3678 tokens (in~1178, out~2500). Window: 3962/12000
+[19:01:55 UTC] [RATE] Actual tokens: 1546. Window: 5508/12000
+[19:01:55 UTC] [TESTGEN] auth_utils.py batch (2 fns): 1546 tokens
+[19:01:55 UTC] [TESTGEN] db_manager.py: 5 function(s)
+[19:01:55 UTC] [RATE] Est 3994 tokens (in~1494, out~2500). Window: 5508/12000
+[19:02:35 UTC] [RATE] Actual tokens: 1700. Window: 0/12000
+[19:02:35 UTC] [TESTGEN] db_manager.py batch (5 fns): 1700 tokens
+[19:02:35 UTC] [TESTGEN] Generated: tests/test_generated.py (182 lines, 28 test functions, 8 source functions covered)
+[19:02:35 UTC] [TESTGEN] Test mapping saved: test_mapping.json (8 entries)
+[19:02:35 UTC] [TESTGEN] [Python] 8 functions with intent mismatches included.
+[19:02:35 UTC] [TESTGEN] 28 test functions generated across 1 file(s)
+[19:02:35 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[19:02:35 UTC] [RUNNER] Test execution started...
+[19:02:35 UTC] [RUNNER] No tool profile. Using defaults.
+[19:02:35 UTC] [RUNNER] Language: Python | Framework: pytest
+[SETUP] Created tests\__init__.py for Python package import
+[SETUP] Created conftest.py to fix sys.path for Python imports
+[19:02:35 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[19:02:35 UTC] [RUNNER] [Python] Running tests...
+[19:02:37 UTC] [RUNNER] [Python] >>     from app_routes import calculate_average
+[19:02:37 UTC] [RUNNER] [Python] >> app_routes.py:1: in <module>
+[19:02:37 UTC] [RUNNER] [Python] >>     from flask import Flask, request, jsonify
+[19:02:37 UTC] [RUNNER] [Python] >> E   ModuleNotFoundError: No module named 'flask'
+[19:02:37 UTC] [RUNNER] [Python] >> =========================== short test summary info ============================
+[19:02:37 UTC] [RUNNER] [Python] >> ERROR tests/test_generated.py
+[19:02:37 UTC] [RUNNER] [Python] >> !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+[19:02:37 UTC] [RUNNER] [Python] >> 1 error in 0.62s
+[19:02:37 UTC] [RUNNER] [Python] passed=0, failed=0, cov=0.0%
+[19:02:37 UTC] [RUNNER] === Python ===
+[19:02:37 UTC] [RUNNER] ==================================== ERRORS ====================================
+[19:02:37 UTC] [RUNNER] ___________________ ERROR collecting tests/test_generated.py ___________________
+[19:02:37 UTC] [RUNNER] ImportError while importing test module '/app/tests/test_generated.py'.
+[19:02:37 UTC] [RUNNER] Hint: make sure your test modules/packages have valid Python names.
+[19:02:37 UTC] [RUNNER] Traceback:
+[19:02:37 UTC] [RUNNER] /usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+[19:02:37 UTC] [RUNNER]     return _bootstrap._gcd_import(name[level:], package, level)
+[19:02:37 UTC] [RUNNER]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[19:02:37 UTC] [RUNNER] tests/test_generated.py:30: in <module>
+[19:02:37 UTC] [RUNNER]     from app_routes import calculate_average
+[19:02:37 UTC] [RUNNER] app_routes.py:1: in <module>
+[19:02:37 UTC] [RUNNER]     from flask import Flask, request, jsonify
+[19:02:37 UTC] [RUNNER] E   ModuleNotFoundError: No module named 'flask'
+[19:02:37 UTC] [RUNNER] =========================== short test summary info ============================
+[19:02:37 UTC] [RUNNER] ERROR tests/test_generated.py
+[19:02:37 UTC] [RUNNER] !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+[19:02:37 UTC] [RUNNER] 1 error in 0.62s
+[19:02:37 UTC] [RUNNER] Results: passed=0, failed=0, total=0, coverage=0.0%, pass_rate=0.0%, failure_rate=0.0%, build=FAIL
+[19:02:37 UTC] [RUNNER] Saved: test_report.json
+[19:02:37 UTC] [RUNNER] Saved: coverage_report.json
+[19:02:37 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=0.0% > 5.0%). Entering improvement loop.
+[19:02:37 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[19:02:37 UTC] [IMPROVE] Improvement loop started (max 10 iterations).
+[19:02:37 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[19:02:38 UTC] [IMPROVE] Languages to improve: ['Python']
+[19:02:38 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[19:02:39 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[19:02:39 UTC] [IMPROVE] i1: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[19:02:39 UTC] [IMPROVE] No tests found/executed (streak=1/4).
+[19:02:39 UTC] [IMPROVE] Fixing Python (failed=0, cov=0.0%)...
+[19:02:39 UTC] [REFACTOR] Context: 4 source file(s), 1 test file(s), failure_type=import_error
+[19:02:39 UTC] [RATE] Est 4679 tokens (in~2179, out~2500). Window: 0/12000
+[19:02:43 UTC] [RATE] Actual tokens: 3254. Window: 3254/12000
+[19:02:43 UTC] [REFACTOR] Groq response (3254 tokens, model=qwen/qwen3-32b)
+[19:02:43 UTC] [REFACTOR] Parsed 2 file change(s): app_routes.py, tests/test_generated.py
+[19:02:43 UTC] [IMPROVE] [Python] Applied 2 file change(s): app_routes.py, tests/test_generated.py
+[19:02:43 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[19:02:44 UTC] [IMPROVE] [Python] passed=9, failed=4, cov=0.0%
+[19:02:44 UTC] [IMPROVE] i2: passed=9, failed=4, cov=0.0%, pass_rate=69.2%, fail=30.8%
+[19:02:44 UTC] [IMPROVE] Fixing Python (failed=4, cov=0.0%)...
+[19:02:44 UTC] [IMPROVE] Failing functions identified: calculate_average
+[19:02:44 UTC] [REFACTOR] Context: 4 source file(s), 1 test file(s), failure_type=build_error
+[19:02:44 UTC] [RATE] Est 5118 tokens (in~2618, out~2500). Window: 3254/12000
+[19:03:35 UTC] [RATE] Actual tokens: 3818. Window: 0/12000
+[19:03:35 UTC] [REFACTOR] Groq response (3818 tokens, model=qwen/qwen3-32b)
+[19:03:35 UTC] [REFACTOR] Parsed 2 file change(s): app_routes.py, tests/test_generated.py
+[19:03:35 UTC] [IMPROVE] [Python] Applied 2 file change(s): app_routes.py, tests/test_generated.py
+[19:03:35 UTC] [IMPROVE] --- Iteration 3 (target: cov>=95.0%, fail<=5.0%) ---
+[19:03:36 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[19:03:36 UTC] [IMPROVE] i3: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[19:03:36 UTC] [IMPROVE] No tests found/executed (streak=1/4).
+[19:03:36 UTC] [IMPROVE] Fixing Python (failed=0, cov=0.0%)...
+[19:03:36 UTC] [REFACTOR] Context: 4 source file(s), 1 test file(s), failure_type=build_error
+[19:03:36 UTC] [RATE] Est 5234 tokens (in~2734, out~2500). Window: 0/12000
+[19:04:14 UTC] [RATE] Actual tokens: 3959. Window: 3959/12000
+[19:04:14 UTC] [REFACTOR] Groq response (3959 tokens, model=qwen/qwen3-32b)
+[19:04:14 UTC] [REFACTOR] Parsed 2 file change(s): tests/test_generated.py, app_routes.py
+[19:04:14 UTC] [IMPROVE] [Python] Applied 2 file change(s): tests/test_generated.py, app_routes.py
+[19:04:14 UTC] [IMPROVE] --- Iteration 4 (target: cov>=95.0%, fail<=5.0%) ---
+[19:04:17 UTC] [IMPROVE] [Python] passed=7, failed=4, cov=0.0%
+[19:04:17 UTC] [IMPROVE] i4: passed=7, failed=4, cov=0.0%, pass_rate=63.6%, fail=36.4%
+[19:04:17 UTC] [IMPROVE] Fixing Python (failed=4, cov=0.0%)...
+[19:04:17 UTC] [IMPROVE] Failing functions identified: calculate_average
+[19:04:17 UTC] [REFACTOR] Context: 4 source file(s), 1 test file(s), failure_type=build_error
+[19:04:17 UTC] [RATE] Est 5402 tokens (in~2902, out~2500). Window: 3959/12000
+[19:04:58 UTC] [RATE] Actual tokens: 4219. Window: 0/12000
+[19:04:58 UTC] [REFACTOR] Groq response (4219 tokens, model=qwen/qwen3-32b)
+[19:04:58 UTC] [REFACTOR] Parsed 2 file change(s): app_routes.py, tests/test_generated.py
+[19:04:58 UTC] [IMPROVE] [Python] Applied 2 file change(s): app_routes.py, tests/test_generated.py
+[19:04:58 UTC] [IMPROVE] --- Iteration 5 (target: cov>=95.0%, fail<=5.0%) ---
+[19:05:00 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[19:05:00 UTC] [IMPROVE] i5: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[19:05:00 UTC] [IMPROVE] No tests found/executed (streak=1/4).
+[19:05:00 UTC] [IMPROVE] Fixing Python (failed=0, cov=0.0%)...
+[19:05:00 UTC] [REFACTOR] Context: 4 source file(s), 1 test file(s), failure_type=build_error
+[19:05:00 UTC] [RATE] Est 5207 tokens (in~2707, out~2500). Window: 0/12000
+[19:05:39 UTC] [RATE] Actual tokens: 4157. Window: 4157/12000
+[19:05:39 UTC] [REFACTOR] Groq response (4157 tokens, model=qwen/qwen3-32b)
+[19:05:39 UTC] [REFACTOR] Parsed 2 file change(s): tests/test_generated.py, app_routes.py
+[19:05:39 UTC] [IMPROVE] [Python] Applied 2 file change(s): tests/test_generated.py, app_routes.py
+[19:05:39 UTC] [IMPROVE] --- Iteration 6 (target: cov>=95.0%, fail<=5.0%) ---
+[19:05:41 UTC] [IMPROVE] [Python] passed=9, failed=4, cov=0.0%
+[19:05:41 UTC] [IMPROVE] i6: passed=9, failed=4, cov=0.0%, pass_rate=69.2%, fail=30.8%
+[19:05:41 UTC] [IMPROVE] Fixing Python (failed=4, cov=0.0%)...
+[19:05:41 UTC] [IMPROVE] Failing functions identified: calculate_average
+[19:05:41 UTC] [REFACTOR] Context: 4 source file(s), 1 test file(s), failure_type=import_error
+[19:05:41 UTC] [RATE] Est 5162 tokens (in~2662, out~2500). Window: 4157/12000
+[19:06:21 UTC] [RATE] Actual tokens: 3729. Window: 0/12000
+[19:06:21 UTC] [REFACTOR] Groq response (3729 tokens, model=qwen/qwen3-32b)
+[19:06:21 UTC] [REFACTOR] Parsed 2 file change(s): tests/test_generated.py, app_routes.py
+[19:06:21 UTC] [IMPROVE] [Python] Applied 2 file change(s): tests/test_generated.py, app_routes.py
+[19:06:21 UTC] [IMPROVE] --- Iteration 7 (target: cov>=95.0%, fail<=5.0%) ---
+[19:06:23 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[19:06:23 UTC] [IMPROVE] i7: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[19:06:23 UTC] [IMPROVE] No tests found/executed (streak=1/4).
+[19:06:23 UTC] [IMPROVE] Fixing Python (failed=0, cov=0.0%)...
+[19:06:23 UTC] [REFACTOR] Context: 4 source file(s), 1 test file(s), failure_type=build_error
+[19:06:23 UTC] [RATE] Est 5130 tokens (in~2630, out~2500). Window: 0/12000
+[19:06:56 UTC] [REFACTOR] Groq API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3-32b` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 1950, Requested 4107. Please try again in 570ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:06:56 UTC] [IMPROVE] All languages hit Groq daily rate limit. Stopping improvement loop.
+[19:06:56 UTC] [IMPROVE] Final: coverage=0.0%, pass_rate=0.0%, improvement=0.0%
+[19:06:56 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[19:06:56 UTC] [SEC] Security analysis started (Groq LLM)...
+[19:06:56 UTC] [SEC] Scanning 5 files (Python)...
+[19:06:56 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[19:06:56 UTC] [SEC] Batch 1/1: 5 file(s)...
+[19:06:56 UTC] [RATE] Est 4807 tokens (in~2307, out~2500). Window: 5130/12000
+[19:06:59 UTC] [RATE] Actual tokens: 2798. Window: 7928/12000
+[19:06:59 UTC] [SEC] Batch 1 response (2798 tokens)
+[19:06:59 UTC] [SEC] Auto-fixing 5 security issue(s)...
+[19:06:59 UTC] [RATE] Est 4702 tokens (in~2202, out~2500). Window: 7928/12000
+[19:06:59 UTC] [RATE] Budget reached: 7928/11800. Waiting 60s...
+[19:08:02 UTC] [RATE] Actual tokens: 2875. Window: 2875/12000
+[19:08:02 UTC] [SEC] Fix response (2875 tokens)
+[19:08:02 UTC] [SEC] Applied security fixes to 3 file(s)
+[19:08:02 UTC] [SEC] Re-scanning after security fixes...
+[19:08:03 UTC] [RATE] Est 4732 tokens (in~2232, out~2500). Window: 2875/12000
+[19:08:04 UTC] [SEC] Auto-fix error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98297, Requested 4572. Please try again in 41m18.816s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:08:04 UTC] [SEC] Overall risk: MEDIUM
+[19:08:04 UTC] [SEC] Issues found: 5
+[19:08:04 UTC] [SEC]   high: 1
+[19:08:04 UTC] [SEC]   low: 2
+[19:08:04 UTC] [SEC]   medium: 2
+[19:08:04 UTC] [SEC] The codebase has several security vulnerabilities, including insecure password hashing, unvalidated input, and insecure session token generation. It's recommended to address these issues to prevent potential attacks.
+[19:08:04 UTC] [SEC] Report saved: security_report.json
+[19:08:04 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[19:08:04 UTC] [DEPLOY] Deployment readiness evaluation started...
+[19:08:04 UTC] [DEPLOY] Score: 17.5% -- NOT_READY
+[19:08:04 UTC] [DEPLOY]   [FAIL] Code Coverage (15%): 0/100 -- Code coverage: 0.0%. Coverage not measured or no tests found.
+[19:08:04 UTC] [DEPLOY]   [FAIL] Security Issues (20%): 50/100 -- 1 high-severity issue(s) -- review before deploying.
+[19:08:04 UTC] [DEPLOY]   [PASS] Dependency Health (10%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[19:08:04 UTC] [DEPLOY]   [FAIL] Code Quality / Build (20%): 0/100 -- Build failed or was not executed.
+[19:08:04 UTC] [DEPLOY]   [FAIL] Documentation Completeness (10%): 0/100 -- No README or documentation directory found.
+[19:08:04 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- No tests were executed.
+[19:08:04 UTC] [DEPLOY]   [PASS] Configuration Files (5%): 50/100 -- No explicit config files detected.
+[19:08:04 UTC] [DEPLOY] Project is not deployment-ready (score 17.5%). Critical gaps: Code Coverage, Security Issues, Code Quality / Build, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; resolve critical/high security findings; fix build failures and ensure clean compilation; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.
+[19:08:04 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[19:08:04 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[19:08:04 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[19:08:04 UTC] [DOCS] 3/8 functions need documentation.
+[19:08:04 UTC] [RATE] Est 2836 tokens (in~336, out~2500). Window: 7607/12000
+[19:08:07 UTC] [RATE] Actual tokens: 612. Window: 8219/12000
+[19:08:07 UTC] [DOCS] Python batch 1: 3/3 docs generated (612 tokens)
+[19:08:07 UTC] [RATE] Est 1136 tokens (in~136, out~1000). Window: 8219/12000
+[19:08:09 UTC] [RATE] Actual tokens: 193. Window: 8412/12000
+[19:08:09 UTC] [DOCS] Module docs generated for 3 modules (193 tokens).
+[19:08:09 UTC] [RATE] Est 591 tokens (in~91, out~500). Window: 8412/12000
+[19:08:11 UTC] [RATE] Actual tokens: 176. Window: 8588/12000
+[19:08:11 UTC] [DOCS] Project summary generated (176 tokens).
+[19:08:11 UTC] [DOCS] Test documentation generated (2 test files documented).
+[19:08:11 UTC] [DOCS] Iteration summary generated (7 iterations).
+[19:08:11 UTC] [DOCS] Documentation generation complete. 3 functions, 3 modules documented.
+[19:08:11 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[19:08:11 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 25.0%
+[19:08:11 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[19:08:11 UTC] [REPORT] Final report generation started...
+[19:08:12 UTC] [REPORT] Final project assembled: final_project/
+[19:08:12 UTC] [REPORT] final_report.json generated.
+[19:08:13 UTC] [REPORT] PDF report generated: final_report.pdf
+[19:08:13 UTC] [REPORT] Handoff -> Phase 13 (Artifact Packaging)
+[19:08:13 UTC] [PACKAGE] Artifact packaging started...
+[19:08:13 UTC] [PACKAGE] Staged 43 files across 9 directories.
+[19:08:14 UTC] [PACKAGE] autonova_output.zip created (48.8 KB)
+[19:08:14 UTC] [PACKAGE] Job COMPLETED. Download autonova_output.zip ready.

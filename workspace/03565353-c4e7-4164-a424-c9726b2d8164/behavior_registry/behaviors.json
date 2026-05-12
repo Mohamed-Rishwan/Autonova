@@ -1,0 +1,17 @@
+{
+  "job_id": "03565353-c4e7-4164-a424-c9726b2d8164",
+  "behaviors": {
+    "test.py::hello": {
+      "function_id": "test.py::hello",
+      "operators": [],
+      "return_statements": [
+        "return 1"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [],
+      "raises": [],
+      "actual_summary": "Returns: return 1"
+    }
+  }
+}

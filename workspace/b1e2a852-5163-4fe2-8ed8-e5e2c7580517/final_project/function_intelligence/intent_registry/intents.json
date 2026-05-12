@@ -1,0 +1,193 @@
+{
+  "job_id": "b1e2a852-5163-4fe2-8ed8-e5e2c7580517",
+  "intents": {
+    "app_routes.py::calculate_average": {
+      "function_id": "app_routes.py::calculate_average",
+      "purpose": "Calculate the mean average of a list of numbers",
+      "inputs": "A JSON object containing a list of numbers with key 'numbers'",
+      "outputs": "A JSON object containing the mean average with key 'average'",
+      "edge_cases": [
+        "Empty list of numbers",
+        "List containing non-numeric values",
+        "List with a single element",
+        "Very large list of numbers"
+      ],
+      "side_effects": [
+        "Network response with JSON output",
+        "Potential database or file I/O if request.get_json() involves storage"
+      ],
+      "failure_conditions": [
+        "Invalid JSON input",
+        "Missing 'numbers' key in input JSON",
+        "Division by zero error if list is empty",
+        "Type error if non-numeric values are in the list"
+      ],
+      "test_focus": [
+        "Valid JSON input with multiple numbers",
+        "Valid JSON input with a single number",
+        "Invalid JSON input",
+        "Input with non-numeric values",
+        "Input with an empty list",
+        "Input with a very large list of numbers"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "auth_utils.py::validate_and_hash_password": {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "purpose": "Validate password and generate SHA-256 hash",
+      "inputs": "password string",
+      "outputs": "SHA-256 hashed password string or None",
+      "edge_cases": [
+        "password less than 8 characters",
+        "password without digits",
+        "empty password",
+        "password with special characters",
+        "password with whitespace"
+      ],
+      "side_effects": [
+        "none"
+      ],
+      "failure_conditions": [
+        "password does not meet length or digit requirements"
+      ],
+      "test_focus": [
+        "password validation",
+        "hash generation",
+        "error handling"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "auth_utils.py::create_session_token": {
+      "function_id": "auth_utils.py::create_session_token",
+      "purpose": "Generate unique session token based on user ID and timestamp",
+      "inputs": "user ID",
+      "outputs": "unique session token string",
+      "edge_cases": [
+        "empty user ID",
+        "user ID with special characters",
+        "user ID with whitespace",
+        "concurrent session token generation"
+      ],
+      "side_effects": [
+        "none"
+      ],
+      "failure_conditions": [
+        "user ID is not a string or is empty"
+      ],
+      "test_focus": [
+        "token uniqueness",
+        "token format",
+        "error handling"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.__init__": {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "purpose": "Initialize the DatabaseManager object with default values",
+      "inputs": "None",
+      "outputs": "None",
+      "edge_cases": [
+        "No users defined",
+        "Invalid user status"
+      ],
+      "side_effects": [
+        "Initializes instance variables"
+      ],
+      "failure_conditions": [
+        "None"
+      ],
+      "test_focus": [
+        "Default user values",
+        "Connection status"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.open_connection": {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "purpose": "Open a connection to the database",
+      "inputs": "None",
+      "outputs": "Connection status message",
+      "edge_cases": [
+        "Connection already open",
+        "Connection fails to open"
+      ],
+      "side_effects": [
+        "Updates connection status"
+      ],
+      "failure_conditions": [
+        "Connection cannot be established"
+      ],
+      "test_focus": [
+        "Connection status update",
+        "Return message"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.get_user_status": {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "purpose": "Fetch the status of a given user",
+      "inputs": "Username",
+      "outputs": "User status or None if not found",
+      "edge_cases": [
+        "User not found",
+        "Connection not open",
+        "Invalid username"
+      ],
+      "side_effects": [
+        "None"
+      ],
+      "failure_conditions": [
+        "Connection not open",
+        "User not found"
+      ],
+      "test_focus": [
+        "User status retrieval",
+        "Connection check",
+        "Error handling"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.deactivate_user": {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "purpose": "Deactivate a given user",
+      "inputs": "Username",
+      "outputs": "True",
+      "edge_cases": [
+        "User not found",
+        "User already inactive",
+        "Invalid username"
+      ],
+      "side_effects": [
+        "Updates user status"
+      ],
+      "failure_conditions": [
+        "User not found"
+      ],
+      "test_focus": [
+        "User status update",
+        "Error handling"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.close_connection": {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "purpose": "Close the connection to the database",
+      "inputs": "None",
+      "outputs": "None",
+      "edge_cases": [
+        "Connection already closed",
+        "Connection cannot be closed"
+      ],
+      "side_effects": [
+        "Updates connection status"
+      ],
+      "failure_conditions": [
+        "Connection cannot be closed"
+      ],
+      "test_focus": [
+        "Connection status update"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    }
+  }
+}

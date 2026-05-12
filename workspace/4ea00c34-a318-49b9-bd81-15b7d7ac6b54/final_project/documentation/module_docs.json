@@ -1,0 +1,6 @@
+{
+  "calculator.c": "Lightweight C extension exposing add, subtract, and multiply operations.",
+  "Calculator.java": "Java class offering add, subtract, and multiply methods for numeric calculations.",
+  "calculator.js": "JavaScript module providing add, subtract, and multiply utilities.",
+  "calculator.py": "Pure-Python module implementing add, subtract, and multiply functions."
+}

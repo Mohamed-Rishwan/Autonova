@@ -1,0 +1,60 @@
+{
+  "job_id": "a5132c5d-b000-43c7-9bea-4816d06487d6",
+  "generated_at": "2026-04-08T05:12:22.171711+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 4 security issue(s). Fixed 4, 0 remaining.",
+  "scanned_files": 3,
+  "issue_count": 4,
+  "fixed_count": 4,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "memory_issue",
+      "title": "Unbounded scanf leads to buffer overflow",
+      "explanation": "The code uses scanf(\"%s\", input) without a field width limit on a 50\u2011byte buffer. An attacker can supply a longer string, overwriting adjacent stack memory, potentially hijacking control flow and achieving remote code execution.",
+      "affected_files": [
+        "app_routes.c"
+      ],
+      "fix_explanation": "Replace scanf with a bounded function such as fgets or scanf(\"%49s\", input). Validate the length of the input before conversion to double.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded password in source code",
+      "explanation": "The password \"123.45\" is embedded directly in auth_utils.c. If the binary is reverse\u2011engineered, an attacker can discover the credential and bypass authentication or reuse it elsewhere.",
+      "affected_files": [
+        "auth_utils.c"
+      ],
+      "fix_explanation": "Remove the hardcoded password. Load credentials from a secure source (e.g., environment variable, protected configuration file, or secret manager) and compare using a constant\u2011time function.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "low",
+      "category": "memory_issue",
+      "title": "Missing NULL check for DatabaseManager pointer",
+      "explanation": "Functions open_connection, get_user_status, deactivate_user, and close_connection dereference the DatabaseManager pointer without verifying it is non\u2011NULL. Supplying a NULL pointer causes a null\u2011pointer dereference and program crash, leading to denial\u2011of\u2011service.",
+      "affected_files": [
+        "db_manager.c"
+      ],
+      "fix_explanation": "Add an early check in each function: if (db == NULL) { fprintf(stderr,\"Invalid database handle\\n\"); exit(1); } or return an error code instead of crashing.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "low",
+      "category": "insecure_cryptography",
+      "title": "Password hashed without salt using raw SHA\u2011256",
+      "explanation": "auth_utils.c hashes the password directly with SHA\u2011256. Unsalted hashes are vulnerable to pre\u2011computed rainbow\u2011table attacks and do not provide adequate password storage security.",
+      "affected_files": [
+        "auth_utils.c"
+      ],
+      "fix_explanation": "Use a password\u2011hashing algorithm designed for storage such as bcrypt, scrypt, or Argon2, which includes a per\u2011password salt and configurable work factor.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    }
+  ]
+}

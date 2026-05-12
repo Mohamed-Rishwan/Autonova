@@ -1,0 +1,2 @@
+PROJECT OVERVIEW  
+A zero-dependency Python utility that exposes a single-file CLI or importable module for lightweight text/data processing. The entire program is self-contained in `src/` (or the repo root), so you can run `python <file>.py` or `import <module>` without installing anything. Fork, tweak the plain-Python source, and execute directly—no build step or virtual-env required.

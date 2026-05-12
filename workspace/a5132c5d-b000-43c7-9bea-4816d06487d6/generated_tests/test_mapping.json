@@ -1,0 +1,55 @@
+{
+  "job_id": "a5132c5d-b000-43c7-9bea-4816d06487d6",
+  "generated_at": "2026-04-08T05:08:45.123962+00:00",
+  "total_mappings": 8,
+  "mappings": {
+    "app_routes.c::main": {
+      "source_file": "app_routes.c",
+      "function_name": "main",
+      "class_name": "",
+      "test_file": "test_<name>.c (per-file)"
+    },
+    "auth_utils.c::main": {
+      "source_file": "auth_utils.c",
+      "function_name": "main",
+      "class_name": "",
+      "test_file": "test_<name>.c (per-file)"
+    },
+    "db_manager.c::init_db": {
+      "source_file": "db_manager.c",
+      "function_name": "init_db",
+      "class_name": "",
+      "test_file": "test_<name>.c (per-file)"
+    },
+    "db_manager.c::open_connection": {
+      "source_file": "db_manager.c",
+      "function_name": "open_connection",
+      "class_name": "",
+      "test_file": "test_<name>.c (per-file)"
+    },
+    "db_manager.c::get_user_status": {
+      "source_file": "db_manager.c",
+      "function_name": "get_user_status",
+      "class_name": "",
+      "test_file": "test_<name>.c (per-file)"
+    },
+    "db_manager.c::deactivate_user": {
+      "source_file": "db_manager.c",
+      "function_name": "deactivate_user",
+      "class_name": "",
+      "test_file": "test_<name>.c (per-file)"
+    },
+    "db_manager.c::close_connection": {
+      "source_file": "db_manager.c",
+      "function_name": "close_connection",
+      "class_name": "",
+      "test_file": "test_<name>.c (per-file)"
+    },
+    "db_manager.c::main": {
+      "source_file": "db_manager.c",
+      "function_name": "main",
+      "class_name": "",
+      "test_file": "test_<name>.c (per-file)"
+    }
+  }
+}

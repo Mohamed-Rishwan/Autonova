@@ -1,0 +1,60 @@
+{
+  "job_id": "d588f73b-5363-424d-9e2e-4daacd00e0d7",
+  "generated_at": "2026-04-01T19:08:04.227141+00:00",
+  "overall_risk": "medium",
+  "summary": "The codebase has several security vulnerabilities, including insecure password hashing, unvalidated input, and insecure session token generation. It's recommended to address these issues to prevent potential attacks.",
+  "scanned_files": 5,
+  "issue_count": 5,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "insecure_cryptography",
+      "title": "SHA-256 for passwords",
+      "explanation": "Using SHA-256 for password hashing is insecure. It's recommended to use a password hashing algorithm like bcrypt, scrypt, or Argon2.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a library like bcrypt to hash passwords. Example: `import bcrypt; hashed_password = bcrypt.hashpw(password.encode(), bcrypt.gensalt())`"
+    },
+    {
+      "severity": "medium",
+      "category": "insecure_input",
+      "title": "Unvalidated input in calculate_average",
+      "explanation": "The calculate_average function does not validate the input data. Although it checks for the presence of the 'numbers' key and the type of the values, it does not check for potential overflow or underflow attacks.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Add input validation to prevent potential attacks. Example: `if len(numbers) > 1000: return {'error': 'Too many numbers'}`"
+    },
+    {
+      "severity": "low",
+      "category": "hardcoded_secret",
+      "title": "Mock data in app_routes.py",
+      "explanation": "The app_routes.py file contains mock data that could potentially be used as a hardcoded secret. Although it's for testing purposes, it's recommended to remove it in production.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Remove the mock data in production. Use environment variables or a secure configuration file to store sensitive data."
+    },
+    {
+      "severity": "low",
+      "category": "insecure_file",
+      "title": "Missing error handling in db_manager.py",
+      "explanation": "The db_manager.py file does not handle potential errors that could occur when opening or closing the database connection.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Add try-except blocks to handle potential errors. Example: `try: self.open_connection(); except Exception as e: return {'error': str(e)}`"
+    },
+    {
+      "severity": "medium",
+      "category": "insecure_command",
+      "title": "Insecure session token generation",
+      "explanation": "The create_session_token function generates a session token based on the user ID and timestamp. However, this is not secure as it can be predicted and exploited.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a secure random number generator to generate session tokens. Example: `import secrets; token = secrets.token_urlsafe(16)`"
+    }
+  ]
+}

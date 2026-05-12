@@ -1,0 +1,84 @@
+{
+  "job_id": "dacbba64-e618-4a54-aeb9-f6cf8ef4f544",
+  "generated_at": "2026-04-05T14:00:46.548065+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 6 security issue(s). Fixed 6, 0 remaining.",
+  "scanned_files": 4,
+  "issue_count": 6,
+  "fixed_count": 6,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "medium",
+      "category": "authentication",
+      "title": "Unsalted SHA-256 password hashing",
+      "explanation": "validate_and_hash_password stores passwords using a plain SHA-256 hash without a salt or key stretching. An attacker who obtains the hash can perform fast offline dictionary attacks to recover the original password.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "fix_explanation": "Replace the raw SHA-256 call with a password\u2011hashing library such as bcrypt, Argon2 or PBKDF2. Generate a unique salt per password and store the salt+hash. Use a constant\u2011time verification function when checking passwords.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Predictable session token generation",
+      "explanation": "create_session_token builds the token from the user_id and the current Unix timestamp using a simple f\u2011string. Tokens are deterministic, lack entropy and can be guessed or replayed, enabling session hijacking or fixation attacks.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "fix_explanation": "Generate tokens with a cryptographically secure random source (e.g., secrets.token_urlsafe). Include sufficient entropy and consider signing the token (e.g., JWT with HMAC) or storing it server\u2011side with an expiration time.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Missing validation of numeric input in average endpoint",
+      "explanation": "The /api/v1/math/average route trusts the \"numbers\" list to contain only numeric values. Supplying non\u2011numeric items causes a TypeError, leading to a 500 error and potential denial\u2011of\u2011service. Large payloads can also exhaust CPU/memory.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "fix_explanation": "Validate that each element in the list is an int or float before processing. Return a 400 response for invalid items. Impose a reasonable maximum length on the list to mitigate resource\u2011exhaustion attacks.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Potential resource exhaustion via unbounded list size",
+      "explanation": "The endpoint accepts an arbitrary JSON array without size limits. An attacker can send a very large array, causing high CPU usage and memory consumption, leading to denial\u2011of\u2011service.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "fix_explanation": "Enforce a maximum number of elements (e.g., 10,000) and reject requests exceeding that limit with a 413 Payload Too Large response.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "low",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded user accounts in DatabaseManager",
+      "explanation": "The DatabaseManager class contains a hardcoded dictionary with an \"admin\" user. Hardcoding credentials makes it easy for an attacker who reads the source to know privileged usernames.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "fix_explanation": "Remove hardcoded accounts. Load user data from a secure data store and protect it with proper authentication mechanisms.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "authentication",
+      "title": "Missing authorization checks on user management methods",
+      "explanation": "Methods like deactivate_user can be called by any code that has a DatabaseManager instance, with no verification of the caller's privileges. This could allow unauthorized privilege changes if the class is exposed via an API.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "fix_explanation": "Introduce role\u2011based access control. Require the caller to provide a validated session or token and verify that the user has permission before modifying user status.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    }
+  ]
+}

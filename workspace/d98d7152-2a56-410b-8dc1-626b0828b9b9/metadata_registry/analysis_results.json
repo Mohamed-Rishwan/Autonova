@@ -1,0 +1,20 @@
+{
+  "job_id": "d98d7152-2a56-410b-8dc1-626b0828b9b9",
+  "languages": [],
+  "function_count": 0,
+  "class_count": 0,
+  "file_count": 0,
+  "language_counts": {},
+  "complexity": {},
+  "scan_result": {
+    "file_count": 0,
+    "languages": [],
+    "dependencies": {},
+    "entry_points": [],
+    "test_directories": [],
+    "source_directories": [],
+    "config_files": [],
+    "frameworks": [],
+    "build_systems": []
+  }
+}

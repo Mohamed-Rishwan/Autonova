@@ -1,0 +1,179 @@
+[20:09:05 UTC] [UPLOAD] 3 files received (0 skipped), ingestion queued.
+[20:09:05 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[20:09:05 UTC] [INGESTION] Copying folder files to workspace...
+[20:09:06 UTC] [INGESTION] Folder ingestion complete: 3 files copied.
+[20:09:06 UTC] [INGESTION] Workspace ready - 3 files in input_project/
+[20:09:06 UTC] [INGESTION] Languages detected: ['Python']
+[20:09:06 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[20:09:06 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[20:09:06 UTC] [ANALYSIS] Languages detected: Python
+[20:09:06 UTC] [ANALYSIS] Extracted 8 functions and 1 classes from 3 files
+[20:09:06 UTC] [ANALYSIS] Running static analysis...
+[20:09:06 UTC] [ANALYSIS] Static analysis complete - 3 files, 0 frameworks, 0 build systems
+[20:09:06 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[20:09:06 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[20:09:06 UTC] [INTENT] Phase 3 - Intent Generation started...
+[20:09:06 UTC] [INTENT] Generating intent for 8 functions across 3 files (1 LLM call per file)
+[20:09:06 UTC] [INTENT] [1/3] Processing app_routes.py (1 functions)...
+[20:09:06 UTC] [RATE] Est 2916 tokens (in~416, out~2500). Window: 0/12000
+[20:09:10 UTC] [INTENT] WARNING: LLM call failed for app_routes.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}. Using fallback intents.
+[20:09:10 UTC] [INTENT] [2/3] Processing auth_utils.py (2 functions)...
+[20:09:10 UTC] [RATE] Est 3015 tokens (in~515, out~2500). Window: 2916/12000
+[20:09:11 UTC] [INTENT] WARNING: LLM call failed for auth_utils.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}. Using fallback intents.
+[20:09:11 UTC] [INTENT] [3/3] Processing db_manager.py (5 functions)...
+[20:09:11 UTC] [RATE] Est 3150 tokens (in~650, out~2500). Window: 5931/12000
+[20:09:13 UTC] [INTENT] WARNING: LLM call failed for db_manager.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}. Using fallback intents.
+[20:09:13 UTC] [INTENT] Phase 3 complete. Generated 8 intents. Saved to intent_registry/intents.json
+[20:09:13 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[20:09:13 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[20:09:13 UTC] [BEHAVIOR] Extracting behavior for 8 functions...
+[20:09:13 UTC] [BEHAVIOR] Progress: 8/8 functions analyzed
+[20:09:13 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 8 functions. Saved to behavior_registry/behaviors.json
+[20:09:13 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[20:09:13 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[20:09:13 UTC] [COMPARE] Comparing 8 functions (intents: 8, behaviors: 8)
+[20:09:13 UTC] [COMPARE] Phase 5 complete. Compared 8 functions. Mismatches: 0 (critical: 0, high: 0). Saved to mismatch_registry/mismatches.json
+[20:09:13 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[20:09:13 UTC] [TESTGEN] Test generation started (model: qwen/qwen3-32b)...
+[20:09:13 UTC] [TESTGEN] Languages to test: ['Python']
+[20:09:13 UTC] [TESTGEN] [Python] Web framework detected: flask
+[20:09:13 UTC] [TESTGEN] Target: Python | Framework: pytest
+[20:09:13 UTC] [TESTGEN] Function-by-function mode: 8 functions to cover.
+[20:09:13 UTC] [TESTGEN] app_routes.py: 1 function(s)
+[20:09:13 UTC] [RATE] Est 3433 tokens (in~933, out~2500). Window: 9081/12000
+[20:09:13 UTC] [RATE] Budget reached: 9081/11800. Waiting 60s...
+[20:10:14 UTC] [TESTGEN] Batch error for app_routes.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[20:10:14 UTC] [TESTGEN] auth_utils.py: 2 function(s)
+[20:10:14 UTC] [RATE] Est 3525 tokens (in~1025, out~2500). Window: 3433/12000
+[20:10:16 UTC] [TESTGEN] Batch error for auth_utils.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[20:10:16 UTC] [TESTGEN] db_manager.py: 5 function(s)
+[20:10:16 UTC] [RATE] Est 3627 tokens (in~1127, out~2500). Window: 6958/12000
+[20:10:17 UTC] [TESTGEN] Batch error for db_manager.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[20:10:17 UTC] [TESTGEN] [Python] No test bodies generated -- trying whole-file fallback.
+[20:10:17 UTC] [TESTGEN] Fallback: 3 source files -> LLM (qwen/qwen3-32b)...
+[20:10:17 UTC] [RATE] Est 3515 tokens (in~1015, out~2500). Window: 10585/12000
+[20:10:17 UTC] [RATE] Budget reached: 10585/11800. Waiting 60s...
+[20:11:18 UTC] [TESTGEN] Fallback error: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[20:11:18 UTC] [TESTGEN] 0 test functions generated across 0 file(s)
+[20:11:18 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[20:11:18 UTC] [RUNNER] Test execution started...
+[20:11:19 UTC] [RUNNER] Language: Python | Framework: pytest
+[SETUP] Created conftest.py to fix sys.path for Python imports
+[SETUP] [DEPS] Generated requirements.txt with inferred package(s): Flask
+[SETUP] Python dependencies prepared via requirements.txt (1 inferred package(s))
+[20:11:19 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[20:11:19 UTC] [RUNNER] [Python] Running tests...
+[20:11:19 UTC] [RUNNER] [Python] Installing dependencies...
+[20:11:22 UTC] [RUNNER] [Python] >> no tests ran in 0.06s
+[20:11:22 UTC] [RUNNER] [Python] >> Name          Stmts   Miss  Cover   Missing
+[20:11:22 UTC] [RUNNER] [Python] >> -------------------------------------------
+[20:11:22 UTC] [RUNNER] [Python] >> conftest.py       4      1    75%   5
+[20:11:22 UTC] [RUNNER] [Python] >> -------------------------------------------
+[20:11:22 UTC] [RUNNER] [Python] >> TOTAL             4      1    75%
+[20:11:22 UTC] [RUNNER] [Python] passed=0, failed=0, cov=75.0%
+[20:11:22 UTC] [RUNNER] === Python ===
+[20:11:22 UTC] [RUNNER] Requirement already satisfied: Flask in /usr/local/lib/python3.12/site-packages (from -r requirements.txt (line 2)) (3.1.3)
+[20:11:22 UTC] [RUNNER] Requirement already satisfied: blinker>=1.9.0 in /usr/local/lib/python3.12/site-packages (from Flask->-r requirements.txt (line 2)) (1.9.0)
+[20:11:22 UTC] [RUNNER] Requirement already satisfied: click>=8.1.3 in /usr/local/lib/python3.12/site-packages (from Flask->-r requirements.txt (line 2)) (8.3.1)
+[20:11:22 UTC] [RUNNER] Requirement already satisfied: itsdangerous>=2.2.0 in /usr/local/lib/python3.12/site-packages (from Flask->-r requirements.txt (line 2)) (2.2.0)
+[20:11:22 UTC] [RUNNER] Requirement already satisfied: jinja2>=3.1.2 in /usr/local/lib/python3.12/site-packages (from Flask->-r requirements.txt (line 2)) (3.1.6)
+[20:11:22 UTC] [RUNNER] Requirement already satisfied: markupsafe>=2.1.1 in /usr/local/lib/python3.12/site-packages (from Flask->-r requirements.txt (line 2)) (3.0.3)
+[20:11:22 UTC] [RUNNER] Requirement already satisfied: werkzeug>=3.1.0 in /usr/local/lib/python3.12/site-packages (from Flask->-r requirements.txt (line 2)) (3.1.7)
+[20:11:22 UTC] [RUNNER] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[20:11:22 UTC] [RUNNER] no tests ran in 0.06s
+[20:11:22 UTC] [RUNNER] Name          Stmts   Miss  Cover   Missing
+[20:11:22 UTC] [RUNNER] -------------------------------------------
+[20:11:22 UTC] [RUNNER] conftest.py       4      1    75%   5
+[20:11:22 UTC] [RUNNER] -------------------------------------------
+[20:11:22 UTC] [RUNNER] TOTAL             4      1    75%
+[20:11:22 UTC] [RUNNER] Results: passed=0, failed=0, total=0, coverage=0.0%, pass_rate=0.0%, failure_rate=0.0%, build=OK
+[20:11:22 UTC] [RUNNER] Saved: test_report.json
+[20:11:22 UTC] [RUNNER] Saved: coverage_report.json
+[20:11:22 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=0.0% > 5.0%). Entering improvement loop.
+[20:11:22 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[20:11:22 UTC] [IMPROVE] Improvement loop started (max 10 iterations).
+[20:11:22 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[20:11:22 UTC] [IMPROVE] Languages to improve: ['Python']
+[SETUP] Python dependencies prepared via requirements.txt (1 inferred package(s))
+[20:11:22 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Python dependencies prepared via requirements.txt (1 inferred package(s))
+[20:11:24 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=75.0%
+[20:11:24 UTC] [IMPROVE] i1: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[20:11:24 UTC] [IMPROVE] No tests found/executed (streak=1/4).
+[20:11:24 UTC] [IMPROVE] No changes across all languages (streak=1/3).
+[20:11:24 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Python dependencies prepared via requirements.txt (1 inferred package(s))
+[20:11:27 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=75.0%
+[20:11:27 UTC] [IMPROVE] i2: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[20:11:27 UTC] [IMPROVE] No tests found/executed (streak=2/4).
+[20:11:27 UTC] [IMPROVE] Build error persists. Regenerating tests from scratch...
+[20:11:27 UTC] [TESTGEN] Test generation started (model: qwen/qwen3-32b)...
+[20:11:27 UTC] [TESTGEN] Languages to test: ['Python']
+[20:11:27 UTC] [TESTGEN] [Python] Web framework detected: flask
+[20:11:27 UTC] [TESTGEN] Target: Python | Framework: pytest
+[20:11:27 UTC] [TESTGEN] Function-by-function mode: 8 functions to cover.
+[20:11:27 UTC] [TESTGEN] app_routes.py: 1 function(s)
+[20:11:27 UTC] [RATE] Est 3433 tokens (in~933, out~2500). Window: 3515/12000
+[20:11:27 UTC] [TESTGEN] Batch error for app_routes.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[20:11:27 UTC] [TESTGEN] auth_utils.py: 2 function(s)
+[20:11:27 UTC] [RATE] Est 3525 tokens (in~1025, out~2500). Window: 6948/12000
+[20:11:28 UTC] [TESTGEN] Batch error for auth_utils.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[20:11:28 UTC] [TESTGEN] db_manager.py: 5 function(s)
+[20:11:28 UTC] [RATE] Est 3627 tokens (in~1127, out~2500). Window: 10473/12000
+[20:11:28 UTC] [RATE] Budget reached: 10473/11800. Waiting 60s...
+[20:12:29 UTC] [TESTGEN] Batch error for db_manager.py: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[20:12:29 UTC] [TESTGEN] [Python] No test bodies generated -- trying whole-file fallback.
+[20:12:29 UTC] [TESTGEN] Fallback: 4 source files -> LLM (qwen/qwen3-32b)...
+[20:12:29 UTC] [RATE] Est 3570 tokens (in~1070, out~2500). Window: 3627/12000
+[20:12:30 UTC] [TESTGEN] Fallback error: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[20:12:30 UTC] [TESTGEN] 0 test functions generated across 0 file(s)
+[20:12:30 UTC] [IMPROVE] Test regeneration complete. Continuing loop.
+[20:12:30 UTC] [IMPROVE] No changes across all languages (streak=2/3).
+[20:12:30 UTC] [IMPROVE] --- Iteration 3 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Python dependencies prepared via requirements.txt (1 inferred package(s))
+[20:12:33 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=75.0%
+[20:12:33 UTC] [IMPROVE] i3: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[20:12:33 UTC] [IMPROVE] No tests found/executed (streak=1/4).
+[20:12:33 UTC] [IMPROVE] No changes across all languages (streak=3/3).
+[20:12:33 UTC] [IMPROVE] No further improvements available. Stopping.
+[20:12:33 UTC] [IMPROVE] Final: coverage=0.0%, pass_rate=0.0%, improvement=0.0%
+[20:12:33 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[20:12:33 UTC] [SEC] Security analysis started (Groq LLM)...
+[20:12:33 UTC] [SEC] Scanning 4 files (Python)...
+[20:12:33 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[20:12:33 UTC] [SEC] Batch 1/1: 4 file(s)...
+[20:12:33 UTC] [RATE] Est 3655 tokens (in~1155, out~2500). Window: 7197/12000
+[20:12:35 UTC] [SEC] Batch 1 Groq error: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+[20:12:35 UTC] [SEC] Overall risk: UNKNOWN
+[20:12:35 UTC] [SEC] Issues found: 0
+[20:12:35 UTC] [SEC] Security scan could not be completed (API rate limit or error). Results unavailable.
+[20:12:35 UTC] [SEC] Report saved: security_report.json
+[20:12:35 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[20:12:35 UTC] [DEPLOY] Deployment readiness evaluation started...
+[20:12:35 UTC] [DEPLOY] Score: 32.5% -- NOT_READY
+[20:12:35 UTC] [DEPLOY]   [FAIL] Code Coverage (15%): 0/100 -- Code coverage: 0.0%. Coverage not measured or no tests found.
+[20:12:35 UTC] [DEPLOY]   [FAIL] Security Issues (20%): 0/100 -- Security scan failed (API rate limit or error). Manual review required before deployment.
+[20:12:35 UTC] [DEPLOY]   [PASS] Dependency Health (10%): 100/100 -- 1 dependencies declared across 1 language(s).
+[20:12:35 UTC] [DEPLOY]   [PASS] Code Quality / Build (20%): 100/100 -- Build completed successfully.
+[20:12:35 UTC] [DEPLOY]   [FAIL] Documentation Completeness (10%): 0/100 -- No README or documentation directory found.
+[20:12:35 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- No tests were executed.
+[20:12:35 UTC] [DEPLOY]   [PASS] Configuration Files (5%): 50/100 -- No explicit config files detected.
+[20:12:35 UTC] [DEPLOY] Project is not deployment-ready (score 32.5%). Critical gaps: Code Coverage, Security Issues, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; resolve critical/high security findings; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.
+[20:12:35 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[20:12:35 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[20:12:35 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[20:12:35 UTC] [DOCS] 3/8 functions need documentation.
+[20:12:35 UTC] [RATE] Est 2836 tokens (in~336, out~2500). Window: 10852/12000
+[20:12:35 UTC] [RATE] Budget reached: 10852/11800. Waiting 60s...
+[20:13:36 UTC] [DOCS] Batch error (Python): Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}. Continuing...
+[20:13:36 UTC] [RATE] Est 1136 tokens (in~136, out~1000). Window: 2836/12000
+[20:13:37 UTC] [DOCS] Module doc error: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}. Continuing...
+[20:13:37 UTC] [RATE] Est 591 tokens (in~91, out~500). Window: 3972/12000
+[20:13:39 UTC] [DOCS] Project summary error: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}. Continuing...
+[20:13:39 UTC] [DOCS] Test documentation generated (0 test files documented).
+[20:13:39 UTC] [DOCS] Iteration summary generated (3 iterations).
+[20:13:39 UTC] [DOCS] Documentation generation complete. 0 functions, 0 modules documented.
+[20:13:39 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[20:13:39 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 40.0%
+[20:13:39 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[20:13:39 UTC] [REPORT] Final report generation started...

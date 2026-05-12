@@ -1,0 +1,50 @@
+{
+  "job_id": "1dd486d3-600c-484a-9994-6dc540431bcb",
+  "generated_at": "2026-04-01T18:04:45.136287+00:00",
+  "overall_risk": "low",
+  "summary": "The codebase has some minor security issues, including missing input validation, hardcoded secrets, and insecure session token generation. However, the overall risk is low, and addressing these issues can help improve the security posture of the application.",
+  "scanned_files": 5,
+  "issue_count": 4,
+  "issues": [
+    {
+      "severity": "low",
+      "category": "other",
+      "title": "Missing Input Validation",
+      "explanation": "The calculate_average function does not validate if the input list 'numbers' contains non-numeric values that are not int or float. Although it checks for type, it does not account for potential edge cases like complex numbers or other numeric types.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Add additional validation to ensure only int and float types are accepted in the 'numbers' list."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Potential for Unvalidated Input",
+      "explanation": "The db_manager.py file does not validate user input for the username in the get_user_status, deactivate_user, and is_admin functions. This could potentially lead to issues if the input is not sanitized properly.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Add input validation to ensure usernames are properly sanitized and validated before being used in database operations."
+    },
+    {
+      "severity": "low",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded Admin Username",
+      "explanation": "The db_manager.py file has a hardcoded admin username. This could be a security risk if the code is used in a production environment.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Replace the hardcoded admin username with a configurable or environment variable-based approach."
+    },
+    {
+      "severity": "low",
+      "category": "other",
+      "title": "Insecure Session Token Generation",
+      "explanation": "The create_session_token function in auth_utils.py generates a session token based on the user ID and timestamp. This could potentially be insecure if an attacker is able to guess or brute-force the token.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Consider using a more secure approach to generating session tokens, such as using a cryptographically secure pseudo-random number generator."
+    }
+  ]
+}

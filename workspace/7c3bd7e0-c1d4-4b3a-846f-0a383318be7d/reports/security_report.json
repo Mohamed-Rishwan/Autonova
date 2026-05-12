@@ -1,0 +1,37 @@
+{
+  "job_id": "7c3bd7e0-c1d4-4b3a-846f-0a383318be7d",
+  "generated_at": "2026-04-08T21:19:38.086121+00:00",
+  "overall_risk": "critical",
+  "summary": "Detected 2 security issue(s). Fixed 0, 2 remaining.",
+  "scanned_files": 10,
+  "issue_count": 2,
+  "fixed_count": 0,
+  "unfixed_count": 2,
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "injection",
+      "title": "Command injection via unsanitized socket input in Java server",
+      "explanation": "The Java server reads raw data from a network socket and concatenates it directly into command strings passed to Runtime.exec (e.g., \"python sentiment.py \" + input). An attacker controlling the socket input can inject additional commands or arguments, leading to arbitrary code execution on the host.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Validate and sanitize the received input to allow only expected characters (e.g., alphanumeric, limited length). Prefer using the exec(String[]) overload to pass command and arguments as separate array elements, avoiding shell parsing. Alternatively, implement a whitelist of allowed commands or use a safer inter-process communication method instead of spawning a shell.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    },
+    {
+      "severity": "medium",
+      "category": "injection",
+      "title": "DOM-based XSS via innerHTML in script.js",
+      "explanation": "submitFeedback inserts user-provided \"name\" and \"feedback\" values directly into innerHTML without escaping. An attacker can supply a payload like \"<img src=x onerror=alert(1)>\" which will be rendered and executed in the browser, leading to cross\u2011site scripting.",
+      "affected_files": [
+        "script.js"
+      ],
+      "fix_explanation": "Escape or encode user input before inserting into the DOM. Use textContent or a safe templating library instead of innerHTML, or explicitly sanitize the strings (e.g., DOMPurify) to strip malicious markup.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    }
+  ]
+}

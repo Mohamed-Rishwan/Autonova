@@ -1,0 +1,254 @@
+{
+  "job_id": "3632a4b7-5efc-43c8-8192-116b71dab0d8",
+  "behaviors": {
+    "app_routes.c::main": {
+      "function_id": "app_routes.c::main",
+      "operators": [
+        "%",
+        "/",
+        "-",
+        "==",
+        "&",
+        "!="
+      ],
+      "return_statements": [
+        "return 1;",
+        "return 0;"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "main",
+        "printf",
+        "scanf",
+        "atof"
+      ],
+      "variables_used": [
+        "number"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return 1;; return 0;. Control flow: if. Operators: %, /, -, ==, &, !=. Calls: main, printf, scanf, atof"
+    },
+    "auth_utils.c::main": {
+      "function_id": "auth_utils.c::main",
+      "operators": [
+        "/",
+        "*",
+        "&",
+        "==",
+        "%"
+      ],
+      "return_statements": [
+        "return 1;",
+        "return 0;"
+      ],
+      "control_flow": [
+        "try",
+        "for",
+        "if"
+      ],
+      "dependency_calls": [
+        "main",
+        "strtod",
+        "printf",
+        "it",
+        "SHA256",
+        "strlen"
+      ],
+      "variables_used": [
+        "val"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return 1;; return 0;. Control flow: try, for, if. Operators: /, *, &, ==, %. Calls: main, strtod, printf, it, SHA256"
+    },
+    "db_manager.c::init_db": {
+      "function_id": "db_manager.c::init_db",
+      "operators": [
+        "*",
+        "-",
+        ">",
+        "!"
+      ],
+      "return_statements": [
+        "return db;",
+        "return \"Connection Success\";"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "init_db",
+        "malloc",
+        "sizeof",
+        "open_connection",
+        "get_user_status",
+        "printf",
+        "exit"
+      ],
+      "variables_used": [
+        "db",
+        "connection_open"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return db;; return \"Connection Success\";. Control flow: if. Operators: *, -, >, !. Calls: init_db, malloc, sizeof, open_connection, get_user_status"
+    },
+    "db_manager.c::open_connection": {
+      "function_id": "db_manager.c::open_connection",
+      "operators": [
+        "*",
+        "-",
+        ">",
+        "!",
+        "<",
+        "+",
+        "==",
+        "/",
+        "%"
+      ],
+      "return_statements": [
+        "return \"Connection Success\";",
+        "return db->status[i];"
+      ],
+      "control_flow": [
+        "for",
+        "if"
+      ],
+      "dependency_calls": [
+        "open_connection",
+        "get_user_status",
+        "printf",
+        "exit",
+        "strcmp"
+      ],
+      "variables_used": [
+        "connection_open",
+        "i"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return \"Connection Success\";; return db->status[i];. Control flow: for, if. Operators: *, -, >, !, <, +, ==, /, %. Calls: open_connection, get_user_status, printf, exit, strcmp"
+    },
+    "db_manager.c::get_user_status": {
+      "function_id": "db_manager.c::get_user_status",
+      "operators": [
+        "*",
+        "!",
+        "-",
+        ">",
+        "<",
+        "+",
+        "==",
+        "/",
+        "%"
+      ],
+      "return_statements": [
+        "return db->status[i];"
+      ],
+      "control_flow": [
+        "for",
+        "if"
+      ],
+      "dependency_calls": [
+        "get_user_status",
+        "printf",
+        "exit",
+        "strcmp",
+        "deactivate_user"
+      ],
+      "variables_used": [
+        "i"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return db->status[i];. Control flow: for, if. Operators: *, !, -, >, <, +, ==, /, %. Calls: get_user_status, printf, exit, strcmp, deactivate_user"
+    },
+    "db_manager.c::deactivate_user": {
+      "function_id": "db_manager.c::deactivate_user",
+      "operators": [
+        "*",
+        "<",
+        "+",
+        "-",
+        ">",
+        "==",
+        "/",
+        "%"
+      ],
+      "return_statements": [],
+      "control_flow": [
+        "for",
+        "if"
+      ],
+      "dependency_calls": [
+        "deactivate_user",
+        "strcmp",
+        "printf",
+        "exit",
+        "close_connection",
+        "main",
+        "init_db",
+        "open_connection"
+      ],
+      "variables_used": [
+        "i",
+        "connection_open",
+        "db"
+      ],
+      "raises": [],
+      "actual_summary": "Control flow: for, if. Operators: *, <, +, -, >, ==, /, %. Calls: deactivate_user, strcmp, printf, exit, close_connection"
+    },
+    "db_manager.c::close_connection": {
+      "function_id": "db_manager.c::close_connection",
+      "operators": [
+        "*",
+        "-",
+        ">",
+        "%",
+        "/"
+      ],
+      "return_statements": [
+        "return 0;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "close_connection",
+        "main",
+        "init_db",
+        "printf",
+        "open_connection",
+        "get_user_status",
+        "free"
+      ],
+      "variables_used": [
+        "connection_open",
+        "db"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return 0;. Operators: *, -, >, %, /. Calls: close_connection, main, init_db, printf, open_connection"
+    },
+    "db_manager.c::main": {
+      "function_id": "db_manager.c::main",
+      "operators": [
+        "*",
+        "%",
+        "/"
+      ],
+      "return_statements": [
+        "return 0;"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "main",
+        "init_db",
+        "printf",
+        "open_connection",
+        "get_user_status",
+        "free"
+      ],
+      "variables_used": [
+        "db"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return 0;. Operators: *, %, /. Calls: main, init_db, printf, open_connection, get_user_status"
+    }
+  }
+}

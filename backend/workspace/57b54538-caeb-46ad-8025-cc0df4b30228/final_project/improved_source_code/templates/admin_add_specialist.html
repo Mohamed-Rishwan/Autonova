@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Add Specialist{% endblock %}
+{% block content %}
+<h2>Add Specialist</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.name.label }} {{ form.name(class="form-control") }}</div>
+    {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

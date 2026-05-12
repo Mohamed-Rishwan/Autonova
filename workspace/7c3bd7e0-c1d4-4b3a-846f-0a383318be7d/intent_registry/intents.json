@@ -1,0 +1,98 @@
+{
+  "job_id": "7c3bd7e0-c1d4-4b3a-846f-0a383318be7d",
+  "intents": {
+    "process.c::main": {
+      "function_id": "process.c::main",
+      "purpose": "Read user input from standard input and print it back to standard output",
+      "inputs": "String input from standard input (up to 49 characters recommended due to buffer size)",
+      "outputs": "The input string printed to standard output followed by a newline",
+      "edge_cases": [
+        "Input exceeding 50 characters (buffer overflow)",
+        "Empty input",
+        "Input containing special characters (e.g., \\n, \\t)",
+        "Input with format string vulnerabilities (e.g., %s, %x)"
+      ],
+      "side_effects": [
+        "Reads from standard input",
+        "Writes to standard output"
+      ],
+      "failure_conditions": [
+        "Buffer overflow when input exceeds 50 characters",
+        "Format string vulnerability exploitation",
+        "NULL pointer dereference if input is somehow NULL"
+      ],
+      "test_focus": [
+        "Buffer overflow scenarios",
+        "Format string injection attempts",
+        "Input validation handling",
+        "Boundary condition testing (empty input, max length input)",
+        "Special character handling"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "script.js::submitFeedback": {
+      "function_id": "script.js::submitFeedback",
+      "purpose": "Collect user feedback from form inputs and send it to a server via HTTP POST while displaying the submitted content on the page",
+      "inputs": "HTML elements with IDs 'name' and 'feedback' containing user input strings",
+      "outputs": "Modifies DOM element with ID 'output' to display submitted content, sends HTTP POST request to http://localhost:8080 with JSON payload",
+      "edge_cases": [
+        "Missing DOM elements (name/feedback/output fields not present)",
+        "Empty input values",
+        "Server not running at http://localhost:8080",
+        "Browser blocking CORS request",
+        "Invalid JSON serialization"
+      ],
+      "side_effects": [
+        "DOM manipulation (updates output element)",
+        "Network request (HTTP POST to external endpoint)"
+      ],
+      "failure_conditions": [
+        "getElementById returns null for any required element",
+        "Fetch request fails (network error, server error)",
+        "JSON.stringify throws exception",
+        "Browser security restrictions (CORS, mixed content)"
+      ],
+      "test_focus": [
+        "DOM element existence validation",
+        "Empty/invalid input handling",
+        "Network request verification",
+        "Error handling for failed fetch",
+        "Cross-browser compatibility",
+        "CORS configuration testing"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "server.java::server.main": {
+      "function_id": "server.java::server.main",
+      "purpose": "Start a TCP server that listens on port 8080, accepts client connections, reads incoming text, appends it to a file, and executes a Python sentiment analysis script.",
+      "inputs": "Command-line arguments (unused in current code), client socket connection, text input from client connection, and system environment for Python execution.",
+      "outputs": "Writes received text to 'data.txt' file and executes external Python process (output depends on Python script).",
+      "edge_cases": [
+        "No client connects (server will hang on accept())",
+        "Client sends empty/null input",
+        "File system permissions prevent writing to 'data.txt'",
+        "Python interpreter or 'sentiment' script not available in PATH",
+        "Port 8080 already in use"
+      ],
+      "side_effects": [
+        "File I/O operations (appends to 'data.txt')",
+        "Network socket operations (listens/accepts connections)",
+        "External process execution (Python script)"
+      ],
+      "failure_conditions": [
+        "ServerSocket fails to bind to port 8080",
+        "FileWriter throws IOException during file operations",
+        "Runtime.exec() fails to launch Python process",
+        "Incomplete Python command (code snippet cuts off at 'python sentiment')"
+      ],
+      "test_focus": [
+        "Connection handling (single client case)",
+        "File append behavior with concurrent writes",
+        "Error handling for malformed input",
+        "Python script execution validation",
+        "Resource cleanup (socket/file closing)"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

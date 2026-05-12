@@ -1,0 +1,3 @@
+A zero-dependency Python library that exposes a single, self-contained module for fast text manipulation and data transformation.  
+The package is pure-Python, installs with `pip install .` and ships no sub-packages—import the top-level module and call its public functions directly.  
+No build step or configuration is required; clone the repo, activate a virtual environment, and run the unit tests with `python -m unittest discover`.

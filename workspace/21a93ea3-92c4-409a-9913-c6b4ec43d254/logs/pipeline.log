@@ -1,0 +1,493 @@
+[20:00:06 UTC] [UPLOAD] 8 files received (0 skipped), ingestion queued.
+[20:00:06 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[20:00:06 UTC] [INGESTION] Copying folder files to workspace...
+[20:00:06 UTC] [INGESTION] Folder ingestion complete: 8 files copied.
+[20:00:06 UTC] [INGESTION] Workspace ready - 8 files in input_project/
+[20:00:06 UTC] [INGESTION] Languages detected: ['C', 'Java', 'JavaScript', 'Python']
+[20:00:06 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[20:00:06 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[20:00:06 UTC] [ANALYSIS] Languages detected: Python, Java, C, JavaScript
+[20:00:06 UTC] [ANALYSIS] Extracted 3 functions and 1 classes from 3 files
+[20:00:06 UTC] [ANALYSIS] Running static analysis...
+[20:00:06 UTC] [ANALYSIS] Static analysis complete - 8 files, 0 frameworks, 0 build systems
+[20:00:06 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[20:00:06 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[20:00:06 UTC] [INTENT] Phase 3 - Intent Generation started...
+[20:00:06 UTC] [INTENT] Generating intent for 3 functions across 3 files (1 LLM call per file)
+[20:00:06 UTC] [INTENT] [1/3] Processing process.c (1 functions)...
+[20:00:06 UTC] [RATE] Est 2801 tokens (in~301, out~2500). Window: 0/12000
+[20:00:12 UTC] [RATE] Actual tokens: 500. Window: 500/12000
+[20:00:12 UTC] [INTENT] [1/3] Got 1 intents from process.c (500 tokens)
+[20:00:12 UTC] [INTENT] [2/3] Processing script.js (1 functions)...
+[20:00:12 UTC] [RATE] Est 2880 tokens (in~380, out~2500). Window: 500/12000
+[20:00:14 UTC] [RATE] Actual tokens: 607. Window: 1107/12000
+[20:00:14 UTC] [INTENT] [2/3] Got 1 intents from script.js (607 tokens)
+[20:00:14 UTC] [INTENT] [3/3] Processing server.java (1 functions)...
+[20:00:14 UTC] [RATE] Est 2914 tokens (in~414, out~2500). Window: 1107/12000
+[20:00:16 UTC] [RATE] Actual tokens: 670. Window: 1777/12000
+[20:00:16 UTC] [INTENT] [3/3] Got 1 intents from server.java (670 tokens)
+[20:00:16 UTC] [INTENT] Phase 3 complete. Generated 3 intents. Saved to intent_registry/intents.json
+[20:00:16 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[20:00:16 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[20:00:16 UTC] [BEHAVIOR] Extracting behavior for 3 functions...
+[20:00:16 UTC] [BEHAVIOR] Progress: 3/3 functions analyzed
+[20:00:16 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 3 functions. Saved to behavior_registry/behaviors.json
+[20:00:16 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[20:00:16 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[20:00:16 UTC] [COMPARE] Comparing 3 functions (intents: 3, behaviors: 3)
+[20:00:16 UTC] [COMPARE] Phase 5 complete. Compared 3 functions. Mismatches: 3 (critical: 0, high: 3). Saved to mismatch_registry/mismatches.json
+[20:00:16 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[20:00:16 UTC] [TESTGEN] Test generation started (model: llama-3.3-70b-versatile)...
+[20:00:16 UTC] [TESTGEN] Languages to test: ['Python', 'Java', 'C', 'JavaScript']
+[20:00:16 UTC] [TESTGEN] Target: Python | Framework: pytest
+[20:00:16 UTC] [TESTGEN] No testable Python functions found. Skipping.
+[20:00:16 UTC] [TESTGEN] Target: Java | Framework: junit
+[20:00:16 UTC] [TESTGEN] Function-by-function mode: 1 functions to cover.
+[20:00:16 UTC] [TESTGEN] server.java: 1 function(s)
+[20:00:16 UTC] [RATE] Est 3086 tokens (in~586, out~2500). Window: 1777/12000
+[20:00:18 UTC] [RATE] Actual tokens: 893. Window: 2670/12000
+[20:00:18 UTC] [TESTGEN] server.java batch (1 fns): 893 tokens
+[20:00:18 UTC] [TESTGEN] Generated: src/test/java/GeneratedTest.java (69 lines, 6 test functions, 1 source functions covered)
+[20:00:18 UTC] [TESTGEN] Test mapping saved: test_mapping.json (1 entries)
+[20:00:18 UTC] [TESTGEN] [Java] 1 functions with intent mismatches included.
+[20:00:18 UTC] [TESTGEN] Target: C | Framework: gcc_harness
+[20:00:18 UTC] [TESTGEN] Function-by-function mode: 1 functions to cover.
+[20:00:18 UTC] [TESTGEN] process.c: 1 function(s)
+[20:00:18 UTC] [RATE] Est 2975 tokens (in~475, out~2500). Window: 2670/12000
+[20:00:20 UTC] [RATE] Actual tokens: 645. Window: 3315/12000
+[20:00:20 UTC] [TESTGEN] process.c batch (1 fns): 645 tokens
+[20:00:20 UTC] [TESTGEN] Generated: test_generated.c (91 lines, 7 test functions, 1 source functions covered)
+[20:00:20 UTC] [TESTGEN] Test mapping saved: test_mapping.json (1 entries)
+[20:00:20 UTC] [TESTGEN] [C] 1 functions with intent mismatches included.
+[20:00:20 UTC] [TESTGEN] Target: JavaScript | Framework: jest
+[20:00:20 UTC] [TESTGEN] Function-by-function mode: 1 functions to cover.
+[20:00:20 UTC] [TESTGEN] script.js: 1 function(s)
+[20:00:20 UTC] [RATE] Est 3097 tokens (in~597, out~2500). Window: 3315/12000
+[20:00:23 UTC] [RATE] Actual tokens: 1300. Window: 4615/12000
+[20:00:23 UTC] [TESTGEN] script.js batch (1 fns): 1300 tokens
+[20:00:23 UTC] [TESTGEN] Generated: generated.test.js (88 lines, 5 test functions, 1 source functions covered)
+[20:00:23 UTC] [TESTGEN] Test mapping saved: test_mapping.json (1 entries)
+[20:00:23 UTC] [TESTGEN] [JavaScript] 1 functions with intent mismatches included.
+[20:00:23 UTC] [TESTGEN] 18 test functions generated across 3 file(s)
+[20:00:23 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[20:00:23 UTC] [RUNNER] Test execution started...
+[20:00:24 UTC] [RUNNER] No tool profile. Using defaults.
+[20:00:24 UTC] [RUNNER] Language: Python | Framework: pytest
+[20:00:24 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[20:00:24 UTC] [RUNNER] [Python] Running tests...
+[20:00:27 UTC] [RUNNER] [Python] >> no tests ran in 0.23s
+[20:00:27 UTC] [RUNNER] [Python] >> /usr/local/lib/python3.12/site-packages/coverage/control.py:958: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.13.4/messages.html#warning-no-data-collected
+[20:00:27 UTC] [RUNNER] [Python] >>   self._warn("No data was collected.", slug="no-data-collected")
+[20:00:27 UTC] [RUNNER] [Python] passed=0, failed=0, cov=0.0%
+[SETUP] Auto-generated pom.xml with JaCoCo plugin for Java project
+[SETUP] Copied server.java -> src/main/java/
+[20:00:27 UTC] [RUNNER] [Java] Image: autonova-java-runner
+[20:00:27 UTC] [RUNNER] [Java] Running tests...
+[20:01:01 UTC] [RUNNER] [Java] >> [[1;31mERROR[m]   location: class GeneratedTest
+[20:01:01 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] -> [1m[Help 1][m
+[20:01:01 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] 
+[20:01:01 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] To see the full stack trace of the errors, re-run Maven with the [1m-e[m switch.
+[20:01:01 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] Re-run Maven using the [1m-X[m switch to enable full debug logging.
+[20:01:01 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] 
+[20:01:01 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] For more information about the errors and possible solutions, please read the following articles:
+[20:01:01 UTC] [RUNNER] [Java] >> [[1;31mERROR[m] [1m[Help 1][m http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[20:01:01 UTC] [RUNNER] [Java] passed=0, failed=0, cov=0.0%
+[20:01:01 UTC] [RUNNER] [C] Image: autonova-c-runner
+[20:01:01 UTC] [RUNNER] [C] Running tests...
+[20:01:02 UTC] [RUNNER] [C] >>       |     fgets
+[20:01:02 UTC] [RUNNER] [C] >> test_generated.c: In function 'test_main_normal_input':
+[20:01:02 UTC] [RUNNER] [C] >> test_generated.c:21:11: error: implicit declaration of function 'main' [-Wimplicit-function-declaration]
+[20:01:02 UTC] [RUNNER] [C] >>    21 |     CHECK(main() == 0);
+[20:01:02 UTC] [RUNNER] [C] >>       |           ^~~~
+[20:01:02 UTC] [RUNNER] [C] >> test_generated.c:15:16: note: in definition of macro 'CHECK'
+[20:01:02 UTC] [RUNNER] [C] >>    15 |     do { if (!(expr)) { printf("  FAIL: %s (line %d)\n", #expr, __LINE__); _chk_fail++; } } while(0)
+[20:01:02 UTC] [RUNNER] [C] >>       |                ^~~~
+[20:01:02 UTC] [RUNNER] [C] passed=0, failed=0, cov=0.0%
+[SETUP] Auto-generated package.json with Jest
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:01:02 UTC] [RUNNER] [JavaScript] Image: autonova-node-runner
+[20:01:02 UTC] [RUNNER] [JavaScript] Running tests...
+[20:02:42 UTC] [RUNNER] [JavaScript] >>  script.js |       0 |      100 |       0 |       0 | 2-8               
+[20:02:42 UTC] [RUNNER] [JavaScript] >> -----------|---------|----------|---------|---------|-------------------
+[20:02:42 UTC] [RUNNER] [JavaScript] >> Test Suites: 1 failed, 1 total
+[20:02:42 UTC] [RUNNER] [JavaScript] >> Tests:       5 failed, 5 total
+[20:02:42 UTC] [RUNNER] [JavaScript] >> Snapshots:   0 total
+[20:02:42 UTC] [RUNNER] [JavaScript] >> Time:        14.823 s
+[20:02:42 UTC] [RUNNER] [JavaScript] >> Ran all test suites.
+[20:02:42 UTC] [RUNNER] [JavaScript] >> Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[20:02:42 UTC] [RUNNER] [JavaScript] passed=0, failed=5, cov=0.0%
+[20:02:42 UTC] [RUNNER]       46 |             if (id === 'name') return { value: name };
+[20:02:42 UTC] [RUNNER]       47 |             if (id === 'feedback') return { value: feedback };
+[20:02:42 UTC] [RUNNER]       48 |             return { innerHTML: '' };
+[20:02:42 UTC] [RUNNER]       at Object.document (generated.test.js:45:9)
+[20:02:42 UTC] [RUNNER]   ● submitFeedback › handles invalid user input
+[20:02:42 UTC] [RUNNER]     The error below may be caused by using the wrong test environment, see https://jestjs.io/docs/configuration#testenvironment-string.
+[20:02:42 UTC] [RUNNER]     Consider using the "jsdom" test environment.
+[20:02:42 UTC] [RUNNER]     ReferenceError: document is not defined
+[20:02:42 UTC] [RUNNER]       61 |         const name = '';
+[20:02:42 UTC] [RUNNER]       62 |         const feedback = '';
+[20:02:42 UTC] [RUNNER]     > 63 |         document.getElementById = jest.fn((id) => {
+[20:02:42 UTC] [RUNNER]          |         ^
+[20:02:42 UTC] [RUNNER]       64 |             if (id === 'name') return { value: name };
+[20:02:42 UTC] [RUNNER]       65 |             if (id === 'feedback') return { value: feedback };
+[20:02:42 UTC] [RUNNER]       66 |             return { innerHTML: '' };
+[20:02:42 UTC] [RUNNER]       at Object.document (generated.test.js:63:9)
+[20:02:42 UTC] [RUNNER]   ● submitFeedback › displays feedback on success
+[20:02:42 UTC] [RUNNER]     The error below may be caused by using the wrong test environment, see https://jestjs.io/docs/configuration#testenvironment-string.
+[20:02:42 UTC] [RUNNER]     Consider using the "jsdom" test environment.
+[20:02:42 UTC] [RUNNER]     ReferenceError: document is not defined
+[20:02:42 UTC] [RUNNER]       75 |         const feedback = 'Great service!';
+[20:02:42 UTC] [RUNNER]       76 |         const output = { innerHTML: '' };
+[20:02:42 UTC] [RUNNER]     > 77 |         document.getElementById = jest.fn((id) => {
+[20:02:42 UTC] [RUNNER]          |         ^
+[20:02:42 UTC] [RUNNER]       78 |             if (id === 'name') return { value: name };
+[20:02:42 UTC] [RUNNER]       79 |             if (id === 'feedback') return { value: feedback };
+[20:02:42 UTC] [RUNNER]       80 |             if (id === 'output') return output;
+[20:02:42 UTC] [RUNNER]       at Object.document (generated.test.js:77:9)
+[20:02:42 UTC] [RUNNER] -----------|---------|----------|---------|---------|-------------------
+[20:02:42 UTC] [RUNNER] File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+[20:02:42 UTC] [RUNNER] -----------|---------|----------|---------|---------|-------------------
+[20:02:42 UTC] [RUNNER] All files  |       0 |      100 |       0 |       0 |                   
+[20:02:42 UTC] [RUNNER]  script.js |       0 |      100 |       0 |       0 | 2-8               
+[20:02:42 UTC] [RUNNER] -----------|---------|----------|---------|---------|-------------------
+[20:02:42 UTC] [RUNNER] Test Suites: 1 failed, 1 total
+[20:02:42 UTC] [RUNNER] Tests:       5 failed, 5 total
+[20:02:42 UTC] [RUNNER] Snapshots:   0 total
+[20:02:42 UTC] [RUNNER] Time:        14.823 s
+[20:02:42 UTC] [RUNNER] Ran all test suites.
+[20:02:42 UTC] [RUNNER] Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[20:02:42 UTC] [RUNNER] Results: passed=0, failed=5, total=5, coverage=0.0%, pass_rate=0.0%, failure_rate=100.0%, build=FAIL
+[20:02:42 UTC] [RUNNER] Saved: test_report.json
+[20:02:42 UTC] [RUNNER] Saved: coverage_report.json
+[20:02:42 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=100.0% > 5.0%). Entering improvement loop.
+[20:02:42 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[20:02:42 UTC] [IMPROVE] Improvement loop started (max 10 iterations).
+[20:02:42 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[20:02:42 UTC] [IMPROVE] Languages to improve: ['Python', 'Java', 'C', 'JavaScript']
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:02:43 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:02:45 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[20:03:19 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[20:03:20 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[20:03:59 UTC] [IMPROVE] [JavaScript] passed=0, failed=5, cov=0.0%
+[20:03:59 UTC] [IMPROVE] i1: passed=0, failed=5, cov=0.0%, pass_rate=0.0%, fail=100.0%
+[20:03:59 UTC] [IMPROVE] Fixing Python (failed=0, cov=0.0%)...
+[20:03:59 UTC] [REFACTOR] Context: 1 source file(s), 0 test file(s), failure_type=no_tests
+[20:03:59 UTC] [RATE] Est 2935 tokens (in~435, out~2500). Window: 0/12000
+[20:04:01 UTC] [RATE] Actual tokens: 670. Window: 670/12000
+[20:04:01 UTC] [REFACTOR] Gemini response (670 tokens, model=llama-3.3-70b-versatile)
+[20:04:01 UTC] [REFACTOR] Parsed 2 file change(s): test_sentiment.py, sentiment.py
+[20:04:01 UTC] [IMPROVE] [Python] Applied 2 file change(s): test_sentiment.py, sentiment.py
+[20:04:01 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[20:04:01 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=build_error
+[20:04:01 UTC] [RATE] Est 5471 tokens (in~2971, out~2500). Window: 670/12000
+[20:04:04 UTC] [RATE] Actual tokens: 4209. Window: 4879/12000
+[20:04:04 UTC] [REFACTOR] Gemini response (4209 tokens, model=llama-3.3-70b-versatile)
+[20:04:04 UTC] [REFACTOR] Parsed 3 file change(s): src/test/java/GeneratedTest.java, server.java, src/main/java/server.java
+[20:04:04 UTC] [IMPROVE] [Java] Applied 3 file change(s): src/test/java/GeneratedTest.java, server.java, src/main/java/server.java
+[20:04:04 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[20:04:04 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[20:04:04 UTC] [RATE] Est 3946 tokens (in~1446, out~2500). Window: 4879/12000
+[20:04:08 UTC] [RATE] Actual tokens: 2607. Window: 7486/12000
+[20:04:08 UTC] [REFACTOR] Gemini response (2607 tokens, model=llama-3.3-70b-versatile)
+[20:04:08 UTC] [REFACTOR] Parsed 2 file change(s): process.c, test_generated.c
+[20:04:08 UTC] [IMPROVE] [C] Applied 2 file change(s): process.c, test_generated.c
+[20:04:08 UTC] [IMPROVE] Fixing JavaScript (failed=5, cov=0.0%)...
+[20:04:08 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[20:04:08 UTC] [RATE] Est 4656 tokens (in~2156, out~2500). Window: 7486/12000
+[20:04:08 UTC] [RATE] Budget reached: 7486/11800. Waiting 60s...
+[20:05:11 UTC] [RATE] Actual tokens: 2851. Window: 2851/12000
+[20:05:11 UTC] [REFACTOR] Gemini response (2851 tokens, model=llama-3.3-70b-versatile)
+[20:05:11 UTC] [REFACTOR] Parsed 2 file change(s): script.js, generated.test.js
+[20:05:11 UTC] [IMPROVE] [JavaScript] Applied 2 file change(s): script.js, generated.test.js
+[20:05:11 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:05:14 UTC] [IMPROVE] [Python] passed=0, failed=0, cov=0.0%
+[20:10:14 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[20:10:16 UTC] [IMPROVE] [C] passed=5, failed=2, cov=77.1%
+[20:11:34 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[20:11:34 UTC] [IMPROVE] i2: passed=5, failed=2, cov=77.1%, pass_rate=71.4%, fail=28.6%
+[20:11:34 UTC] [IMPROVE] Fixing Python (failed=0, cov=0.0%)...
+[20:11:34 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=import_error
+[20:11:34 UTC] [RATE] Est 3354 tokens (in~854, out~2500). Window: 0/12000
+[20:11:37 UTC] [RATE] Actual tokens: 1025. Window: 1025/12000
+[20:11:37 UTC] [REFACTOR] Gemini response (1025 tokens, model=llama-3.3-70b-versatile)
+[20:11:37 UTC] [REFACTOR] Parsed 2 file change(s): sentiment.py, test_sentiment.py
+[20:11:37 UTC] [IMPROVE] [Python] Applied 2 file change(s): sentiment.py, test_sentiment.py
+[20:11:37 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[20:11:37 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[20:11:37 UTC] [RATE] Est 3815 tokens (in~1315, out~2500). Window: 1025/12000
+[20:11:40 UTC] [RATE] Actual tokens: 1938. Window: 2963/12000
+[20:11:40 UTC] [REFACTOR] Gemini response (1938 tokens, model=llama-3.3-70b-versatile)
+[20:11:40 UTC] [REFACTOR] Parsed 3 file change(s): server.java, src/main/java/server.java, src/test/java/GeneratedTest.java
+[20:11:40 UTC] [IMPROVE] [Java] Applied 3 file change(s): server.java, src/main/java/server.java, src/test/java/GeneratedTest.java
+[20:11:40 UTC] [IMPROVE] Fixing C (failed=2, cov=77.1%)...
+[20:11:40 UTC] [IMPROVE] Failing functions identified: main
+[20:11:40 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=assertion_error
+[20:11:40 UTC] [RATE] Est 4218 tokens (in~1718, out~2500). Window: 2963/12000
+[20:11:42 UTC] [RATE] Actual tokens: 1889. Window: 4852/12000
+[20:11:42 UTC] [REFACTOR] Gemini response (1889 tokens, model=llama-3.3-70b-versatile)
+[20:11:42 UTC] [REFACTOR] Parsed 1 file change(s): process.c
+[20:11:42 UTC] [IMPROVE] [C] Applied 1 file change(s): process.c
+[20:11:42 UTC] [IMPROVE] Fixing JavaScript (failed=0, cov=0.0%)...
+[20:11:42 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=unknown
+[20:11:42 UTC] [RATE] Est 4153 tokens (in~1653, out~2500). Window: 4852/12000
+[20:12:00 UTC] [RATE] Actual tokens: 2475. Window: 7327/12000
+[20:12:00 UTC] [REFACTOR] Gemini response (2475 tokens, model=llama-3.3-70b-versatile)
+[20:12:00 UTC] [REFACTOR] Parsed 3 file change(s): generated.test.js, script.js, package.json
+[20:12:00 UTC] [IMPROVE] [JavaScript] Applied 3 file change(s): generated.test.js, script.js, package.json
+[20:12:00 UTC] [IMPROVE] --- Iteration 3 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Added to package.json: @types/jest, @babel/core
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:12:03 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=0.0%
+[20:17:03 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[20:17:05 UTC] [IMPROVE] [C] passed=5, failed=2, cov=72.1%
+[20:19:09 UTC] [IMPROVE] [JavaScript] passed=2, failed=3, cov=100.0%
+[20:19:09 UTC] [IMPROVE] i3: passed=7, failed=6, cov=86.1%, pass_rate=53.9%, fail=46.1%
+[20:19:09 UTC] [IMPROVE] Fixing Python (failed=1, cov=0.0%)...
+[20:19:09 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[20:19:09 UTC] [RATE] Est 3387 tokens (in~887, out~2500). Window: 0/12000
+[20:19:11 UTC] [RATE] Actual tokens: 1045. Window: 1045/12000
+[20:19:11 UTC] [REFACTOR] Gemini response (1045 tokens, model=llama-3.3-70b-versatile)
+[20:19:11 UTC] [REFACTOR] Parsed 2 file change(s): sentiment.py, test_sentiment.py
+[20:19:11 UTC] [IMPROVE] [Python] Applied 2 file change(s): sentiment.py, test_sentiment.py
+[20:19:11 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[20:19:11 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[20:19:11 UTC] [RATE] Est 3864 tokens (in~1364, out~2500). Window: 1045/12000
+[20:19:15 UTC] [RATE] Actual tokens: 2278. Window: 3323/12000
+[20:19:15 UTC] [REFACTOR] Gemini response (2278 tokens, model=llama-3.3-70b-versatile)
+[20:19:15 UTC] [REFACTOR] Parsed 3 file change(s): server.java, src/main/java/server.java, src/test/java/GeneratedTest.java
+[20:19:15 UTC] [IMPROVE] [Java] Applied 3 file change(s): server.java, src/main/java/server.java, src/test/java/GeneratedTest.java
+[20:19:15 UTC] [IMPROVE] Fixing C (failed=2, cov=72.1%)...
+[20:19:15 UTC] [IMPROVE] Failing functions identified: main
+[20:19:15 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[20:19:15 UTC] [RATE] Est 4390 tokens (in~1890, out~2500). Window: 3323/12000
+[20:19:18 UTC] [RATE] Actual tokens: 3070. Window: 6393/12000
+[20:19:18 UTC] [REFACTOR] Gemini response (3070 tokens, model=llama-3.3-70b-versatile)
+[20:19:18 UTC] [REFACTOR] Parsed 2 file change(s): process.c, test_generated.c
+[20:19:18 UTC] [IMPROVE] [C] Applied 2 file change(s): process.c, test_generated.c
+[20:19:18 UTC] [IMPROVE] Fixing JavaScript (failed=3, cov=100.0%)...
+[20:19:18 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[20:19:18 UTC] [RATE] Est 5116 tokens (in~2616, out~2500). Window: 6393/12000
+[20:19:44 UTC] [RATE] Actual tokens: 3241. Window: 9634/12000
+[20:19:44 UTC] [REFACTOR] Gemini response (3241 tokens, model=llama-3.3-70b-versatile)
+[20:19:44 UTC] [REFACTOR] Parsed 3 file change(s): script.js, generated.test.js, jest.config.js
+[20:19:44 UTC] [IMPROVE] [JavaScript] Applied 3 file change(s): script.js, generated.test.js, jest.config.js
+[20:19:44 UTC] [IMPROVE] --- Iteration 4 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:19:48 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=0.0%
+[20:24:48 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[20:24:49 UTC] [IMPROVE] [C] passed=0, failed=7, cov=75.1%
+[20:26:20 UTC] [IMPROVE] [JavaScript] passed=2, failed=3, cov=100.0%
+[20:26:20 UTC] [IMPROVE] i4: passed=2, failed=11, cov=87.6%, pass_rate=15.4%, fail=84.6%
+[20:26:20 UTC] [IMPROVE] Fixing Python (failed=1, cov=0.0%)...
+[20:26:20 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[20:26:20 UTC] [RATE] Est 3396 tokens (in~896, out~2500). Window: 0/12000
+[20:26:21 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97623, Requested 3306. Please try again in 13m22.656s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:26:21 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[20:26:21 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[20:26:21 UTC] [RATE] Est 4295 tokens (in~1795, out~2500). Window: 3396/12000
+[20:26:22 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97622, Requested 3954. Please try again in 22m41.664s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:26:22 UTC] [IMPROVE] Fixing C (failed=7, cov=75.1%)...
+[20:26:22 UTC] [IMPROVE] Failing functions identified: main
+[20:26:22 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[20:26:22 UTC] [RATE] Est 4457 tokens (in~1957, out~2500). Window: 7691/12000
+[20:26:22 UTC] [RATE] Budget reached: 7691/11800. Waiting 60s...
+[20:27:23 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97551, Requested 4508. Please try again in 29m38.976s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:27:23 UTC] [IMPROVE] Fixing JavaScript (failed=3, cov=100.0%)...
+[20:27:23 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[20:27:23 UTC] [RATE] Est 5115 tokens (in~2615, out~2500). Window: 4457/12000
+[20:27:24 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97550, Requested 4809. Please try again in 33m58.176s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:27:24 UTC] [IMPROVE] No changes across all languages (streak=1/3).
+[20:27:24 UTC] [IMPROVE] --- Iteration 5 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:27:27 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=0.0%
+[20:32:27 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[20:32:28 UTC] [IMPROVE] [C] passed=0, failed=7, cov=75.1%
+[20:34:01 UTC] [IMPROVE] [JavaScript] passed=2, failed=3, cov=100.0%
+[20:34:01 UTC] [IMPROVE] i5: passed=2, failed=11, cov=87.6%, pass_rate=15.4%, fail=84.6%
+[20:34:02 UTC] [IMPROVE] Fixing Python (failed=1, cov=0.0%)...
+[20:34:02 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[20:34:02 UTC] [RATE] Est 3396 tokens (in~896, out~2500). Window: 0/12000
+[20:34:03 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97088, Requested 3306. Please try again in 5m40.416s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:34:03 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[20:34:03 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[20:34:03 UTC] [RATE] Est 4295 tokens (in~1795, out~2500). Window: 3396/12000
+[20:34:04 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97087, Requested 3954. Please try again in 14m59.424s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:34:04 UTC] [IMPROVE] Fixing C (failed=7, cov=75.1%)...
+[20:34:04 UTC] [IMPROVE] Failing functions identified: main
+[20:34:04 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=assertion_error
+[20:34:04 UTC] [RATE] Est 4309 tokens (in~1809, out~2500). Window: 7691/12000
+[20:34:04 UTC] [RATE] Budget reached: 7691/11800. Waiting 60s...
+[20:35:05 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97016, Requested 4379. Please try again in 20m5.28s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:35:05 UTC] [IMPROVE] Fixing JavaScript (failed=3, cov=100.0%)...
+[20:35:05 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[20:35:05 UTC] [RATE] Est 5115 tokens (in~2615, out~2500). Window: 4309/12000
+[20:35:06 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 97015, Requested 4809. Please try again in 26m15.936s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:35:06 UTC] [IMPROVE] No changes across all languages (streak=2/3).
+[20:35:06 UTC] [IMPROVE] --- Iteration 6 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:35:09 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=0.0%
+[20:40:09 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[20:40:10 UTC] [IMPROVE] [C] passed=0, failed=7, cov=75.1%
+[20:41:36 UTC] [IMPROVE] [JavaScript] passed=2, failed=3, cov=100.0%
+[20:41:36 UTC] [IMPROVE] i6: passed=2, failed=11, cov=87.6%, pass_rate=15.4%, fail=84.6%
+[20:41:36 UTC] [IMPROVE] Fixing Python (failed=1, cov=0.0%)...
+[20:41:36 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[20:41:36 UTC] [RATE] Est 3396 tokens (in~896, out~2500). Window: 0/12000
+[20:41:38 UTC] [RATE] Actual tokens: 1064. Window: 1064/12000
+[20:41:38 UTC] [REFACTOR] Gemini response (1064 tokens, model=llama-3.3-70b-versatile)
+[20:41:38 UTC] [REFACTOR] Parsed 2 file change(s): sentiment.py, test_sentiment.py
+[20:41:38 UTC] [IMPROVE] [Python] Applied 2 file change(s): sentiment.py, test_sentiment.py
+[20:41:38 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[20:41:38 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[20:41:38 UTC] [RATE] Est 4295 tokens (in~1795, out~2500). Window: 1064/12000
+[20:41:40 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99999, Requested 3954. Please try again in 56m55.392s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:41:40 UTC] [IMPROVE] Fixing C (failed=7, cov=75.1%)...
+[20:41:40 UTC] [IMPROVE] Failing functions identified: main
+[20:41:40 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=assertion_error
+[20:41:40 UTC] [RATE] Est 4309 tokens (in~1809, out~2500). Window: 5359/12000
+[20:41:41 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99997, Requested 2137. Please try again in 30m43.776s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:41:41 UTC] [IMPROVE] Fixing JavaScript (failed=3, cov=100.0%)...
+[20:41:41 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[20:41:41 UTC] [RATE] Est 5115 tokens (in~2615, out~2500). Window: 9668/12000
+[20:41:41 UTC] [RATE] Budget reached: 9668/11800. Waiting 60s...
+[20:42:42 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99927, Requested 4809. Please try again in 1h8m11.904s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:42:42 UTC] [IMPROVE] --- Iteration 7 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:42:46 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=0.0%
+[20:47:46 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[20:47:48 UTC] [IMPROVE] [C] passed=0, failed=7, cov=75.1%
+[20:49:30 UTC] [IMPROVE] [JavaScript] passed=2, failed=3, cov=100.0%
+[20:49:30 UTC] [IMPROVE] i7: passed=2, failed=11, cov=87.6%, pass_rate=15.4%, fail=84.6%
+[20:49:30 UTC] [IMPROVE] Fixing Python (failed=1, cov=0.0%)...
+[20:49:30 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[20:49:30 UTC] [RATE] Est 3408 tokens (in~908, out~2500). Window: 0/12000
+[20:49:32 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99453, Requested 3317. Please try again in 39m53.279999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:49:32 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[20:49:32 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[20:49:32 UTC] [RATE] Est 4295 tokens (in~1795, out~2500). Window: 3408/12000
+[20:49:33 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99451, Requested 3954. Please try again in 49m1.919999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:49:33 UTC] [IMPROVE] Fixing C (failed=7, cov=75.1%)...
+[20:49:33 UTC] [IMPROVE] Failing functions identified: main
+[20:49:33 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=assertion_error
+[20:49:33 UTC] [RATE] Est 4309 tokens (in~1809, out~2500). Window: 7703/12000
+[20:49:33 UTC] [RATE] Budget reached: 7703/11800. Waiting 60s...
+[20:50:34 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99380, Requested 4379. Please try again in 54m7.776s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:50:34 UTC] [IMPROVE] Fixing JavaScript (failed=3, cov=100.0%)...
+[20:50:34 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[20:50:34 UTC] [RATE] Est 5115 tokens (in~2615, out~2500). Window: 4309/12000
+[20:50:35 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99379, Requested 4809. Please try again in 1h0m18.432s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:50:35 UTC] [IMPROVE] No changes across all languages (streak=1/3).
+[20:50:35 UTC] [IMPROVE] --- Iteration 8 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:50:39 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=0.0%
+[20:55:39 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[20:55:41 UTC] [IMPROVE] [C] passed=0, failed=7, cov=75.1%
+[20:57:41 UTC] [IMPROVE] [JavaScript] passed=2, failed=3, cov=100.0%
+[20:57:41 UTC] [IMPROVE] i8: passed=2, failed=11, cov=87.6%, pass_rate=15.4%, fail=84.6%
+[20:57:41 UTC] [IMPROVE] Fixing Python (failed=1, cov=0.0%)...
+[20:57:41 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[20:57:41 UTC] [RATE] Est 3408 tokens (in~908, out~2500). Window: 0/12000
+[20:57:42 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98885, Requested 3317. Please try again in 31m42.528s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:57:42 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[20:57:42 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[20:57:42 UTC] [RATE] Est 4295 tokens (in~1795, out~2500). Window: 3408/12000
+[20:57:44 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98883, Requested 3954. Please try again in 40m51.168s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:57:44 UTC] [IMPROVE] Fixing C (failed=7, cov=75.1%)...
+[20:57:44 UTC] [IMPROVE] Failing functions identified: main
+[20:57:44 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=assertion_error
+[20:57:44 UTC] [RATE] Est 4309 tokens (in~1809, out~2500). Window: 7703/12000
+[20:57:44 UTC] [RATE] Budget reached: 7703/11800. Waiting 60s...
+[20:58:45 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98812, Requested 4379. Please try again in 45m57.024s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:58:45 UTC] [IMPROVE] Fixing JavaScript (failed=3, cov=100.0%)...
+[20:58:45 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[20:58:45 UTC] [RATE] Est 5116 tokens (in~2616, out~2500). Window: 4309/12000
+[20:58:46 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98811, Requested 4809. Please try again in 52m7.68s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[20:58:46 UTC] [IMPROVE] No changes across all languages (streak=2/3).
+[20:58:46 UTC] [IMPROVE] --- Iteration 9 (target: cov>=95.0%, fail<=5.0%) ---
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[20:58:51 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=0.0%
+[21:03:51 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[21:03:53 UTC] [IMPROVE] [C] passed=0, failed=7, cov=75.1%
+[21:05:56 UTC] [IMPROVE] [JavaScript] passed=2, failed=3, cov=100.0%
+[21:05:56 UTC] [IMPROVE] i9: passed=2, failed=11, cov=87.6%, pass_rate=15.4%, fail=84.6%
+[21:05:56 UTC] [IMPROVE] Fixing Python (failed=1, cov=0.0%)...
+[21:05:56 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=build_error
+[21:05:56 UTC] [RATE] Est 3408 tokens (in~908, out~2500). Window: 0/12000
+[21:05:57 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98312, Requested 3317. Please try again in 23m27.456s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[21:05:57 UTC] [IMPROVE] Fixing Java (failed=0, cov=0.0%)...
+[21:05:57 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[21:05:57 UTC] [RATE] Est 4295 tokens (in~1795, out~2500). Window: 3408/12000
+[21:05:59 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98310, Requested 3954. Please try again in 32m36.096s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[21:05:59 UTC] [IMPROVE] Fixing C (failed=7, cov=75.1%)...
+[21:05:59 UTC] [IMPROVE] Failing functions identified: main
+[21:05:59 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=assertion_error
+[21:05:59 UTC] [RATE] Est 4309 tokens (in~1809, out~2500). Window: 7703/12000
+[21:05:59 UTC] [RATE] Budget reached: 7703/11800. Waiting 60s...
+[21:07:00 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98239, Requested 4379. Please try again in 37m41.952s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[21:07:00 UTC] [IMPROVE] Fixing JavaScript (failed=3, cov=100.0%)...
+[21:07:00 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[21:07:00 UTC] [RATE] Est 5116 tokens (in~2616, out~2500). Window: 4309/12000
+[21:07:02 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98237, Requested 4809. Please try again in 43m51.744s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[21:07:02 UTC] [IMPROVE] No changes across all languages (streak=3/3).
+[21:07:02 UTC] [IMPROVE] No further improvements available. Stopping.
+[21:07:02 UTC] [IMPROVE] Final: coverage=87.56%, pass_rate=15.38%, improvement=44.25%
+[21:07:02 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[21:07:02 UTC] [SEC] Security analysis started (Groq LLM)...
+[21:07:02 UTC] [SEC] Scanning 2 files (Python)...
+[21:07:02 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[21:07:02 UTC] [SEC] Batch 1/1: 2 file(s)...
+[21:07:02 UTC] [RATE] Est 3365 tokens (in~865, out~2500). Window: 9425/12000
+[21:07:02 UTC] [RATE] Budget reached: 9425/11800. Waiting 60s...
+[21:08:03 UTC] [SEC] Batch 1 Groq error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98166, Requested 3317. Please try again in 21m21.312s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[21:08:03 UTC] [SEC] Overall risk: SAFE
+[21:08:03 UTC] [SEC] Issues found: 0
+[21:08:03 UTC] [SEC] Batch 1 scan failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98166, Requested 3317. Please try again in 21m21.312s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[21:08:03 UTC] [SEC] Report saved: security_report.json
+[21:08:03 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[21:08:03 UTC] [DEPLOY] Deployment readiness evaluation started...
+[21:08:03 UTC] [DEPLOY] Score: 71.2% -- CONDITIONAL
+[21:08:03 UTC] [DEPLOY]   [PASS] Code Coverage (15%): 75/100 -- Code coverage: 87.6%.
+[21:08:03 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- No security issues detected.
+[21:08:03 UTC] [DEPLOY]   [PASS] Dependency Health (10%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[21:08:03 UTC] [DEPLOY]   [PASS] Code Quality / Build (20%): 100/100 -- Build completed successfully.
+[21:08:03 UTC] [DEPLOY]   [PASS] Documentation Completeness (10%): 100/100 -- README file found in project root.
+[21:08:03 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- 2/13 tests passing (15.4% pass rate, 84.6% failure rate).
+[21:08:03 UTC] [DEPLOY]   [PASS] Configuration Files (5%): 100/100 -- 1 config file(s) found: README.md.
+[21:08:03 UTC] [DEPLOY] Project may be deployed with caution (score 71.2%). Address before production release: Test Stability. Review individual check details for remediation steps.
+[21:08:03 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[21:08:03 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[21:08:03 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[21:08:03 UTC] [DOCS] 3/3 functions need documentation.
+[21:08:03 UTC] [RATE] Est 2702 tokens (in~202, out~2500). Window: 3365/12000
+[21:08:06 UTC] [RATE] Actual tokens: 354. Window: 3719/12000
+[21:08:06 UTC] [DOCS] C batch 1: 1/1 docs generated (354 tokens)
+[21:08:06 UTC] [RATE] Est 2779 tokens (in~279, out~2500). Window: 3719/12000
+[21:08:08 UTC] [RATE] Actual tokens: 353. Window: 4072/12000
+[21:08:08 UTC] [DOCS] JavaScript batch 1: 1/1 docs generated (353 tokens)
+[21:08:08 UTC] [RATE] Est 2831 tokens (in~331, out~2500). Window: 4072/12000
+[21:08:10 UTC] [RATE] Actual tokens: 406. Window: 4478/12000
+[21:08:10 UTC] [DOCS] Java batch 1: 1/1 docs generated (406 tokens)
+[21:08:10 UTC] [RATE] Est 1103 tokens (in~103, out~1000). Window: 4478/12000
+[21:08:13 UTC] [RATE] Actual tokens: 159. Window: 4637/12000
+[21:08:13 UTC] [DOCS] Module docs generated for 3 modules (159 tokens).
+[21:08:13 UTC] [RATE] Est 597 tokens (in~97, out~500). Window: 4637/12000
+[21:08:15 UTC] [RATE] Actual tokens: 213. Window: 4850/12000
+[21:08:15 UTC] [DOCS] Project summary generated (213 tokens).
+[21:08:15 UTC] [DOCS] Test documentation generated (4 test files documented).
+[21:08:15 UTC] [DOCS] Iteration summary generated (9 iterations).
+[21:08:15 UTC] [DOCS] Documentation generation complete. 3 functions, 3 modules documented.
+[21:08:15 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[21:08:15 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 68.8%
+[21:08:15 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[21:08:15 UTC] [REPORT] Final report generation started...
+[21:08:28 UTC] [REPORT] Final project assembled: final_project/
+[21:08:28 UTC] [REPORT] final_report.json generated.
+[21:08:40 UTC] [REPORT] PDF report generated: final_report.pdf
+[21:08:40 UTC] [REPORT] Handoff -> Phase 13 (Artifact Packaging)
+[21:08:40 UTC] [PACKAGE] Artifact packaging started...
+[21:08:51 UTC] [PACKAGE] Staged 6744 files across 9 directories.
+[21:12:53 UTC] [PACKAGE] autonova_output.zip created (10905.6 KB)
+[21:12:55 UTC] [PACKAGE] Job COMPLETED. Download autonova_output.zip ready.

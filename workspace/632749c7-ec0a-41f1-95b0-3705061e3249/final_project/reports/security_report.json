@@ -1,0 +1,60 @@
+{
+  "job_id": "632749c7-ec0a-41f1-95b0-3705061e3249",
+  "generated_at": "2026-04-02T13:32:09.302621+00:00",
+  "overall_risk": "low",
+  "summary": "Detected 4 security issue(s). Fixed 3, 1 remaining.",
+  "scanned_files": 4,
+  "issue_count": 4,
+  "fixed_count": 3,
+  "unfixed_count": 1,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "insecure_cryptography",
+      "title": "SHA-256 for Passwords",
+      "explanation": "Using SHA-256 for password hashing is insecure. It's recommended to use a password hashing algorithm like bcrypt, scrypt, or Argon2.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a library like bcrypt to hash passwords. Example: `import bcrypt; hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())`",
+      "fixed": true,
+      "fix_description": "Use a library like bcrypt to hash passwords. Example: `import bcrypt; hashed_password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())`"
+    },
+    {
+      "severity": "medium",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded User Credentials",
+      "explanation": "Hardcoding user credentials in the DatabaseManager class is a security risk. It's recommended to store sensitive data securely, such as using environment variables or a secrets manager.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "recommendation": "Store user credentials securely using environment variables or a secrets manager. Example: `import os; username = os.environ['USERNAME']`",
+      "fixed": true,
+      "fix_description": "Store user credentials securely using environment variables or a secrets manager. Example: `import os; username = os.environ['USERNAME']`"
+    },
+    {
+      "severity": "low",
+      "category": "misconfiguration",
+      "title": "DEBUG Mode",
+      "explanation": "The Flask app is running in debug mode, which can pose a security risk in production. It's recommended to set debug mode to False in production.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Set debug mode to False in production. Example: `app.run(port=5000, debug=False)`",
+      "fixed": true,
+      "fix_description": "Set debug mode to False in production. Example: `app.run(port=5000, debug=False)`"
+    },
+    {
+      "severity": "low",
+      "category": "other",
+      "title": "Missing Input Validation",
+      "explanation": "The create_session_token function does not validate the user_id input. It's recommended to validate user input to prevent potential security issues.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Validate user input to prevent potential security issues. Example: `if not isinstance(user_id, int): raise ValueError('Invalid user ID')`",
+      "fixed": false,
+      "fix_description": "Could not auto-fix: Validate user input to prevent potential security issues. Example: `if not isinstance(user_id, int): raise ValueError('Invalid user ID')`"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "job_id": "578fb8d8-965c-47e9-81d7-300892990266",
+  "behaviors": {
+    "app_routes.py::calculate_average": {
+      "function_id": "app_routes.py::calculate_average",
+      "operators": [
+        "/"
+      ],
+      "return_statements": [
+        "return jsonify({'average': avg})"
+      ],
+      "control_flow": [
+        "for"
+      ],
+      "dependency_calls": [
+        "request.get_json",
+        "data.get",
+        "len",
+        "jsonify",
+        "app.route"
+      ],
+      "variables_used": [
+        "app",
+        "avg",
+        "data",
+        "jsonify",
+        "len",
+        "n",
+        "numbers",
+        "request",
+        "total"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return jsonify({'average': avg}). Control flow: for. Operators: /. Calls: request.get_json, data.get, len, jsonify, app.route"
+    },
+    "auth_utils.py::validate_and_hash_password": {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "operators": [
+        "or",
+        "<",
+        "not"
+      ],
+      "return_statements": [
+        "return None",
+        "return hashed_password"
+      ],
+      "control_flow": [
+        "if"
+      ],
+      "dependency_calls": [
+        "len",
+        "any",
+        "char.isdigit",
+        "hashlib.sha256(password.encode()).hexdigest",
+        "hashlib.sha256",
+        "password.encode"
+      ],
+      "variables_used": [
+        "any",
+        "char",
+        "hashed_password",
+        "hashlib",
+        "len",
+        "password"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return None; return hashed_password. Control flow: if. Operators: or, <, not. Calls: len, any, char.isdigit, hashlib.sha256(password.encode()).hexdigest, hashlib.sha256"
+    },
+    "auth_utils.py::create_session_token": {
+      "function_id": "auth_utils.py::create_session_token",
+      "operators": [],
+      "return_statements": [
+        "return token"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "int",
+        "time.time"
+      ],
+      "variables_used": [
+        "int",
+        "time",
+        "token",
+        "user_id"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return token. Calls: int, time.time"
+    },
+    "db_manager.py::DatabaseManager.__init__": {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "operators": [],
+      "return_statements": [],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "self"
+      ],
+      "raises": [],
+      "actual_summary": "Empty function body"
+    },
+    "db_manager.py::DatabaseManager.open_connection": {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "operators": [],
+      "return_statements": [
+        "return 'Connection Success'"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "self"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return 'Connection Success'"
+    },
+    "db_manager.py::DatabaseManager.get_user_status": {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "operators": [],
+      "return_statements": [
+        "return self.users.get(username)"
+      ],
+      "control_flow": [],
+      "dependency_calls": [
+        "self.users.get"
+      ],
+      "variables_used": [
+        "self",
+        "username"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return self.users.get(username). Calls: self.users.get"
+    },
+    "db_manager.py::DatabaseManager.deactivate_user": {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "operators": [],
+      "return_statements": [
+        "return True"
+      ],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "self",
+        "username"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return True"
+    },
+    "db_manager.py::DatabaseManager.close_connection": {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "operators": [],
+      "return_statements": [],
+      "control_flow": [],
+      "dependency_calls": [],
+      "variables_used": [
+        "self"
+      ],
+      "raises": [],
+      "actual_summary": "Empty function body"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "job_id": "8646a1d6-f59d-4dc8-a01e-56aac8361981",
+  "generated_at": "2026-04-08T15:46:24.086625+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 87.0,
+    "total_tests": 7,
+    "passed_tests": 2,
+    "failed_tests": 5,
+    "pass_rate": 28.57,
+    "failure_rate": 71.43
+  },
+  "failure_analysis": {
+    "failure_rate": 71.43,
+    "failed_tests": 5,
+    "iterations_run": 3
+  },
+  "security_summary": {
+    "overall_risk": "critical",
+    "issue_count": 4,
+    "summary": "Detected 4 security issue(s). Fixed 0, 4 remaining."
+  },
+  "improvement_history": {
+    "total_iterations": 3,
+    "improvement_pct": 17.14,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 5,
+        "total": 5,
+        "coverage": 100.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 2,
+        "failed": 5,
+        "total": 7,
+        "coverage": 87.0,
+        "pass_rate": 28.57,
+        "failure_rate": 71.43,
+        "build_ok": false,
+        "improvement_pct": 17.14
+      },
+      {
+        "iteration": 3,
+        "passed": 2,
+        "failed": 5,
+        "total": 7,
+        "coverage": 74.0,
+        "pass_rate": 28.57,
+        "failure_rate": 71.43,
+        "build_ok": false,
+        "improvement_pct": 17.14
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 26.25,
+    "verdict": "not_ready",
+    "summary": "Project is not deployment-ready (score 26.2%). Critical gaps: Security Issues, Code Quality / Build, Test Stability. Recommended actions: resolve critical/high security findings; fix build failures and ensure clean compilation; fix failing tests to achieve >= 95% pass rate.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": true,
+        "score": 75.0,
+        "weight": 20.0,
+        "detail": "Code coverage: 87.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "1 critical issue(s) -- must be fixed before deployment."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 50.0,
+        "weight": 15.0,
+        "detail": "No dependency manifests detected (project may be self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Build failed or was not executed."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 5.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "2/7 tests passing (28.6% pass rate, 71.4% failure rate)."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 3,
+    "intents_generated": 3,
+    "behaviors_analyzed": 3,
+    "mismatches_detected": 3,
+    "mismatch_details": [
+      {
+        "function_id": "process.c::main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (Input length > 49 characters (stack overflow), Input contains format specifiers causing printf() to crash, NULL bytes in input string), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "script.js::submitFeedback",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (Document elements not found (null references), Server returns non-2xx HTTP status, JSON.stringify fails on invalid input data), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "server.java::server.main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (ServerSocket creation fails (port 8080 unavailable), FileWriter fails to open/write to file, Runtime.exec() fails to execute Python process), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

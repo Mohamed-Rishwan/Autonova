@@ -1,0 +1,60 @@
+{
+  "job_id": "89d86856-b064-4230-a465-75873207d6cb",
+  "generated_at": "2026-04-05T13:13:36.891241+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 4 security issue(s). Fixed 4, 0 remaining.",
+  "scanned_files": 4,
+  "issue_count": 4,
+  "fixed_count": 4,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Predictable session token generation",
+      "explanation": "create_session_token builds a token using a static prefix, the user_id and the current Unix timestamp. This token is easily guessable and lacks randomness or cryptographic signing, allowing attackers to predict or forge valid session tokens and hijack user sessions.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a cryptographically secure random generator and include a secret key. Example:\n```python\nimport secrets, hmac, hashlib\n\ndef create_session_token(user_id):\n    if not isinstance(user_id, str):\n        raise TypeError(\"User ID must be a string\")\n    random_part = secrets.token_urlsafe(32)\n    payload = f\"{user_id}:{int(time.time())}:{random_part}\"\n    signature = hmac.new(app.config['SECRET_KEY'].encode(), payload.encode(), hashlib.sha256).hexdigest()\n    return f\"SESSION_{payload}:{signature}\"\n```",
+      "fixed": true,
+      "fix_description": "Use a cryptographically secure random generator and include a secret key. Example:\n```python\nimport secrets, hmac, hashlib\n\ndef create_session_token(user_id):\n    if not isinstance(user_id, str):\n        raise TypeError(\"User ID must be a string\")\n    random_part = secrets.token_urlsafe(32)\n    payload = f\"{user_id}:{int(time.time())}:{random_part}\"\n    signature = hmac.new(app.config['SECRET_KEY'].encode(), payload.encode(), hashlib.sha256).hexdigest()\n    return f\"SESSION_{payload}:{signature}\"\n```"
+    },
+    {
+      "severity": "high",
+      "category": "insecure_hash",
+      "title": "Insecure password hashing with plain SHA-256",
+      "explanation": "validate_and_hash_password hashes passwords using a single SHA-256 iteration without a salt or key stretching. This makes stored password hashes vulnerable to rainbow table attacks and fast brute\u2011force cracking.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Replace SHA-256 with a dedicated password\u2011hashing algorithm such as bcrypt, Argon2, or PBKDF2 with a per\u2011user salt. Example using bcrypt:\n```python\nimport bcrypt\n\ndef validate_and_hash_password(password):\n    if not isinstance(password, str) or len(password) < 8 or not any(c.isdigit() for c in password):\n        return None\n    salt = bcrypt.gensalt()\n    hashed = bcrypt.hashpw(password.encode(), salt)\n    return hashed.decode()\n```",
+      "fixed": true,
+      "fix_description": "Replace SHA-256 with a dedicated password\u2011hashing algorithm such as bcrypt, Argon2, or PBKDF2 with a per\u2011user salt. Example using bcrypt:\n```python\nimport bcrypt\n\ndef validate_and_hash_password(password):\n    if not isinstance(password, str) or len(password) < 8 or not any(c.isdigit() for c in password):\n        return None\n    salt = bcrypt.gensalt()\n    hashed = bcrypt.hashpw(password.encode(), salt)\n    return hashed.decode()\n```"
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Division by zero on empty input list",
+      "explanation": "calculate_average divides the sum by len(numbers) without checking for an empty list. Supplying an empty array triggers a ZeroDivisionError, causing a 500 response and potentially leaking stack traces.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Validate that the list is non\u2011empty before performing the division and return a clear error if it is empty.\n```python\nif not numbers:\n    return jsonify({\"error\": \"Empty list provided\"}), 400\navg = total / len(numbers)\n```",
+      "fixed": true,
+      "fix_description": "Validate that the list is non\u2011empty before performing the division and return a clear error if it is empty.\n```python\nif not numbers:\n    return jsonify({\"error\": \"Empty list provided\"}), 400\navg = total / len(numbers)\n```"
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "No type validation for list elements in average calculation",
+      "explanation": "The endpoint assumes each element in the \"numbers\" list is numeric. Supplying non\u2011numeric values (e.g., strings) raises a TypeError during addition, resulting in a 500 error and possible information disclosure.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Validate each element is an int or float before summing.\n```python\nfor n in numbers:\n    if not isinstance(n, (int, float)):\n        return jsonify({\"error\": \"All items must be numbers\"}), 400\n    total += n\n```",
+      "fixed": true,
+      "fix_description": "Validate each element is an int or float before summing.\n```python\nfor n in numbers:\n    if not isinstance(n, (int, float)):\n        return jsonify({\"error\": \"All items must be numbers\"}), 400\n    total += n\n```"
+    }
+  ]
+}

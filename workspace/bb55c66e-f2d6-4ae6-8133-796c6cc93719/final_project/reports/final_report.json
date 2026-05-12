@@ -1,0 +1,220 @@
+{
+  "job_id": "bb55c66e-f2d6-4ae6-8133-796c6cc93719",
+  "generated_at": "2026-05-09T16:38:54.663902+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 78.67,
+    "total_tests": 12,
+    "passed_tests": 12,
+    "failed_tests": 0,
+    "pass_rate": 100.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 9
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 4,
+    "summary": "Detected 4 security issue(s). Fixed 4, 0 remaining."
+  },
+  "improvement_history": {
+    "total_iterations": 9,
+    "improvement_pct": 82.94,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 5,
+        "total": 5,
+        "coverage": 50.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 4,
+        "failed": 3,
+        "total": 7,
+        "coverage": 80.85,
+        "pass_rate": 57.14,
+        "failure_rate": 42.86,
+        "build_ok": false,
+        "improvement_pct": 58.96
+      },
+      {
+        "iteration": 3,
+        "passed": 3,
+        "failed": 4,
+        "total": 7,
+        "coverage": 83.45,
+        "pass_rate": 42.86,
+        "failure_rate": 57.14,
+        "build_ok": false,
+        "improvement_pct": 52.48
+      },
+      {
+        "iteration": 4,
+        "passed": 3,
+        "failed": 4,
+        "total": 7,
+        "coverage": 80.31,
+        "pass_rate": 42.86,
+        "failure_rate": 57.14,
+        "build_ok": false,
+        "improvement_pct": 49.96
+      },
+      {
+        "iteration": 5,
+        "passed": 6,
+        "failed": 1,
+        "total": 7,
+        "coverage": 79.17,
+        "pass_rate": 85.71,
+        "failure_rate": 14.29,
+        "build_ok": false,
+        "improvement_pct": 74.76
+      },
+      {
+        "iteration": 6,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "coverage": 80.2,
+        "pass_rate": 91.67,
+        "failure_rate": 8.33,
+        "build_ok": true,
+        "improvement_pct": 79.16
+      },
+      {
+        "iteration": 7,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "coverage": 80.2,
+        "pass_rate": 91.67,
+        "failure_rate": 8.33,
+        "build_ok": false,
+        "improvement_pct": 79.16
+      },
+      {
+        "iteration": 8,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "coverage": 78.67,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 82.94
+      },
+      {
+        "iteration": 9,
+        "passed": 12,
+        "failed": 0,
+        "total": 12,
+        "coverage": 78.67,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 82.94
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 98.75,
+    "verdict": "ready",
+    "summary": "Project is deployment-ready with a readiness score of 98.8%. All major quality gates have been passed.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Code coverage: 78.7%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "All 4 security issue(s) were auto-fixed."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "No dependency manifests detected (project is self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Build succeeded."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 5.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "12/12 tests passing (100.0% pass rate, 0.0% failure rate)."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 3,
+    "intents_generated": 3,
+    "behaviors_analyzed": 3,
+    "mismatches_detected": 3,
+    "mismatch_details": [
+      {
+        "function_id": "process.c::main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Input exceeding buffer size (50 bytes) causing undefined behavior, Input containing null byte (0x00) terminating string prematurely, Failure to handle non-text input (e.g., binary data)), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "script.js::submitFeedback",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (Server endpoint not running (localhost:8080), Browser fetch API blocked by CORS policy, Missing required input fields in DOM), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "server.java::server.main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (ServerSocket creation fails (port unavailable), FileWriter fails to open data.txt, Runtime.exec fails to execute Python script), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

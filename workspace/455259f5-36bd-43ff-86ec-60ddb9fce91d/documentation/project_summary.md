@@ -1,0 +1,3 @@
+Polyglot-Playground is a self-contained reference collection of minimal, dependency-free programs—Python, Java, C, and JavaScript—that demonstrate language-agnostic algorithms, data structures, and low-level system interactions.  
+Each source file is standalone and directly executable with the stock runtime (python, javac/java, gcc/clang, node), so the repository doubles as a zero-config sandbox for comparing idioms and performance across the four languages.  
+Clone the repo, pick any file in the language folder, and run it with the native interpreter or compiler; no build steps, packages, or entry-point discovery required.

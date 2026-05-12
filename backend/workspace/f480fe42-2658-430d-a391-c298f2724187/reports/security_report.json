@@ -1,0 +1,51 @@
+{
+  "job_id": "f480fe42-2658-430d-a391-c298f2724187",
+  "generated_at": "2026-03-07T02:18:58.093857+00:00",
+  "overall_risk": "medium",
+  "summary": "The application has several security vulnerabilities, including a hardcoded SECRET_KEY, unvalidated user input, and debug mode enabled. These issues should be addressed to prevent potential attacks.",
+  "scanned_files": 4,
+  "issue_count": 4,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded SECRET_KEY",
+      "explanation": "The SECRET_KEY is hardcoded in the app.py file. This key should be kept secret and not committed to version control. If an attacker gains access to this key, they can potentially exploit the application.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Store the SECRET_KEY as an environment variable or in a secure configuration file."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated User Input",
+      "explanation": "The application does not validate user input for potential SQL injection or cross-site scripting (XSS) attacks. This could allow an attacker to inject malicious code or data into the application.",
+      "affected_files": [
+        "forms.py",
+        "models.py"
+      ],
+      "recommendation": "Use parameterized queries or an ORM to prevent SQL injection, and validate user input using a library like WTForms."
+    },
+    {
+      "severity": "low",
+      "category": "misconfiguration",
+      "title": "DEBUG Mode",
+      "explanation": "The application is running in debug mode, which can expose sensitive information and make it easier for attackers to exploit the application.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Set DEBUG to False in production to prevent exposing sensitive information."
+    },
+    {
+      "severity": "low",
+      "category": "insecure_file",
+      "title": "Insecure Database URI",
+      "explanation": "The database URI is hardcoded in the app.py file, which could expose sensitive information about the database.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Store the database URI as an environment variable or in a secure configuration file."
+    }
+  ]
+}

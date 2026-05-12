@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<h2>Patient Dashboard</h2>
+<a href="{{ url_for('book_appointment') }}" class="btn btn-primary mb-3">Book Appointment</a>
+<h3>My Appointments</h3>
+<table class="table">
+    <thead><tr><th>ID</th><th>Doctor</th><th>Date</th><th>Diseases</th><th>Status</th></tr></thead>
+    <tbody>
+        {% for appt in appointments %}
+        <tr><td>{{ appt.id }}</td><td>{{ appt.doctor.name }}</td><td>{{ appt.date }}</td><td>{{ appt.diseases }}</td><td>{{ appt.status }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

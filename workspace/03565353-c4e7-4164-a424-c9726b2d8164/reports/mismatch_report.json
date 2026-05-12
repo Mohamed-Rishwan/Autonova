@@ -1,0 +1,17 @@
+{
+  "job_id": "03565353-c4e7-4164-a424-c9726b2d8164",
+  "comparisons": [
+    {
+      "function_id": "test.py::hello",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 1 failure conditions (Calling with arguments (would raise TypeError)), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    }
+  ],
+  "mismatch_count": 1,
+  "critical_count": 0,
+  "high_count": 1
+}

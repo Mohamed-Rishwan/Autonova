@@ -1,0 +1,7 @@
+{
+  "C": [
+    "app_routes.c",
+    "auth_utils.c",
+    "db_manager.c"
+  ]
+}

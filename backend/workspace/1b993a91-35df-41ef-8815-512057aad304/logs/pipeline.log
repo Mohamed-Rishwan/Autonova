@@ -1,0 +1,33 @@
+[18:36:19 UTC] [UPLOAD] 18 files received, ingestion queued.
+[18:36:19 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[18:36:19 UTC] [INGESTION] Copying folder files to workspace...
+[18:36:19 UTC] [INGESTION] Folder ingestion complete: 18 files copied.
+[18:36:19 UTC] [INGESTION] Workspace ready - 18 files in extracted_project/
+[18:36:19 UTC] [INGESTION] Handoff -> SCANNING (Phase 3)
+[18:36:19 UTC] [SCAN] Project understanding started...
+[18:36:19 UTC] [SCAN] Languages detected: Python
+[18:36:19 UTC] [SCAN] Build systems: pip
+[18:36:19 UTC] [SCAN] Frameworks: Flask
+[18:36:19 UTC] [SCAN] Entry points: 1 found
+[18:36:19 UTC] [SCAN] Test directories: none
+[18:36:19 UTC] [SCAN] Dependencies: 5 packages detected
+[18:36:19 UTC] [SCAN] Handoff -> ANALYZING (Phase 4)
+[18:36:19 UTC] [TOOLS] Tool detection started...
+[18:36:19 UTC] [TOOLS] Primary language: Python
+[18:36:19 UTC] [TOOLS] Docker image: autonova-python-runner
+[18:36:19 UTC] [TOOLS] Python: test=pytest, coverage=coverage.py, build=pip, test_files=0
+[18:36:19 UTC] [TOOLS] Handoff -> RUNNING_TESTS (Phase 5 - Baseline)
+[18:36:19 UTC] [EXEC] Baseline execution started...
+[18:36:19 UTC] [EXEC] WARNING: Docker is not available or not running.
+[18:36:19 UTC] [EXEC] Start Docker Desktop to enable test execution.
+[18:36:19 UTC] [EXEC] Continuing pipeline without baseline metrics.
+[18:36:19 UTC] [EXEC] Skipped -> GENERATING_TESTS (Phase 6)
+[18:36:19 UTC] [AI] Test generation started (Groq llama-3.3-70b-versatile)...
+[18:36:19 UTC] [AI] WARNING: GROQ_API_KEY not configured.
+[18:36:19 UTC] [AI] Set GROQ_API_KEY in backend/.env to enable AI test generation.
+[18:36:19 UTC] [AI] -> IMPROVING (Phase 7)
+[18:36:19 UTC] [IMPROVE] Improvement loop started (max 3 iterations).
+[18:36:19 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[18:36:19 UTC] [IMPROVE] Docker not available. Skipping improvement loop.
+[18:36:19 UTC] [IMPROVE] -> SECURITY_ANALYSIS (Phase 8)
+[MANUAL] Test run requested — wired in Phase 5.

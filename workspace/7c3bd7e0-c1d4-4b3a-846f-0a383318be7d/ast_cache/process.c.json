@@ -1,0 +1,18 @@
+[
+  {
+    "function_id": "process.c::main",
+    "file_path": "process.c",
+    "language": "C",
+    "name": "main",
+    "class_name": "",
+    "line_start": 2,
+    "line_end": 8,
+    "parameters": [],
+    "return_type": "int",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "\nint main() {\n    char input[50];\n    gets(input);\n    printf(input);\n    return 0;\n}"
+  }
+]

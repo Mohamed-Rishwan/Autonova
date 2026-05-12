@@ -1,0 +1,159 @@
+{
+  "job_id": "790b2c59-f9fe-40b9-8b6c-7f635180fa2f",
+  "generated_at": "2026-03-30T19:57:50.019026+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 0.0,
+    "total_tests": 0,
+    "passed_tests": 0,
+    "failed_tests": 0,
+    "pass_rate": 0.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 2
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 0,
+    "summary": "Batch 1 scan failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99556, Requested 809. Please try again in 5m15.36s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  "improvement_history": {
+    "total_iterations": 2,
+    "improvement_pct": 0.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 27.5,
+    "verdict": "not_ready",
+    "summary": "Project is not deployment-ready (score 27.5%). Critical gaps: Code Coverage, Code Quality / Build, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; fix build failures and ensure clean compilation; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": false,
+        "score": 0.0,
+        "weight": 15.0,
+        "detail": "Code coverage: 0.0%. Coverage not measured or no tests found."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "No security issues detected."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 50.0,
+        "weight": 10.0,
+        "detail": "No dependency manifests detected (project may be self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Build failed or was not executed."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": false,
+        "score": 0.0,
+        "weight": 10.0,
+        "detail": "No README or documentation directory found."
+      },
+      {
+        "name": "Test Stability",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "No tests were executed."
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "score": 50.0,
+        "weight": 5.0,
+        "detail": "No explicit config files detected."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 4,
+    "intents_generated": 4,
+    "behaviors_analyzed": 4,
+    "mismatches_detected": 3,
+    "mismatch_details": [
+      {
+        "function_id": "calculator.c::factorial",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (n is a negative number, n is too large to be handled by the function), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.java::factorial",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (n is a negative number, n exceeds the maximum limit for integer factorial calculation, integer overflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.js::factorial",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (n is a non-numeric value, n is a very large number causing overflow), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "calculator.py::factorial",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      }
+    ]
+  }
+}

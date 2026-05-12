@@ -1,0 +1,5 @@
+{
+  "app_routes.py": "Exposes the REST endpoint that computes and returns the average of submitted numeric data.",
+  "auth_utils.py": "Handles password hashing with validation and issues cryptographically secure session tokens for authenticated users.",
+  "db_manager.py": "Manages the full database lifecycle—opening connections, retrieving user status, deactivating accounts, and safe cleanup."
+}

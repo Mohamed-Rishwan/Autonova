@@ -1,0 +1,28 @@
+[01:19:10 UTC] [UPLOAD] 18 files received, ingestion queued.
+[01:19:10 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[01:19:10 UTC] [INGESTION] Copying folder files to workspace...
+[01:19:10 UTC] [INGESTION] Folder ingestion complete: 18 files copied.
+[01:19:10 UTC] [INGESTION] Workspace ready - 18 files in extracted_project/
+[01:19:10 UTC] [INGESTION] Handoff -> SCANNING (Phase 3)
+[01:19:10 UTC] [SCAN] Project understanding started...
+[01:19:10 UTC] [SCAN] Languages detected: Python
+[01:19:10 UTC] [SCAN] Build systems: pip
+[01:19:10 UTC] [SCAN] Frameworks: Flask
+[01:19:10 UTC] [SCAN] Entry points: 1 found
+[01:19:10 UTC] [SCAN] Test directories: none
+[01:19:10 UTC] [SCAN] Dependencies: 5 packages detected
+[01:19:10 UTC] [SCAN] Handoff -> ANALYZING (Phase 4)
+[01:19:10 UTC] [TOOLS] Tool detection started...
+[01:19:10 UTC] [TOOLS] Primary language: Python
+[01:19:10 UTC] [TOOLS] Docker image: autonova-python-runner
+[01:19:10 UTC] [TOOLS] Python: test=pytest, coverage=coverage.py, build=pip, test_files=0
+[01:19:10 UTC] [TOOLS] Handoff -> RUNNING_TESTS (Phase 5 - Baseline)
+[01:19:10 UTC] [EXEC] Baseline execution started...
+[01:19:11 UTC] [EXEC] Building autonova-python-runner (first-time setup)...
+[01:19:11 UTC] [EXEC] Image build error: NotImplementedError: 
+[01:19:11 UTC] [EXEC] Falling back to base image: python:3.12-slim
+[01:19:11 UTC] [EXEC] Language: Python  |  Image: python:3.12-slim
+[01:19:11 UTC] [EXEC] Command: pip install pytest coverage 2>&1 | tail -1; ([ -f requirements.txt ] && pip install -r requirements....
+[01:19:11 UTC] [EXEC] Starting Docker container...
+[01:19:11 UTC] [EXEC] Container error: NotImplementedError: 
+[01:19:11 UTC] [EXEC] Docker subprocess error (rc=-3). Skipping metrics.

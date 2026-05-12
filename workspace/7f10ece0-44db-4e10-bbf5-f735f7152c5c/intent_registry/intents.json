@@ -1,0 +1,141 @@
+{
+  "job_id": "7f10ece0-44db-4e10-bbf5-f735f7152c5c",
+  "intents": {
+    "app_routes.py::calculate_average": {
+      "function_id": "app_routes.py::calculate_average",
+      "purpose": "Calculate the mean average of a list of numbers provided in a JSON request",
+      "inputs": "JSON object containing a 'numbers' key with a list of numeric values (e.g., {\"numbers\": [10, 20, 30]})",
+      "outputs": "JSON object containing the calculated average (e.g., {\"average\": 20.0})",
+      "edge_cases": [
+        "Empty list in 'numbers' key (division by zero)",
+        "Missing 'numbers' key in input JSON",
+        "Non-list values for 'numbers' key",
+        "List containing non-numeric values"
+      ],
+      "side_effects": [
+        "Relies on Flask's request context (request.get_json())",
+        "Returns JSON response via jsonify"
+      ],
+      "failure_conditions": [
+        "Input JSON missing 'numbers' key",
+        "Input 'numbers' list is empty",
+        "Input 'numbers' contains non-numeric elements",
+        "Request does not contain valid JSON"
+      ],
+      "test_focus": [
+        "Valid numeric list input",
+        "Empty list handling",
+        "Missing 'numbers' key",
+        "Non-list 'numbers' value",
+        "Non-numeric elements in list",
+        "Large number ranges for precision testing"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "auth_utils.py::validate_and_hash_password": {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "purpose": "Validate password meets security requirements and return SHA-256 hash",
+      "inputs": "String password input",
+      "outputs": "SHA-256 hexadecimal digest string if valid, None if invalid",
+      "edge_cases": [
+        "Password exactly 8 characters",
+        "Password with no digits",
+        "Empty string input",
+        "Non-string input types"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Password length < 8 characters",
+        "Password contains no digits",
+        "Password is null/undefined"
+      ],
+      "test_focus": [
+        "Validation rules enforcement",
+        "Hashing algorithm correctness",
+        "Edge case password lengths",
+        "Digit presence checks"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "auth_utils.py::create_session_token": {
+      "function_id": "auth_utils.py::create_session_token",
+      "purpose": "Generate unique session token combining user ID and timestamp",
+      "inputs": "User identifier (string or numeric)",
+      "outputs": "Formatted string token in 'SESSION_{user_id}_{timestamp}' format",
+      "edge_cases": [
+        "User ID with special characters",
+        "Concurrent token generation for same user",
+        "User ID as null/empty string",
+        "Timestamp collision within same second"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Invalid user ID format",
+        "System clock manipulation",
+        "User ID conversion to string failure"
+      ],
+      "test_focus": [
+        "Token uniqueness verification",
+        "Timestamp formatting correctness",
+        "User ID string conversion",
+        "Format string injection prevention"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.__init__": {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "purpose": "Function '__init__' - LLM call failed, intent unknown",
+      "inputs": "self",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "db_manager.py::DatabaseManager.open_connection": {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "purpose": "Function 'open_connection' - LLM call failed, intent unknown",
+      "inputs": "self",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "db_manager.py::DatabaseManager.get_user_status": {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "purpose": "Function 'get_user_status' - LLM call failed, intent unknown",
+      "inputs": "self, username",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "db_manager.py::DatabaseManager.deactivate_user": {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "purpose": "Function 'deactivate_user' - LLM call failed, intent unknown",
+      "inputs": "self, username",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    },
+    "db_manager.py::DatabaseManager.close_connection": {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "purpose": "Function 'close_connection' - LLM call failed, intent unknown",
+      "inputs": "self",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    }
+  }
+}

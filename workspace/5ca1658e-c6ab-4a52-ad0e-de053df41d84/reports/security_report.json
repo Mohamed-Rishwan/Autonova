@@ -1,0 +1,11 @@
+{
+  "job_id": "5ca1658e-c6ab-4a52-ad0e-de053df41d84",
+  "generated_at": "2026-05-09T13:15:45.646983+00:00",
+  "overall_risk": "unknown",
+  "summary": "Security scan could not complete due to errors. Manual review required. Batch 1 scan failed: No module named 'groq'",
+  "scanned_files": 7,
+  "issue_count": 0,
+  "fixed_count": 0,
+  "unfixed_count": 0,
+  "issues": []
+}

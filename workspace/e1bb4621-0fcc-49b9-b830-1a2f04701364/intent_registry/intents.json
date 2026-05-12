@@ -1,0 +1,16 @@
+{
+  "job_id": "e1bb4621-0fcc-49b9-b830-1a2f04701364",
+  "intents": {
+    "hello.py::hello": {
+      "function_id": "hello.py::hello",
+      "purpose": "Function 'hello' - LLM call failed, intent unknown",
+      "inputs": "none",
+      "outputs": "unknown",
+      "edge_cases": [],
+      "side_effects": [],
+      "failure_conditions": [],
+      "test_focus": [],
+      "model_used": "fallback"
+    }
+  }
+}

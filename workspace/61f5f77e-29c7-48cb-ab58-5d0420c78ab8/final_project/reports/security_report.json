@@ -1,0 +1,76 @@
+{
+  "job_id": "61f5f77e-29c7-48cb-ab58-5d0420c78ab8",
+  "generated_at": "2026-05-11T08:08:54.454749+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 5 security issue(s). Fixed 5, 0 remaining.",
+  "scanned_files": 10,
+  "issue_count": 5,
+  "fixed_count": 5,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "injection",
+      "title": "Command injection via Runtime.exec with unsanitized input",
+      "explanation": "The server reads a line from the socket and concatenates it directly into a command string passed to Runtime.getRuntime().exec(). An attacker can supply crafted input to execute arbitrary commands on the host, e.g., by providing a malicious script name or arguments. This leads to remote code execution.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Validate and sanitize the input to allow only expected values, or better, avoid using exec with concatenated strings. Use ProcessBuilder with a list of arguments, whitelist allowed commands, and run with least privileges.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    },
+    {
+      "severity": "medium",
+      "category": "injection",
+      "title": "DOM XSS via innerHTML with unescaped user input",
+      "explanation": "submitFeedback builds HTML using innerHTML by directly inserting name.value and feedback.value without escaping. An attacker can inject HTML/JavaScript (e.g., <script>alert(1)</script>) which will be executed in the browser, leading to cross\u2011site scripting.",
+      "affected_files": [
+        "script.js"
+      ],
+      "fix_explanation": "Escape user\u2011provided data before inserting into the DOM, e.g., use textContent or a sanitization library. Build the output using DOM APIs instead of innerHTML.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    },
+    {
+      "severity": "medium",
+      "category": "authentication",
+      "title": "Missing authentication/authorization on server endpoint",
+      "explanation": "The Java server accepts any TCP connection on port 8080, writes the received data to a file and executes processes without verifying the client identity. An unauthenticated attacker can send arbitrary data, trigger command execution, or flood the server.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Implement authentication (e.g., token, TLS client cert) and enforce authorization checks before processing input. Also limit accepted commands.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    },
+    {
+      "severity": "low",
+      "category": "unsafe_file",
+      "title": "Unvalidated file write may lead to log injection",
+      "explanation": "The server writes raw client input to data.txt. Malicious input containing newline or control characters can corrupt log format or be used for injection in downstream log parsers.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Sanitize or encode the input before writing, enforce length limits, and consider using structured logging.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    },
+    {
+      "severity": "low",
+      "category": "exposure",
+      "title": "Error messages expose internal details",
+      "explanation": "Exceptions are printed to standard output with e.getMessage(), potentially revealing stack traces or internal paths to an attacker.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Log errors to a secure logger with appropriate log level, avoid printing stack traces to the client, and provide generic error messages.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed successfully via advanced secondary AI pass."
+    }
+  ]
+}

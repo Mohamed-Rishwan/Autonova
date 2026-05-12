@@ -1,0 +1,336 @@
+{
+  "job_id": "22ddd278-6e9f-4238-8a93-12efd1922004",
+  "functions": [
+    {
+      "function_id": "calculator.c::add",
+      "file_path": "calculator.c",
+      "language": "C",
+      "name": "add",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 3,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "int",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "int",
+          "default_value": ""
+        }
+      ],
+      "return_type": "int",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "int add(int a, int b) { return a + b; }\nint subtract(int a, int b) { return a - b; }\nint multiply(int a, int b) { return a * b; }"
+    },
+    {
+      "function_id": "calculator.c::subtract",
+      "file_path": "calculator.c",
+      "language": "C",
+      "name": "subtract",
+      "class_name": "",
+      "line_start": 2,
+      "line_end": 3,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "int",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "int",
+          "default_value": ""
+        }
+      ],
+      "return_type": "int",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "int subtract(int a, int b) { return a - b; }\nint multiply(int a, int b) { return a * b; }"
+    },
+    {
+      "function_id": "calculator.c::multiply",
+      "file_path": "calculator.c",
+      "language": "C",
+      "name": "multiply",
+      "class_name": "",
+      "line_start": 3,
+      "line_end": 3,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "int",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "int",
+          "default_value": ""
+        }
+      ],
+      "return_type": "int",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "int multiply(int a, int b) { return a * b; }"
+    },
+    {
+      "function_id": "Calculator.java::Calculator.add",
+      "file_path": "Calculator.java",
+      "language": "Java",
+      "name": "add",
+      "class_name": "Calculator",
+      "line_start": 1,
+      "line_end": 5,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "int",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "int",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "public class Calculator {\n    public int add(int a, int b) { return a + b; }\n    public int subtract(int a, int b) { return a - b; }\n    public int multiply(int a, int b) { return a * b; }\n}"
+    },
+    {
+      "function_id": "Calculator.java::Calculator.subtract",
+      "file_path": "Calculator.java",
+      "language": "Java",
+      "name": "subtract",
+      "class_name": "Calculator",
+      "line_start": 2,
+      "line_end": 5,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "int",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "int",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "    public int add(int a, int b) { return a + b; }\n    public int subtract(int a, int b) { return a - b; }\n    public int multiply(int a, int b) { return a * b; }\n}"
+    },
+    {
+      "function_id": "Calculator.java::Calculator.multiply",
+      "file_path": "Calculator.java",
+      "language": "Java",
+      "name": "multiply",
+      "class_name": "Calculator",
+      "line_start": 3,
+      "line_end": 5,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "int",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "int",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "    public int subtract(int a, int b) { return a - b; }\n    public int multiply(int a, int b) { return a * b; }\n}"
+    },
+    {
+      "function_id": "calculator.js::add",
+      "file_path": "calculator.js",
+      "language": "JavaScript",
+      "name": "add",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 4,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "function add(a, b) { return a + b; }\nfunction subtract(a, b) { return a - b; }\nfunction multiply(a, b) { return a * b; }\nmodule.exports = { add, subtract, multiply };"
+    },
+    {
+      "function_id": "calculator.js::subtract",
+      "file_path": "calculator.js",
+      "language": "JavaScript",
+      "name": "subtract",
+      "class_name": "",
+      "line_start": 2,
+      "line_end": 4,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "function subtract(a, b) { return a - b; }\nfunction multiply(a, b) { return a * b; }\nmodule.exports = { add, subtract, multiply };"
+    },
+    {
+      "function_id": "calculator.js::multiply",
+      "file_path": "calculator.js",
+      "language": "JavaScript",
+      "name": "multiply",
+      "class_name": "",
+      "line_start": 3,
+      "line_end": 4,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "function multiply(a, b) { return a * b; }\nmodule.exports = { add, subtract, multiply };"
+    },
+    {
+      "function_id": "calculator.py::add",
+      "file_path": "calculator.py",
+      "language": "Python",
+      "name": "add",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 2,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def add(a, b):\n    return a + b"
+    },
+    {
+      "function_id": "calculator.py::subtract",
+      "file_path": "calculator.py",
+      "language": "Python",
+      "name": "subtract",
+      "class_name": "",
+      "line_start": 4,
+      "line_end": 5,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def subtract(a, b):\n    return a - b"
+    },
+    {
+      "function_id": "calculator.py::multiply",
+      "file_path": "calculator.py",
+      "language": "Python",
+      "name": "multiply",
+      "class_name": "",
+      "line_start": 7,
+      "line_end": 8,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def multiply(a, b):\n    return a * b"
+    }
+  ],
+  "total_count": 12,
+  "language_counts": {
+    "C": 3,
+    "Java": 3,
+    "JavaScript": 3,
+    "Python": 3
+  }
+}

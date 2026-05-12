@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<h2>Doctor Dashboard</h2>
+<h3>Assigned Appointments</h3>
+<table class="table">
+    <thead><tr><th>ID</th><th>Patient</th><th>Date</th><th>Diseases</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+        {% for appt in appointments %}
+        <tr>
+            <td>{{ appt.id }}</td>
+            <td>{{ appt.patient.fullname or appt.patient.email }}</td>
+            <td>{{ appt.date }}</td>
+            <td>{{ appt.diseases }}</td>
+            <td>{{ appt.status }}</td>
+            <td><a href="{{ url_for('update_appointment', id=appt.id) }}" class="btn btn-sm btn-info">Update</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

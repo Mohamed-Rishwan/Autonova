@@ -1,0 +1,19 @@
+        -:    0:Source:process.c
+        -:    1:#include <stdio.h>
+        -:    2:#include <string.h>
+        -:    3:
+       42:    4:int main() {
+        -:    5:    char input[50];
+       42:    6:    if (fgets(input, sizeof(input), stdin) != NULL) {
+        -:    7:        // Remove the newline character from the input
+    #####:    8:        input[strcspn(input, "\n")] = 0;
+    #####:    9:        if (strlen(input) == 0) {
+    #####:   10:            printf("\n"); // Print a newline for empty input
+    #####:   11:            return 0; // Return 0 for empty input
+        -:   12:        }
+    #####:   13:        printf("%s\n", input);
+    #####:   14:        return 0;
+        -:   15:    } else {
+       42:   16:        return 1; // Return non-zero to indicate failure
+        -:   17:    }
+        -:   18:}

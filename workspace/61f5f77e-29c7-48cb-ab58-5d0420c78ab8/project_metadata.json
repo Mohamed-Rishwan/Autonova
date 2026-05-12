@@ -1,0 +1,23 @@
+{
+  "job_id": "61f5f77e-29c7-48cb-ab58-5d0420c78ab8",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "file_count": 8,
+  "languages_detected": [
+    "C",
+    "Java",
+    "JavaScript",
+    "Python"
+  ],
+  "extension_counts": {
+    ".txt": 1,
+    ".html": 1,
+    ".c": 1,
+    ".md": 1,
+    ".js": 1,
+    ".py": 1,
+    ".class": 1,
+    ".java": 1
+  },
+  "created_at": "2026-05-11T07:30:17.024696+00:00"
+}

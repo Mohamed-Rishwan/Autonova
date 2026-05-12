@@ -1,0 +1,35 @@
+{
+  "job_id": "61f5f77e-29c7-48cb-ab58-5d0420c78ab8",
+  "comparisons": [
+    {
+      "function_id": "process.c::main",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 3 failure conditions (Input length > 50 characters (stack overflow), Malformed input with format specifiers, NULL input (unhandled edge case)), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "script.js::submitFeedback",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 4 failure conditions (Server returns non-2xx status code, Browser blocks CORS request, JSON.stringify() throws exception), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "server.java::server.main",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 5 failure conditions (IOException during socket operations, SecurityException when executing external process, FileNotFoundException for 'data.txt'), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    }
+  ],
+  "mismatch_count": 3,
+  "critical_count": 0,
+  "high_count": 3
+}

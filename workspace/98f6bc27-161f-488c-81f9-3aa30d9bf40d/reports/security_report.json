@@ -1,0 +1,48 @@
+{
+  "job_id": "98f6bc27-161f-488c-81f9-3aa30d9bf40d",
+  "generated_at": "2026-04-04T10:56:44.151597+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 3 security issue(s). Fixed 3, 0 remaining.",
+  "scanned_files": 4,
+  "issue_count": 3,
+  "fixed_count": 3,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Insecure password hashing without salt or key stretching",
+      "explanation": "validate_and_hash_password stores passwords using a plain SHA-256 hash without a salt or a work factor. An attacker who obtains the hash can perform offline brute\u2011force or rainbow\u2011table attacks to recover the original password.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a dedicated password\u2011hashing library such as bcrypt, argon2, or PBKDF2 with a per\u2011user random salt and sufficient iterations. Example:\n```\nimport bcrypt\nsalt = bcrypt.gensalt()\nhashed = bcrypt.hashpw(password.encode(), salt)\n```\nStore the resulting hash and verify with bcrypt.checkpw.",
+      "fixed": true,
+      "fix_description": "Use a dedicated password\u2011hashing library such as bcrypt, argon2, or PBKDF2 with a per\u2011user random salt and sufficient iterations. Example:\n```\nimport bcrypt\nsalt = bcrypt.gensalt()\nhashed = bcrypt.hashpw(password.encode(), salt)\n```\nStore the resulting hash and verify with bcrypt.checkpw."
+    },
+    {
+      "severity": "critical",
+      "category": "authentication",
+      "title": "Incorrect password verification logic enables authentication bypass",
+      "explanation": "check_password_match compares the raw password string directly to the stored SHA\u2011256 hash, which will never match for valid credentials and may allow bypass if the stored value is ever a plain password. This flawed logic undermines authentication entirely.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Hash the incoming password using the same algorithm and compare the hashes using a constant\u2011time function. Example:\n```\nimport hmac, hashlib\n\ndef check_password_match(password, stored_hash):\n    computed = hashlib.sha256(password.encode()).hexdigest()\n    return hmac.compare_digest(computed, stored_hash)\n```",
+      "fixed": true,
+      "fix_description": "Hash the incoming password using the same algorithm and compare the hashes using a constant\u2011time function. Example:\n```\nimport hmac, hashlib\n\ndef check_password_match(password, stored_hash):\n    computed = hashlib.sha256(password.encode()).hexdigest()\n    return hmac.compare_digest(computed, stored_hash)\n```"
+    },
+    {
+      "severity": "critical",
+      "category": "authentication",
+      "title": "Predictable session token generation allows token forgery",
+      "explanation": "create_session_token builds a token from a static prefix, the user_id, and the current Unix timestamp. Tokens are easily guessable and lack cryptographic randomness or signing, enabling attackers to forge valid session tokens and hijack user sessions.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Generate tokens using a secure random source and sign them (e.g., JWT with a secret key or using itsdangerous). Example with itsdangerous:\n```\nfrom itsdangerous import URLSafeTimedSerializer\nserializer = URLSafeTimedSerializer(app.config['SECRET_KEY'])\n\ndef create_session_token(user_id):\n    return serializer.dumps({'uid': user_id})\n```",
+      "fixed": true,
+      "fix_description": "Generate tokens using a secure random source and sign them (e.g., JWT with a secret key or using itsdangerous). Example with itsdangerous:\n```\nfrom itsdangerous import URLSafeTimedSerializer\nserializer = URLSafeTimedSerializer(app.config['SECRET_KEY'])\n\ndef create_session_token(user_id):\n    return serializer.dumps({'uid': user_id})\n```"
+    }
+  ]
+}

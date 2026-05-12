@@ -1,0 +1,31 @@
+{
+  "job_id": "a0da0d0e-9a41-45f4-b77e-797babbf8eef",
+  "languages": [
+    "Python"
+  ],
+  "function_count": 5,
+  "class_count": 0,
+  "file_count": 1,
+  "language_counts": {
+    "Python": 5
+  },
+  "complexity": {
+    "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui": 3,
+    "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result": 6,
+    "ADVANCED PROJECT (Rock Paper Scissor).py::play": 29,
+    "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game": 10,
+    "ADVANCED PROJECT (Rock Paper Scissor).py::start_game": 6
+  },
+  "scan_result": {
+    "file_count": 4,
+    "languages": [
+      "Python"
+    ],
+    "dependencies": {},
+    "source_directories": [],
+    "frameworks": [],
+    "build_systems": [
+      "pip"
+    ]
+  }
+}

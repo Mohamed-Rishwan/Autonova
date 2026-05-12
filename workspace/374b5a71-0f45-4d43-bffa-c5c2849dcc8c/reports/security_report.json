@@ -1,0 +1,48 @@
+{
+  "job_id": "374b5a71-0f45-4d43-bffa-c5c2849dcc8c",
+  "generated_at": "2026-04-04T11:04:22.295015+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 3 security issue(s). Fixed 3, 0 remaining.",
+  "scanned_files": 4,
+  "issue_count": 3,
+  "fixed_count": 3,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Predictable session token generation",
+      "explanation": "create_session_token builds a token using only the user_id and current timestamp, making it easily guessable. An attacker who knows a user_id can predict valid session tokens, leading to session hijacking or fixation.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "recommendation": "Use a cryptographically secure random generator, e.g., token = secrets.token_urlsafe(32) and store it server\u2011side with an expiration time.",
+      "fixed": true,
+      "fix_description": "Use a cryptographically secure random generator, e.g., token = secrets.token_urlsafe(32) and store it server\u2011side with an expiration time."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Division by zero in average calculation",
+      "explanation": "calculate_average divides by len(numbers) without checking for an empty list. Supplying an empty \"numbers\" array triggers a ZeroDivisionError, causing a 500 response and possible denial\u2011of\u2011service.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Validate that the list is non\u2011empty before division and return a 400 error if empty, e.g., if not numbers: return jsonify({'error':'list cannot be empty'}),400.",
+      "fixed": true,
+      "fix_description": "Validate that the list is non\u2011empty before division and return a 400 error if empty, e.g., if not numbers: return jsonify({'error':'list cannot be empty'}),400."
+    },
+    {
+      "severity": "low",
+      "category": "unsafe_input",
+      "title": "Missing type validation for numbers list",
+      "explanation": "The endpoint assumes all items in \"numbers\" are numeric. Supplying non\u2011numeric values (e.g., strings) raises a TypeError, leaking stack traces or causing crashes.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "recommendation": "Validate each element is an int or float before summing, or use a try/except block and return a clear error message for invalid input.",
+      "fixed": true,
+      "fix_description": "Validate each element is an int or float before summing, or use a try/except block and return a clear error message for invalid input."
+    }
+  ]
+}

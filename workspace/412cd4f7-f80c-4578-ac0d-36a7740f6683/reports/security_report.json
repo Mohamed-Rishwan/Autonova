@@ -1,0 +1,11 @@
+{
+  "job_id": "412cd4f7-f80c-4578-ac0d-36a7740f6683",
+  "generated_at": "2026-04-04T11:03:22.581494+00:00",
+  "overall_risk": "safe",
+  "summary": "Batch 1 scan failed: 'str' object has no attribute 'get'",
+  "scanned_files": 4,
+  "issue_count": 0,
+  "fixed_count": 0,
+  "unfixed_count": 0,
+  "issues": []
+}

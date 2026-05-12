@@ -1,0 +1,19 @@
+{
+  "job_id": "b359b67a-46d8-4109-a744-0c13029385be",
+  "generated_at": "2026-03-29T11:29:24.850247+00:00",
+  "total_mappings": 2,
+  "mappings": {
+    "calculator.py::add": {
+      "source_file": "calculator.py",
+      "function_name": "add",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "calculator.py::subtract": {
+      "source_file": "calculator.py",
+      "function_name": "subtract",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    }
+  }
+}

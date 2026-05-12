@@ -1,0 +1,6 @@
+{
+  "calculator.py": "Pure-Python arithmetic operations (add, subtract, multiply).",
+  "calculator.c": "C implementation of basic arithmetic operations (add, subtract, multiply).",
+  "Calculator.java": "Java class providing fundamental arithmetic operations (add, subtract, multiply).",
+  "calculator.js": "JavaScript module for performing basic arithmetic (add, subtract, multiply)."
+}

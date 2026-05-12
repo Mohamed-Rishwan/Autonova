@@ -1,0 +1,6 @@
+[03:52:25 UTC] [UPLOAD] Repo URL accepted: https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git
+[03:52:25 UTC] [INGESTION] Pipeline started - input_type=repo, input=https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git
+[03:52:25 UTC] [INGESTION] Starting Git clone: https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git
+[03:52:25 UTC] [INGESTION] Cloning https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git (shallow, timeout=120s)...
+[03:52:25 UTC] [ERROR] Git clone failed: Cmd('git') failed due to: '"kill_after_timeout" feature is not supported on Windows.'
+  cmdline: git clone -v --depth=1 -- https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git R:\ntmr\claude\workspace\567aa4b0-4cc4-4939-8ac3-4fccb4613d68\input_project

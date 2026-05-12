@@ -1,0 +1,17 @@
+{
+  "job_id": "1666586d-721d-4be8-b1fd-2b1c874fc7ce",
+  "comparisons": [
+    {
+      "function_id": "app.py::add",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "operator_mismatch",
+      "severity": "critical",
+      "explanation": "Intent suggests addition, but implementation uses subtraction operator ('-' instead of '+').",
+      "suggested_fix": "Replace '-' operator with '+' to match the intended addition operation."
+    }
+  ],
+  "mismatch_count": 1,
+  "critical_count": 1,
+  "high_count": 0
+}

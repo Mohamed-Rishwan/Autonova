@@ -1,0 +1,19 @@
+[17:02:22 UTC] [UPLOAD] 18 files received, ingestion queued.
+[17:02:22 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[17:02:22 UTC] [INGESTION] Copying folder files to workspace...
+[17:02:22 UTC] [INGESTION] Folder ingestion complete: 18 files copied.
+[17:02:22 UTC] [INGESTION] Workspace ready - 18 files in extracted_project/
+[17:02:22 UTC] [INGESTION] Handoff -> SCANNING (Phase 3)
+[17:02:22 UTC] [SCAN] Project understanding started...
+[17:02:22 UTC] [SCAN] Languages detected: Python
+[17:02:22 UTC] [SCAN] Build systems: pip
+[17:02:22 UTC] [SCAN] Frameworks: Flask
+[17:02:22 UTC] [SCAN] Entry points: 1 found
+[17:02:22 UTC] [SCAN] Test directories: none
+[17:02:22 UTC] [SCAN] Dependencies: 5 packages detected
+[17:02:22 UTC] [SCAN] Handoff -> ANALYZING (Phase 4)
+[17:02:22 UTC] [TOOLS] Tool detection started...
+[17:02:22 UTC] [TOOLS] Primary language: Python
+[17:02:22 UTC] [TOOLS] Docker image: autonova-python-runner
+[17:02:22 UTC] [TOOLS] Python: test=pytest, coverage=coverage.py, build=pip, test_files=0
+[17:02:22 UTC] [TOOLS] Handoff -> GENERATING_TESTS (Phase 6)

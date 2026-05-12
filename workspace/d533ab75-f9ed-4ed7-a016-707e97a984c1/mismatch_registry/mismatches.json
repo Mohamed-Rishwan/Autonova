@@ -1,0 +1,26 @@
+{
+  "job_id": "d533ab75-f9ed-4ed7-a016-707e97a984c1",
+  "comparisons": [
+    {
+      "function_id": "calculator.py::add",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (Type error for non-numeric input, Overflow error for large input values), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    },
+    {
+      "function_id": "calculator.py::subtract",
+      "comparison_status": "mismatch",
+      "has_mismatch": true,
+      "mismatch_type": "missing_error_handling",
+      "severity": "high",
+      "explanation": "Intent specifies 2 failure conditions (Type error for non-numeric input, Overflow error for large input values), but the implementation has no error handling (no try/except, no raises).",
+      "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+    }
+  ],
+  "mismatch_count": 2,
+  "critical_count": 0,
+  "high_count": 2
+}

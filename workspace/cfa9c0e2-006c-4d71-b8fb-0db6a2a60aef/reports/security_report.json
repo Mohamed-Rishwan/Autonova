@@ -1,0 +1,9 @@
+{
+  "job_id": "cfa9c0e2-006c-4d71-b8fb-0db6a2a60aef",
+  "generated_at": "2026-04-01T21:42:52.547576+00:00",
+  "overall_risk": "safe",
+  "summary": "Batch 1 scan failed: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}",
+  "scanned_files": 1,
+  "issue_count": 0,
+  "issues": []
+}

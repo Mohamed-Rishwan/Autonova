@@ -1,0 +1,209 @@
+{
+  "job_id": "b3be2336-04a7-4ee5-8368-1d90f5081ff1",
+  "generated_at": "2026-04-08T22:03:26.972173+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 81.66,
+    "total_tests": 9,
+    "passed_tests": 9,
+    "failed_tests": 0,
+    "pass_rate": 100.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 8
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 3,
+    "summary": "Detected 3 security issue(s). Fixed 3, 0 remaining."
+  },
+  "improvement_history": {
+    "total_iterations": 8,
+    "improvement_pct": 60.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 5,
+        "total": 5,
+        "coverage": 100.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 7,
+        "failed": 2,
+        "total": 9,
+        "coverage": 80.0,
+        "pass_rate": 77.78,
+        "failure_rate": 22.22,
+        "build_ok": false,
+        "improvement_pct": 46.67
+      },
+      {
+        "iteration": 3,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "coverage": 80.0,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 60.0
+      },
+      {
+        "iteration": 4,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "coverage": 80.0,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 60.0
+      },
+      {
+        "iteration": 5,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "coverage": 81.66,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 60.0
+      },
+      {
+        "iteration": 6,
+        "passed": 12,
+        "failed": 2,
+        "total": 14,
+        "coverage": 81.66,
+        "pass_rate": 85.71,
+        "failure_rate": 14.29,
+        "build_ok": false,
+        "improvement_pct": 51.43
+      },
+      {
+        "iteration": 7,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "coverage": 81.66,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 60.0
+      },
+      {
+        "iteration": 8,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "coverage": 81.66,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": false,
+        "improvement_pct": 60.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 98.75,
+    "verdict": "ready",
+    "summary": "Project is deployment-ready with a readiness score of 98.8%. All major quality gates have been passed.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Code coverage: 81.7%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "All 3 security issue(s) were auto-fixed."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "No dependency manifests detected (project is self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Build check passed internally."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 5.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "9/9 tests passing (100.0% pass rate, 0.0% failure rate)."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 3,
+    "intents_generated": 3,
+    "behaviors_analyzed": 3,
+    "mismatches_detected": 3,
+    "mismatch_details": [
+      {
+        "function_id": "process.c::main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Input exceeding 50 characters (stack corruption), Input containing format specifiers (%s, %d) causing printf() errors, NULL input (though unlikely in console scenarios)), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "script.js::submitFeedback",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Network request fails (server down, CORS issues), Invalid JSON serialization, DOM elements not found in document), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "server.java::server.main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 5 failure conditions (Port 8080 unavailable, File system write failure, Python execution failure), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

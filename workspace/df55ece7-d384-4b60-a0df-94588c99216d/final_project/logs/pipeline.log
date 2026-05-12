@@ -1,0 +1,288 @@
+[19:31:17 UTC] [UPLOAD] ZIP saved (1,493 bytes), extraction queued.
+[19:31:17 UTC] [INGESTION] Pipeline started - input_type=zip, input=calc.zip
+[19:31:17 UTC] [INGESTION] Extracting ZIP archive...
+[19:31:17 UTC] [INGESTION] ZIP extraction complete: 4 files extracted.
+[19:31:17 UTC] [INGESTION] Workspace ready - 4 files in input_project/
+[19:31:17 UTC] [INGESTION] Languages detected: ['C', 'Java', 'JavaScript', 'Python']
+[19:31:17 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[19:31:17 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[19:31:17 UTC] [ANALYSIS] Languages detected: Python, Java, C, JavaScript
+[19:31:17 UTC] [ANALYSIS] Extracted 16 functions and 1 classes from 4 files
+[19:31:17 UTC] [ANALYSIS] Running static analysis...
+[19:31:17 UTC] [ANALYSIS] Static analysis complete - 4 files, 0 frameworks, 0 build systems
+[19:31:17 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[19:31:17 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[19:31:17 UTC] [INTENT] Phase 3 - Intent Generation started...
+[19:31:17 UTC] [INTENT] Generating intent for 16 functions across 4 files (1 LLM call per file)
+[19:31:17 UTC] [INTENT] [1/4] Processing calculator.c (4 functions)...
+[19:31:17 UTC] [RATE] Est 3014 tokens (in~514, out~2500). Window: 0/12000
+[19:31:19 UTC] [RATE] Actual tokens: 1132. Window: 1132/12000
+[19:31:19 UTC] [INTENT] [1/4] Got 4 intents from calculator.c (1132 tokens)
+[19:31:19 UTC] [INTENT] [2/4] Processing Calculator.java (4 functions)...
+[19:31:19 UTC] [RATE] Est 3178 tokens (in~678, out~2500). Window: 1132/12000
+[19:31:20 UTC] [RATE] Actual tokens: 1159. Window: 2291/12000
+[19:31:20 UTC] [INTENT] [2/4] Got 4 intents from Calculator.java (1159 tokens)
+[19:31:20 UTC] [INTENT] [3/4] Processing calculator.js (4 functions)...
+[19:31:20 UTC] [RATE] Est 3075 tokens (in~575, out~2500). Window: 2291/12000
+[19:31:22 UTC] [RATE] Actual tokens: 1175. Window: 3466/12000
+[19:31:22 UTC] [INTENT] [3/4] Got 4 intents from calculator.js (1175 tokens)
+[19:31:22 UTC] [INTENT] [4/4] Processing calculator.py (4 functions)...
+[19:31:22 UTC] [RATE] Est 2904 tokens (in~404, out~2500). Window: 3466/12000
+[19:31:24 UTC] [RATE] Actual tokens: 971. Window: 4437/12000
+[19:31:24 UTC] [INTENT] [4/4] Got 4 intents from calculator.py (971 tokens)
+[19:31:24 UTC] [INTENT] Phase 3 complete. Generated 16 intents. Saved to intent_registry/intents.json
+[19:31:24 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[19:31:24 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[19:31:24 UTC] [BEHAVIOR] Extracting behavior for 16 functions...
+[19:31:24 UTC] [BEHAVIOR] Progress: 16/16 functions analyzed
+[19:31:24 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 16 functions. Saved to behavior_registry/behaviors.json
+[19:31:24 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[19:31:24 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[19:31:24 UTC] [COMPARE] Comparing 16 functions (intents: 16, behaviors: 16)
+[19:31:24 UTC] [COMPARE] Phase 5 complete. Compared 16 functions. Mismatches: 7 (critical: 0, high: 7). Saved to mismatch_registry/mismatches.json
+[19:31:24 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[19:31:24 UTC] [TESTGEN] Test generation started (model: llama-3.3-70b-versatile)...
+[19:31:24 UTC] [TESTGEN] Languages to test: ['Python', 'Java', 'C', 'JavaScript']
+[19:31:24 UTC] [TESTGEN] Target: Python | Framework: pytest
+[19:31:24 UTC] [TESTGEN] Function-by-function mode: 4 functions to cover.
+[19:31:24 UTC] [TESTGEN] calculator.py: 4 function(s)
+[19:31:24 UTC] [RATE] Est 2903 tokens (in~403, out~2500). Window: 4437/12000
+[19:31:25 UTC] [RATE] Actual tokens: 725. Window: 5162/12000
+[19:31:25 UTC] [TESTGEN] calculator.py batch (1 fns): 725 tokens
+[19:31:25 UTC] [RATE] Est 2910 tokens (in~410, out~2500). Window: 5162/12000
+[19:31:26 UTC] [RATE] Actual tokens: 683. Window: 5845/12000
+[19:31:26 UTC] [TESTGEN] calculator.py batch (1 fns): 683 tokens
+[19:31:26 UTC] [RATE] Est 2906 tokens (in~406, out~2500). Window: 5845/12000
+[19:31:28 UTC] [RATE] Actual tokens: 635. Window: 6480/12000
+[19:31:28 UTC] [TESTGEN] calculator.py batch (1 fns): 635 tokens
+[19:31:28 UTC] [RATE] Est 2845 tokens (in~345, out~2500). Window: 6480/12000
+[19:31:29 UTC] [RATE] Actual tokens: 550. Window: 7030/12000
+[19:31:29 UTC] [TESTGEN] calculator.py batch (1 fns): 550 tokens
+[19:31:29 UTC] [TESTGEN] Generated: tests/test_generated.py (147 lines, 31 test functions, 4 source functions covered)
+[19:31:29 UTC] [TESTGEN] Test mapping saved: test_mapping.json (4 entries)
+[19:31:29 UTC] [TESTGEN] [Python] 3 functions with intent mismatches included.
+[19:31:29 UTC] [TESTGEN] Target: Java | Framework: junit
+[19:31:29 UTC] [TESTGEN] Function-by-function mode: 4 functions to cover.
+[19:31:29 UTC] [TESTGEN] Calculator.java: 4 function(s)
+[19:31:29 UTC] [RATE] Est 2979 tokens (in~479, out~2500). Window: 7030/12000
+[19:31:29 UTC] [TESTGEN] Batch error for Calculator.java: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99736, Requested 926. Please try again in 9m31.968s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:31:29 UTC] [RATE] Est 2974 tokens (in~474, out~2500). Window: 10009/12000
+[19:31:29 UTC] [RATE] Budget reached: 10009/11800. Waiting 60s...
+[19:32:30 UTC] [TESTGEN] Batch error for Calculator.java: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99666, Requested 809. Please try again in 6m50.4s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:32:30 UTC] [RATE] Est 2961 tokens (in~461, out~2500). Window: 2974/12000
+[19:32:30 UTC] [TESTGEN] Batch error for Calculator.java: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99665, Requested 792. Please try again in 6m34.848s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:32:30 UTC] [RATE] Est 2950 tokens (in~450, out~2500). Window: 5935/12000
+[19:32:31 UTC] [TESTGEN] Batch error for Calculator.java: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99665, Requested 854. Please try again in 7m28.416s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:32:31 UTC] [TESTGEN] [Java] No test bodies generated -- trying whole-file fallback.
+[19:32:31 UTC] [TESTGEN] Fallback: 1 source files -> LLM (llama-3.3-70b-versatile)...
+[19:32:31 UTC] [RATE] Est 2716 tokens (in~216, out~2500). Window: 8885/12000
+[19:32:31 UTC] [TESTGEN] Fallback error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99664, Requested 568. Please try again in 3m20.448s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:32:31 UTC] [TESTGEN] Target: C | Framework: gcc_harness
+[19:32:31 UTC] [TESTGEN] Function-by-function mode: 4 functions to cover.
+[19:32:31 UTC] [TESTGEN] calculator.c: 4 function(s)
+[19:32:31 UTC] [RATE] Est 2999 tokens (in~499, out~2500). Window: 11601/12000
+[19:32:31 UTC] [RATE] Budget reached: 11601/11800. Waiting 60s...
+[19:33:32 UTC] [TESTGEN] Batch error for calculator.c: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99594, Requested 921. Please try again in 7m24.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:33:32 UTC] [RATE] Est 2990 tokens (in~490, out~2500). Window: 2999/12000
+[19:33:32 UTC] [TESTGEN] Batch error for calculator.c: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99594, Requested 906. Please try again in 7m12s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:33:32 UTC] [RATE] Est 2979 tokens (in~479, out~2500). Window: 5989/12000
+[19:33:32 UTC] [TESTGEN] Batch error for calculator.c: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99593, Requested 812. Please try again in 5m49.919999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:33:32 UTC] [RATE] Est 2971 tokens (in~471, out~2500). Window: 8968/12000
+[19:33:32 UTC] [RATE] Budget reached: 8968/11800. Waiting 60s...
+[19:34:33 UTC] [TESTGEN] Batch error for calculator.c: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99523, Requested 914. Please try again in 6m17.568s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:34:33 UTC] [TESTGEN] [C] No test bodies generated -- trying whole-file fallback.
+[19:34:33 UTC] [TESTGEN] Fallback: 1 source files -> LLM (llama-3.3-70b-versatile)...
+[19:34:33 UTC] [RATE] Est 2808 tokens (in~308, out~2500). Window: 2971/12000
+[19:34:33 UTC] [TESTGEN] Fallback error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99523, Requested 773. Please try again in 4m15.744s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:34:33 UTC] [TESTGEN] Target: JavaScript | Framework: jest
+[19:34:33 UTC] [TESTGEN] Function-by-function mode: 4 functions to cover.
+[19:34:33 UTC] [TESTGEN] calculator.js: 4 function(s)
+[19:34:33 UTC] [RATE] Est 2987 tokens (in~487, out~2500). Window: 5779/12000
+[19:34:34 UTC] [TESTGEN] Batch error for calculator.js: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99522, Requested 927. Please try again in 6m27.936s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:34:34 UTC] [RATE] Est 2979 tokens (in~479, out~2500). Window: 8766/12000
+[19:34:34 UTC] [TESTGEN] Batch error for calculator.js: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99522, Requested 835. Please try again in 5m8.448s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:34:34 UTC] [RATE] Est 2968 tokens (in~468, out~2500). Window: 11745/12000
+[19:34:34 UTC] [RATE] Budget reached: 11745/11800. Waiting 60s...
+[19:35:35 UTC] [TESTGEN] Batch error for calculator.js: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99452, Requested 937. Please try again in 5m36.096s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:35:35 UTC] [RATE] Est 2957 tokens (in~457, out~2500). Window: 2968/12000
+[19:35:35 UTC] [TESTGEN] Batch error for calculator.js: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99451, Requested 888. Please try again in 4m52.895999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:35:35 UTC] [TESTGEN] [JavaScript] No test bodies generated -- trying whole-file fallback.
+[19:35:35 UTC] [TESTGEN] Fallback: 1 source files -> LLM (llama-3.3-70b-versatile)...
+[19:35:35 UTC] [RATE] Est 2810 tokens (in~310, out~2500). Window: 5925/12000
+[19:35:36 UTC] [TESTGEN] Fallback error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99451, Requested 682. Please try again in 1m54.912s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:35:36 UTC] [TESTGEN] 31 test functions generated across 1 file(s)
+[19:35:36 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[19:35:36 UTC] [RUNNER] Test execution started...
+[19:35:36 UTC] [RUNNER] No tool profile. Using defaults.
+[19:35:36 UTC] [RUNNER] Language: Python | Framework: pytest
+[SETUP] Created tests\__init__.py for Python package import
+[19:35:36 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[19:35:36 UTC] [RUNNER] [Python] Running tests...
+[19:35:38 UTC] [RUNNER] [Python] >> =========================== short test summary info ============================
+[19:35:38 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_add_overflow - Failed: DID NOT RAISE <cl...
+[19:35:38 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_subtract_overflow - Failed: DID NOT RAIS...
+[19:35:38 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_subtract_underflow - Failed: DID NOT RAI...
+[19:35:38 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_error_non_numeric - Failed: DID...
+[19:35:38 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_error_non_numeric_b - Failed: D...
+[19:35:38 UTC] [RUNNER] [Python] >> FAILED tests/test_generated.py::test_multiply_error_overflow - Failed: DID NO...
+[19:35:38 UTC] [RUNNER] [Python] >> 6 failed, 44 passed in 0.39s
+[19:35:38 UTC] [RUNNER] [Python] passed=44, failed=6, cov=0.0%
+[SETUP] Auto-generated pom.xml for Java project
+[SETUP] Copied Calculator.java -> src/main/java/
+[19:35:38 UTC] [RUNNER] [Java] Image: autonova-java-runner
+[19:35:38 UTC] [RUNNER] [Java] Running tests...
+[19:36:17 UTC] [RUNNER] [Java] WARNING: Docker produced empty output
+[19:36:17 UTC] [RUNNER] [Java] passed=0, failed=0, cov=0.0%
+[19:36:17 UTC] [RUNNER] [C] Image: autonova-c-runner
+[19:36:17 UTC] [RUNNER] [C] Running tests...
+[19:36:18 UTC] [RUNNER] [C] WARNING: Docker produced empty output
+[19:36:18 UTC] [RUNNER] [C] passed=0, failed=0, cov=0.0%
+[SETUP] Auto-generated package.json with Jest
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[19:36:18 UTC] [RUNNER] [JavaScript] Image: autonova-node-runner
+[19:36:18 UTC] [RUNNER] [JavaScript] Running tests...
+[19:37:26 UTC] [RUNNER] [JavaScript] >> npm notice
+[19:37:26 UTC] [RUNNER] [JavaScript] >> No tests found, exiting with code 0
+[19:37:26 UTC] [RUNNER] [JavaScript] >> ----------|---------|----------|---------|---------|-------------------
+[19:37:26 UTC] [RUNNER] [JavaScript] >> File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+[19:37:26 UTC] [RUNNER] [JavaScript] >> ----------|---------|----------|---------|---------|-------------------
+[19:37:26 UTC] [RUNNER] [JavaScript] >> All files |       0 |        0 |       0 |       0 |                   
+[19:37:26 UTC] [RUNNER] [JavaScript] >> ----------|---------|----------|---------|---------|-------------------
+[19:37:26 UTC] [RUNNER] [JavaScript] >> Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[19:37:26 UTC] [RUNNER] [JavaScript] passed=0, failed=0, cov=0.0%
+[19:37:26 UTC] [RUNNER] E   Failed: DID NOT RAISE <class 'TypeError'>
+[19:37:26 UTC] [RUNNER] ______________________ test_multiply_error_non_numeric_b _______________________
+[19:37:26 UTC] [RUNNER] tests/test_generated.py:104: in test_multiply_error_non_numeric_b
+[19:37:26 UTC] [RUNNER]     with pytest.raises(TypeError):
+[19:37:26 UTC] [RUNNER]          ^^^^^^^^^^^^^^^^^^^^^^^^
+[19:37:26 UTC] [RUNNER] E   Failed: DID NOT RAISE <class 'TypeError'>
+[19:37:26 UTC] [RUNNER] _________________________ test_multiply_error_overflow _________________________
+[19:37:26 UTC] [RUNNER] tests/test_generated.py:108: in test_multiply_error_overflow
+[19:37:26 UTC] [RUNNER]     with pytest.raises(OverflowError):
+[19:37:26 UTC] [RUNNER]          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[19:37:26 UTC] [RUNNER] E   Failed: DID NOT RAISE <class 'OverflowError'>
+[19:37:26 UTC] [RUNNER] =========================== short test summary info ============================
+[19:37:26 UTC] [RUNNER] FAILED tests/test_generated.py::test_add_overflow - Failed: DID NOT RAISE <cl...
+[19:37:26 UTC] [RUNNER] FAILED tests/test_generated.py::test_subtract_overflow - Failed: DID NOT RAIS...
+[19:37:26 UTC] [RUNNER] FAILED tests/test_generated.py::test_subtract_underflow - Failed: DID NOT RAI...
+[19:37:26 UTC] [RUNNER] FAILED tests/test_generated.py::test_multiply_error_non_numeric - Failed: DID...
+[19:37:26 UTC] [RUNNER] FAILED tests/test_generated.py::test_multiply_error_non_numeric_b - Failed: D...
+[19:37:26 UTC] [RUNNER] FAILED tests/test_generated.py::test_multiply_error_overflow - Failed: DID NO...
+[19:37:26 UTC] [RUNNER] 6 failed, 44 passed in 0.39s
+[19:37:26 UTC] [RUNNER] === Java ===
+[19:37:26 UTC] [RUNNER] === C ===
+[19:37:26 UTC] [RUNNER] === JavaScript ===
+[19:37:26 UTC] [RUNNER] npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+[19:37:26 UTC] [RUNNER] npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[19:37:26 UTC] [RUNNER] added 353 packages, and audited 354 packages in 54s
+[19:37:26 UTC] [RUNNER] 33 packages are looking for funding
+[19:37:26 UTC] [RUNNER]   run `npm fund` for details
+[19:37:26 UTC] [RUNNER] found 0 vulnerabilities
+[19:37:26 UTC] [RUNNER] npm notice
+[19:37:26 UTC] [RUNNER] npm notice New major version of npm available! 10.8.2 -> 11.12.1
+[19:37:26 UTC] [RUNNER] npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.12.1
+[19:37:26 UTC] [RUNNER] npm notice To update run: npm install -g npm@11.12.1
+[19:37:26 UTC] [RUNNER] npm notice
+[19:37:26 UTC] [RUNNER] No tests found, exiting with code 0
+[19:37:26 UTC] [RUNNER] ----------|---------|----------|---------|---------|-------------------
+[19:37:26 UTC] [RUNNER] File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+[19:37:26 UTC] [RUNNER] ----------|---------|----------|---------|---------|-------------------
+[19:37:26 UTC] [RUNNER] All files |       0 |        0 |       0 |       0 |                   
+[19:37:26 UTC] [RUNNER] ----------|---------|----------|---------|---------|-------------------
+[19:37:26 UTC] [RUNNER] Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+[19:37:26 UTC] [RUNNER] Results: passed=44, failed=6, total=50, coverage=0.0%, pass_rate=88.0%, failure_rate=12.0%, build=FAIL
+[19:37:26 UTC] [RUNNER] Saved: test_report.json
+[19:37:26 UTC] [RUNNER] Saved: coverage_report.json
+[19:37:26 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=12.0% > 5.0%). Entering improvement loop.
+[19:37:26 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[19:37:26 UTC] [IMPROVE] Improvement loop started (max 10 iterations).
+[19:37:26 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[19:37:26 UTC] [IMPROVE] Languages to improve: ['Python', 'Java', 'C', 'JavaScript']
+[SETUP] Wrote babel.config.js and jest.config.js for JavaScript
+[19:37:26 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[19:37:28 UTC] [IMPROVE] [Python] passed=44, failed=6, cov=0.0%
+[19:38:02 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[19:38:02 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[19:38:13 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[19:38:13 UTC] [IMPROVE] i1: passed=44, failed=6, cov=0.0%, pass_rate=88.0%, fail=12.0%
+[19:38:13 UTC] [IMPROVE] Fixing Python (failed=6, cov=0.0%)...
+[19:38:13 UTC] [IMPROVE] Failing functions identified: add, subtract, multiply
+[19:38:13 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=unknown
+[19:38:13 UTC] [RATE] Est 4368 tokens (in~1868, out~2500). Window: 0/12000
+[19:38:13 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99271, Requested 1980. Please try again in 18m0.864s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:38:13 UTC] [IMPROVE] No changes across all languages (streak=1/3).
+[19:38:13 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[19:38:16 UTC] [IMPROVE] [Python] passed=44, failed=6, cov=0.0%
+[19:38:47 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[19:38:48 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[19:38:59 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[19:38:59 UTC] [IMPROVE] i2: passed=44, failed=6, cov=0.0%, pass_rate=88.0%, fail=12.0%
+[19:38:59 UTC] [IMPROVE] Fixing Python (failed=6, cov=0.0%)...
+[19:38:59 UTC] [IMPROVE] Failing functions identified: add, subtract, multiply
+[19:38:59 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=unknown
+[19:38:59 UTC] [RATE] Est 4368 tokens (in~1868, out~2500). Window: 4368/12000
+[19:39:00 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99217, Requested 1980. Please try again in 17m14.208s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:39:00 UTC] [IMPROVE] No changes across all languages (streak=2/3).
+[19:39:00 UTC] [IMPROVE] --- Iteration 3 (target: cov>=95.0%, fail<=5.0%) ---
+[19:39:01 UTC] [IMPROVE] [Python] passed=44, failed=6, cov=0.0%
+[19:39:32 UTC] [IMPROVE] [Java] passed=0, failed=0, cov=0.0%
+[19:39:33 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[19:39:44 UTC] [IMPROVE] [JavaScript] passed=0, failed=0, cov=0.0%
+[19:39:44 UTC] [IMPROVE] i3: passed=44, failed=6, cov=0.0%, pass_rate=88.0%, fail=12.0%
+[19:39:44 UTC] [IMPROVE] Fixing Python (failed=6, cov=0.0%)...
+[19:39:44 UTC] [IMPROVE] Failing functions identified: add, subtract, multiply
+[19:39:44 UTC] [REFACTOR] Context: 1 source file(s), 1 test file(s), failure_type=unknown
+[19:39:44 UTC] [RATE] Est 4368 tokens (in~1868, out~2500). Window: 0/12000
+[19:39:44 UTC] [REFACTOR] Gemini API error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99165, Requested 1980. Please try again in 16m29.28s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:39:44 UTC] [IMPROVE] No changes across all languages (streak=3/3).
+[19:39:44 UTC] [IMPROVE] No further improvements available. Stopping.
+[19:39:44 UTC] [IMPROVE] Final: coverage=0.0%, pass_rate=88.0%, improvement=0.0%
+[19:39:44 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[19:39:44 UTC] [SEC] Security analysis started (Groq LLM)...
+[19:39:44 UTC] [SEC] Scanning 2 files (Python)...
+[19:39:44 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[19:39:44 UTC] [SEC] Batch 1/1: 2 file(s)...
+[19:39:44 UTC] [RATE] Est 4055 tokens (in~1555, out~2500). Window: 4368/12000
+[19:39:45 UTC] [SEC] Batch 1 Groq error: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99165, Requested 1735. Please try again in 12m57.599999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:39:45 UTC] [SEC] Overall risk: SAFE
+[19:39:45 UTC] [SEC] Issues found: 0
+[19:39:45 UTC] [SEC] Batch 1 scan failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99165, Requested 1735. Please try again in 12m57.599999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[19:39:45 UTC] [SEC] Report saved: security_report.json
+[19:39:45 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[19:39:45 UTC] [DEPLOY] Deployment readiness evaluation started...
+[19:39:45 UTC] [DEPLOY] Score: 42.5% -- NOT_READY
+[19:39:45 UTC] [DEPLOY]   [FAIL] Code Coverage (15%): 0/100 -- Code coverage: 0.0%. Coverage not measured or no tests found.
+[19:39:45 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- No security issues detected.
+[19:39:45 UTC] [DEPLOY]   [PASS] Dependency Health (10%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[19:39:45 UTC] [DEPLOY]   [FAIL] Code Quality / Build (20%): 0/100 -- Build failed or was not executed.
+[19:39:45 UTC] [DEPLOY]   [FAIL] Documentation Completeness (10%): 0/100 -- No README or documentation directory found.
+[19:39:45 UTC] [DEPLOY]   [PASS] Test Stability (20%): 75/100 -- 44/50 tests passing (88.0% pass rate, 12.0% failure rate).
+[19:39:45 UTC] [DEPLOY]   [PASS] Configuration Files (5%): 50/100 -- No explicit config files detected.
+[19:39:45 UTC] [DEPLOY] Project is not deployment-ready (score 42.5%). Critical gaps: Code Coverage, Code Quality / Build, Documentation Completeness. Recommended actions: increase test coverage to at least 80%; fix build failures and ensure clean compilation; add a README with setup and usage instructions.
+[19:39:45 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[19:39:45 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[19:39:45 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[19:39:45 UTC] [DOCS] 16/16 functions need documentation.
+[19:39:45 UTC] [RATE] Est 2913 tokens (in~413, out~2500). Window: 8423/12000
+[19:39:52 UTC] [RATE] Actual tokens: 978. Window: 9401/12000
+[19:39:52 UTC] [DOCS] C batch 1: 4/4 docs generated (978 tokens)
+[19:39:52 UTC] [RATE] Est 3065 tokens (in~565, out~2500). Window: 9401/12000
+[19:39:52 UTC] [RATE] Budget reached: 9401/11800. Waiting 60s...
+[19:40:57 UTC] [RATE] Actual tokens: 1083. Window: 1083/12000
+[19:40:57 UTC] [DOCS] Java batch 1: 4/4 docs generated (1083 tokens)
+[19:40:57 UTC] [RATE] Est 2966 tokens (in~466, out~2500). Window: 1083/12000
+[19:41:00 UTC] [RATE] Actual tokens: 923. Window: 2006/12000
+[19:41:00 UTC] [DOCS] JavaScript batch 1: 4/4 docs generated (923 tokens)
+[19:41:00 UTC] [RATE] Est 2794 tokens (in~294, out~2500). Window: 2006/12000
+[19:41:04 UTC] [RATE] Actual tokens: 751. Window: 2757/12000
+[19:41:04 UTC] [DOCS] Python batch 1: 4/4 docs generated (751 tokens)
+[19:41:04 UTC] [RATE] Est 1138 tokens (in~138, out~1000). Window: 2757/12000
+[19:41:07 UTC] [RATE] Actual tokens: 213. Window: 2970/12000
+[19:41:07 UTC] [DOCS] Module docs generated for 4 modules (213 tokens).
+[19:41:07 UTC] [RATE] Est 597 tokens (in~97, out~500). Window: 2970/12000
+[19:41:13 UTC] [DOCS] Project summary error: Error code: 503 - {'error': {'message': 'moonshotai/kimi-k2-instruct is currently over capacity. Please try again and back off exponentially. Visit https://groqstatus.com to see if there is an active incident.', 'type': 'internal_server_error'}}. Continuing...
+[19:41:13 UTC] [DOCS] Test documentation generated (2 test files documented).
+[19:41:13 UTC] [DOCS] Iteration summary generated (3 iterations).
+[19:41:13 UTC] [DOCS] Documentation generation complete. 16 functions, 4 modules documented.
+[19:41:13 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[19:41:13 UTC] [REPORT] Final report generation started...

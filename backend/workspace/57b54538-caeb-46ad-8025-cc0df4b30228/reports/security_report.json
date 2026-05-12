@@ -1,0 +1,50 @@
+{
+  "job_id": "57b54538-caeb-46ad-8025-cc0df4b30228",
+  "generated_at": "2026-03-07T01:57:00.640466+00:00",
+  "overall_risk": "medium",
+  "summary": "The application has several security vulnerabilities, including a hardcoded SECRET_KEY, unvalidated user input, and insecure file paths. These vulnerabilities could be exploited by attackers to compromise the security of the application. It is recommended to address these issues to ensure the security of the application.",
+  "scanned_files": 4,
+  "issue_count": 4,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "hardcoded_secret",
+      "title": "Hardcoded SECRET_KEY",
+      "explanation": "The SECRET_KEY is hardcoded in the app.py file. This key should be kept secret and not committed to version control. If an attacker gains access to this key, they can compromise the security of the application.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Store the SECRET_KEY as an environment variable or in a secure configuration file."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Unvalidated User Input",
+      "explanation": "The application does not validate user input properly. For example, in the register function, the email and password are not validated before being used to create a new user. This could lead to potential security vulnerabilities such as SQL injection or cross-site scripting (XSS).",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Use Flask-WTF to validate user input and ensure that all input is sanitized before being used in the application."
+    },
+    {
+      "severity": "low",
+      "category": "misconfiguration",
+      "title": "DEBUG Mode",
+      "explanation": "The application is running in debug mode. This can pose a security risk if the application is deployed to a production environment, as it can provide valuable information to attackers.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Set DEBUG to False in production to prevent potential security vulnerabilities."
+    },
+    {
+      "severity": "medium",
+      "category": "insecure_file",
+      "title": "Insecure File Path",
+      "explanation": "The application uses an absolute file path to connect to the database. This can pose a security risk if the file path is not properly secured.",
+      "affected_files": [
+        "app.py"
+      ],
+      "recommendation": "Use a relative file path or a secure configuration file to connect to the database."
+    }
+  ]
+}

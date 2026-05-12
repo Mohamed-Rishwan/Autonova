@@ -1,0 +1,167 @@
+[19:09:30 UTC] [UPLOAD] 3 files received (0 skipped), ingestion queued.
+[19:09:30 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[19:09:30 UTC] [INGESTION] Copying folder files to workspace...
+[19:09:30 UTC] [INGESTION] Folder ingestion complete: 3 files copied.
+[19:09:30 UTC] [INGESTION] Workspace ready - 3 files in input_project/
+[19:09:30 UTC] [INGESTION] Languages detected: ['Python']
+[19:09:30 UTC] [DEPENDENCY] Scanning project for dependencies...
+[19:09:30 UTC] [DEPENDENCY] Detected languages: ['Python']
+[19:09:30 UTC] [DEPENDENCY] Scanning Python dependencies...
+[19:09:38 UTC] [DEPENDENCY] Python: requirements.txt generated via pipreqs (1 packages)
+[19:09:38 UTC] [DEPENDENCY]   > Flask==3.1.3
+[19:09:38 UTC] [DEPENDENCY] Scan report saved: dependency_scan.json
+[19:09:38 UTC] [DEPENDENCY] Dependency scan complete.
+[19:09:38 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[19:09:38 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[19:09:38 UTC] [ANALYSIS] Languages detected: Python
+[19:09:38 UTC] [ANALYSIS] Extracted 8 functions and 1 classes from 3 files
+[19:09:38 UTC] [ANALYSIS] Running static analysis...
+[19:09:38 UTC] [ANALYSIS] Static analysis complete - 4 files, 0 frameworks, 1 build systems
+[19:09:38 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[19:09:38 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[19:09:38 UTC] [INTENT] Phase 3 - Intent Generation started...
+[19:09:38 UTC] [INTENT] Generating intent for 8 functions across 3 files (1 LLM call per file)
+[19:09:38 UTC] [INTENT] [1/3] Processing app_routes.py (1 functions)...
+[19:09:38 UTC] [RATE] qwen/qwen3-32b: est 2916 tokens (in~416, out~2500)
+[19:09:38 UTC] [RATE] qwen/qwen3-32b: reserved 2916 tokens. Window: 2916/6000 TPM
+[19:09:44 UTC] [RATE] qwen/qwen3-32b: actual 967 tokens. Window: 967/6000 TPM (16.1%)
+[19:09:44 UTC] [INTENT] [1/3] Got 1 intents from app_routes.py (967 tokens)
+[19:09:44 UTC] [INTENT] [2/3] Processing auth_utils.py (2 functions)...
+[19:09:44 UTC] [RATE] qwen/qwen3-32b: est 3015 tokens (in~515, out~2500)
+[19:09:44 UTC] [RATE] qwen/qwen3-32b: reserved 3015 tokens. Window: 3982/6000 TPM
+[19:09:52 UTC] [RATE] qwen/qwen3-32b: actual 1352 tokens. Window: 2319/6000 TPM (38.6%)
+[19:09:52 UTC] [INTENT] [2/3] Got 2 intents from auth_utils.py (1352 tokens)
+[19:09:52 UTC] [INTENT] [3/3] Processing db_manager.py (5 functions)...
+[19:09:52 UTC] [RATE] qwen/qwen3-32b: est 3150 tokens (in~650, out~2500)
+[19:09:52 UTC] [RATE] qwen/qwen3-32b: reserved 3150 tokens. Window: 5469/6000 TPM
+[19:09:56 UTC] [RATE] qwen/qwen3-32b: actual 1844 tokens. Window: 4163/6000 TPM (69.4%)
+[19:09:56 UTC] [INTENT] [3/3] Got 5 intents from db_manager.py (1844 tokens)
+[19:09:56 UTC] [INTENT] Phase 3 complete. Generated 8 intents. Saved to intent_registry/intents.json
+[19:09:56 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[19:09:56 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[19:09:56 UTC] [BEHAVIOR] Extracting behavior for 8 functions...
+[19:09:56 UTC] [BEHAVIOR] Progress: 8/8 functions analyzed
+[19:09:56 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 8 functions. Saved to behavior_registry/behaviors.json
+[19:09:56 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[19:09:56 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[19:09:56 UTC] [COMPARE] Comparing 8 functions (intents: 8, behaviors: 8)
+[19:09:56 UTC] [COMPARE] Phase 5 complete. Compared 8 functions. Mismatches: 3 (critical: 0, high: 3). Saved to mismatch_registry/mismatches.json
+[19:09:56 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[19:09:56 UTC] [TESTGEN] Test generation started (model: llama-3.1-8b-instant)...
+[19:09:56 UTC] [TESTGEN] Languages to test: ['Python']
+[19:09:56 UTC] [TESTGEN] [Python] Web framework detected: flask
+[19:09:56 UTC] [TESTGEN] Target: Python | Framework: pytest
+[19:09:56 UTC] [TESTGEN] Function-by-function mode: 8 functions to cover.
+[19:09:56 UTC] [TESTGEN] app_routes.py: 1 function(s)
+[19:09:56 UTC] [RATE] llama-3.1-8b-instant: est 3471 tokens (in~971, out~2500)
+[19:09:56 UTC] [RATE] llama-3.1-8b-instant: reserved 3471 tokens. Window: 3471/6000 TPM
+[19:09:57 UTC] [RATE] llama-3.1-8b-instant: actual 1165 tokens. Window: 1165/6000 TPM (19.4%)
+[19:09:57 UTC] [TESTGEN] app_routes.py batch (1 fns): 1165 tokens
+[19:09:57 UTC] [TESTGEN] auth_utils.py: 2 function(s)
+[19:09:57 UTC] [RATE] llama-3.1-8b-instant: est 3487 tokens (in~987, out~2500)
+[19:09:57 UTC] [RATE] llama-3.1-8b-instant: reserved 3487 tokens. Window: 4652/6000 TPM
+[19:09:59 UTC] [RATE] llama-3.1-8b-instant: actual 1201 tokens. Window: 2366/6000 TPM (39.4%)
+[19:09:59 UTC] [TESTGEN] auth_utils.py batch (1 fns): 1201 tokens
+[19:09:59 UTC] [RATE] llama-3.1-8b-instant: est 3412 tokens (in~912, out~2500)
+[19:09:59 UTC] [RATE] llama-3.1-8b-instant: 2366/6000 TPM (+3412 would reach 5778). THRESHOLD 5700 hit → waiting 60s...
+[19:10:59 UTC] [RATE] llama-3.1-8b-instant: reserved 3412 tokens. Window: 3412/6000 TPM
+[19:11:01 UTC] [RATE] llama-3.1-8b-instant: actual 1092 tokens. Window: 1092/6000 TPM (18.2%)
+[19:11:01 UTC] [TESTGEN] auth_utils.py batch (1 fns): 1092 tokens
+[19:11:01 UTC] [TESTGEN] db_manager.py: 5 function(s)
+[19:11:01 UTC] [RATE] llama-3.1-8b-instant: est 3284 tokens (in~784, out~2500)
+[19:11:01 UTC] [RATE] llama-3.1-8b-instant: reserved 3284 tokens. Window: 4376/6000 TPM
+[19:11:09 UTC] [RATE] llama-3.1-8b-instant: actual 849 tokens. Window: 1941/6000 TPM (32.4%)
+[19:11:09 UTC] [TESTGEN] db_manager.py batch (1 fns): 849 tokens
+[19:11:09 UTC] [RATE] llama-3.1-8b-instant: est 3280 tokens (in~780, out~2500)
+[19:11:09 UTC] [RATE] llama-3.1-8b-instant: reserved 3280 tokens. Window: 5221/6000 TPM
+[19:11:13 UTC] [RATE] llama-3.1-8b-instant: actual 953 tokens. Window: 2894/6000 TPM (48.2%)
+[19:11:13 UTC] [TESTGEN] db_manager.py batch (1 fns): 953 tokens
+[19:11:13 UTC] [RATE] llama-3.1-8b-instant: est 3325 tokens (in~825, out~2500)
+[19:11:13 UTC] [RATE] llama-3.1-8b-instant: 2894/6000 TPM (+3325 would reach 6219). THRESHOLD 5700 hit → waiting 60s...
+[19:12:13 UTC] [RATE] llama-3.1-8b-instant: reserved 3325 tokens. Window: 3325/6000 TPM
+[19:12:15 UTC] [RATE] llama-3.1-8b-instant: actual 981 tokens. Window: 981/6000 TPM (16.4%)
+[19:12:15 UTC] [TESTGEN] db_manager.py batch (1 fns): 981 tokens
+[19:12:15 UTC] [RATE] llama-3.1-8b-instant: est 3318 tokens (in~818, out~2500)
+[19:12:15 UTC] [RATE] llama-3.1-8b-instant: reserved 3318 tokens. Window: 4299/6000 TPM
+[19:12:22 UTC] [RATE] llama-3.1-8b-instant: actual 1111 tokens. Window: 2092/6000 TPM (34.9%)
+[19:12:22 UTC] [TESTGEN] db_manager.py batch (1 fns): 1111 tokens
+[19:12:22 UTC] [RATE] llama-3.1-8b-instant: est 3272 tokens (in~772, out~2500)
+[19:12:22 UTC] [RATE] llama-3.1-8b-instant: reserved 3272 tokens. Window: 5364/6000 TPM
+[19:12:24 UTC] [RATE] llama-3.1-8b-instant: actual 825 tokens. Window: 2917/6000 TPM (48.6%)
+[19:12:24 UTC] [TESTGEN] db_manager.py batch (1 fns): 825 tokens
+[19:12:24 UTC] [TESTGEN] Generated: tests/test_generated.py (254 lines, 42 test functions, 8 source functions covered)
+[19:12:24 UTC] [TESTGEN] Test mapping saved: test_mapping.json (8 entries)
+[19:12:24 UTC] [TESTGEN] [Python] 3 functions with intent mismatches included.
+[19:12:24 UTC] [TESTGEN] 42 test functions generated across 1 file(s)
+[19:12:24 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[19:12:24 UTC] [RUNNER] Test execution started...
+[19:12:25 UTC] [RUNNER] No tool profile. Using defaults.
+[19:12:25 UTC] [RUNNER] Language: Python | Framework: pytest
+[19:12:25 UTC] [DEPENDENCY] [Python] Preparing Python environment (pip install -r requirements.txt in Docker)
+[SETUP] Created tests\__init__.py for Python package import
+[19:12:25 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[19:12:25 UTC] [RUNNER] [Python] Running tests...
+[19:12:29 UTC] [RUNNER] [Python] >> ---------------------------------------------
+[19:12:29 UTC] [RUNNER] [Python] >> app_routes.py                13      8    38%
+[19:12:29 UTC] [RUNNER] [Python] >> auth_utils.py                10      0   100%
+[19:12:29 UTC] [RUNNER] [Python] >> db_manager.py                14      3    79%
+[19:12:29 UTC] [RUNNER] [Python] >> tests/__init__.py             0      0   100%
+[19:12:29 UTC] [RUNNER] [Python] >> tests/test_generated.py     204     42    79%
+[19:12:29 UTC] [RUNNER] [Python] >> ---------------------------------------------
+[19:12:29 UTC] [RUNNER] [Python] >> TOTAL                       241     53    78%
+[19:12:29 UTC] [RUNNER] [Python] passed=15, failed=20, cov=78.0%
+[19:12:29 UTC] [RUNNER] tests/test_generated.py:223: in test_deactivate_user_failure
+[19:12:29 UTC] [RUNNER]     user = User(email='t@t.com', password=generate_password_hash('pass'), role='USER')
+[19:12:29 UTC] [RUNNER]            ^^^^
+[19:12:29 UTC] [RUNNER] E   NameError: name 'User' is not defined
+[19:12:29 UTC] [RUNNER] __________________________ test_deactivate_user_logic __________________________
+[19:12:29 UTC] [RUNNER] tests/test_generated.py:232: in test_deactivate_user_logic
+[19:12:29 UTC] [RUNNER]     user = User(email='t@t.com', password=generate_password_hash('pass'), role='USER')
+[19:12:29 UTC] [RUNNER]            ^^^^
+[19:12:29 UTC] [RUNNER] E   NameError: name 'User' is not defined
+[19:12:29 UTC] [RUNNER] =========================== short test summary info ============================
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_calculate_average_normal - assert 404 ==...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_calculate_average_empty - assert 404 == 200
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_calculate_average_non_numeric - assert 4...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_calculate_average_invalid_json - assert ...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_calculate_average_missing_json - assert ...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_validate_and_hash_password_non_string - ...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_validate_and_hash_password_no_digit - As...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_validate_and_hash_password_all_digit - A...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_create_session_token_failure_invalid_user_id
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_create_session_token_failure_time_module_unavailable
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_create_session_token_failure_time_module_malfunctioning
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_get_user_status_failure - TypeError: Dat...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_get_user_status_invalid_connection - Fai...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_deactivate_user_normal - NameError: name...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_deactivate_user_edge - NameError: name '...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_deactivate_user_failure - NameError: nam...
+[19:12:29 UTC] [RUNNER] FAILED tests/test_generated.py::test_deactivate_user_logic - NameError: name ...
+[19:12:29 UTC] [RUNNER] ERROR tests/test_generated.py::test_close_connection_normal
+[19:12:29 UTC] [RUNNER] ERROR tests/test_generated.py::test_close_connection_edge
+[19:12:29 UTC] [RUNNER] ERROR tests/test_generated.py::test_close_connection_failure
+[19:12:29 UTC] [RUNNER] 17 failed, 15 passed, 3 errors in 1.66s
+[19:12:29 UTC] [RUNNER] Name                      Stmts   Miss  Cover
+[19:12:29 UTC] [RUNNER] ---------------------------------------------
+[19:12:29 UTC] [RUNNER] app_routes.py                13      8    38%
+[19:12:29 UTC] [RUNNER] auth_utils.py                10      0   100%
+[19:12:29 UTC] [RUNNER] db_manager.py                14      3    79%
+[19:12:29 UTC] [RUNNER] tests/__init__.py             0      0   100%
+[19:12:29 UTC] [RUNNER] tests/test_generated.py     204     42    79%
+[19:12:29 UTC] [RUNNER] ---------------------------------------------
+[19:12:29 UTC] [RUNNER] TOTAL                       241     53    78%
+[19:12:29 UTC] [RUNNER] Results: passed=15, failed=20, total=35, coverage=78.0%, pass_rate=42.9%, failure_rate=57.1%, build=OK
+[19:12:29 UTC] [RUNNER] Saved: test_report.json
+[19:12:29 UTC] [RUNNER] Saved: coverage_report.json
+[19:12:29 UTC] [RUNNER] Thresholds NOT met (cov=78.0% < 95.0% or fail=57.1% > 5.0%). Entering improvement loop.
+[19:12:29 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[19:12:29 UTC] [IMPROVE] Improvement loop started (max 6 iterations).
+[19:12:29 UTC] [IMPROVE] Targets: coverage >= 85.0%, failure rate <= 10.0%
+[19:12:30 UTC] [IMPROVE] Languages to improve: ['Python']
+[19:12:30 UTC] [IMPROVE] --- Iteration 1 (target: cov>=85.0%, fail<=10.0%) ---
+[19:12:33 UTC] [IMPROVE] [Python] passed=15, failed=20, cov=78.0%
+[19:12:33 UTC] [IMPROVE] i1: passed=15, failed=20, cov=78.0%, pass_rate=42.9%, fail=57.1%
+[19:12:33 UTC] [IMPROVE] Fixing Python (failed=20, cov=78.0%)...
+[19:12:33 UTC] [IMPROVE] Failing functions identified: calculate_average, validate_and_hash_password, create_session_token, get_user_status, deactivate_user, close_connection
+[19:12:33 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=import_error
+[19:12:33 UTC] [ERROR] Comparison failed: name 'iteration' is not defined

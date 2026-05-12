@@ -1,0 +1,3 @@
+PolyglotBench is a zero-dependency, language-agnostic performance-testing harness written in Python that dynamically compiles and executes equivalent algorithmic workloads in C, Java, and JavaScript.  
+A single Python driver generates input data, spawns sandboxed subprocesses for each target language, measures wall-clock and CPU time, and collates results into a unified JSON report.  
+Extend or add new benchmarks by dropping source files into the `benchmarks/<lang>/` folders; no build scripts or IDE projects are required—`pip install -e .` makes the `polybench` CLI available instantly.

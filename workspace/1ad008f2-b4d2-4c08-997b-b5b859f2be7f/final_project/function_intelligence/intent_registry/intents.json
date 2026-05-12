@@ -1,0 +1,187 @@
+{
+  "job_id": "1ad008f2-b4d2-4c08-997b-b5b859f2be7f",
+  "intents": {
+    "app_routes.py::calculate_average": {
+      "function_id": "app_routes.py::calculate_average",
+      "purpose": "Calculate the mean average of a list of numbers",
+      "inputs": "A JSON object containing a list of numbers with key 'numbers'",
+      "outputs": "A JSON object containing the mean average with key 'average'",
+      "edge_cases": [
+        "Empty list of numbers",
+        "List containing non-numeric values",
+        "List with a single element",
+        "Very large list of numbers"
+      ],
+      "side_effects": [
+        "Network call to receive JSON input",
+        "Response sent back to the client as JSON"
+      ],
+      "failure_conditions": [
+        "Invalid JSON input",
+        "Missing 'numbers' key in JSON input",
+        "Division by zero error if list is empty",
+        "Non-numeric values in the list"
+      ],
+      "test_focus": [
+        "Valid JSON input with multiple numbers",
+        "Valid JSON input with a single number",
+        "Invalid JSON input",
+        "Empty list of numbers",
+        "List containing non-numeric values"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "auth_utils.py::validate_and_hash_password": {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "purpose": "Validate password and generate SHA-256 hash",
+      "inputs": "password string",
+      "outputs": "SHA-256 hash string or None",
+      "edge_cases": [
+        "password less than 8 characters",
+        "password without digits",
+        "empty password",
+        "password with non-ASCII characters"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "password validation fails",
+        "hash generation fails"
+      ],
+      "test_focus": [
+        "password validation",
+        "hash generation",
+        "error handling"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "auth_utils.py::create_session_token": {
+      "function_id": "auth_utils.py::create_session_token",
+      "purpose": "Generate unique session token",
+      "inputs": "user_id",
+      "outputs": "unique session token string",
+      "edge_cases": [
+        "empty user_id",
+        "user_id with non-ASCII characters",
+        "user_id with special characters"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "user_id is None or empty",
+        "timestamp generation fails"
+      ],
+      "test_focus": [
+        "token uniqueness",
+        "token format",
+        "error handling"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.__init__": {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "purpose": "Initialize the DatabaseManager object with default values",
+      "inputs": "None",
+      "outputs": "None",
+      "edge_cases": [
+        "No input validation",
+        "Default users and their statuses are hardcoded"
+      ],
+      "side_effects": [
+        "Initializes instance variables"
+      ],
+      "failure_conditions": [
+        "None expected"
+      ],
+      "test_focus": [
+        "Instance variables are initialized correctly",
+        "Default values are set as expected"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.open_connection": {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "purpose": "Open a connection to the database",
+      "inputs": "None",
+      "outputs": "A success message",
+      "edge_cases": [
+        "No actual database connection is established",
+        "No error handling for connection failure"
+      ],
+      "side_effects": [
+        "Sets the connection_open instance variable to True"
+      ],
+      "failure_conditions": [
+        "No failure condition is handled"
+      ],
+      "test_focus": [
+        "Connection status is updated correctly",
+        "Success message is returned as expected"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.get_user_status": {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "purpose": "Fetch the status of a given user",
+      "inputs": "A username",
+      "outputs": "The status of the user or None if not found",
+      "edge_cases": [
+        "Username is not found in the users dictionary",
+        "Connection is not open"
+      ],
+      "side_effects": [
+        "None"
+      ],
+      "failure_conditions": [
+        "Username is not a string",
+        "Connection is not open"
+      ],
+      "test_focus": [
+        "User status is returned correctly",
+        "None is returned for unknown users",
+        "Error handling for connection not open"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.deactivate_user": {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "purpose": "Deactivate a given user",
+      "inputs": "A username",
+      "outputs": "True",
+      "edge_cases": [
+        "Username is not found in the users dictionary",
+        "User is already deactivated"
+      ],
+      "side_effects": [
+        "Updates the user status in the users dictionary"
+      ],
+      "failure_conditions": [
+        "Username is not a string"
+      ],
+      "test_focus": [
+        "User status is updated correctly",
+        "Unknown users are handled correctly",
+        "Already deactivated users are handled correctly"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "db_manager.py::DatabaseManager.close_connection": {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "purpose": "Close the database connection",
+      "inputs": "None",
+      "outputs": "None",
+      "edge_cases": [
+        "No actual database connection is closed",
+        "Connection is already closed"
+      ],
+      "side_effects": [
+        "Sets the connection_open instance variable to False"
+      ],
+      "failure_conditions": [
+        "No failure condition is handled"
+      ],
+      "test_focus": [
+        "Connection status is updated correctly"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    }
+  }
+}

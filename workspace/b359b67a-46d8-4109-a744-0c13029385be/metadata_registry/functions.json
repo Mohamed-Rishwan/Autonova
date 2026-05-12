@@ -1,0 +1,63 @@
+{
+  "job_id": "b359b67a-46d8-4109-a744-0c13029385be",
+  "functions": [
+    {
+      "function_id": "calculator.py::add",
+      "file_path": "calculator.py",
+      "language": "Python",
+      "name": "add",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 2,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def add(a, b):\n    return a + b"
+    },
+    {
+      "function_id": "calculator.py::subtract",
+      "file_path": "calculator.py",
+      "language": "Python",
+      "name": "subtract",
+      "class_name": "",
+      "line_start": 4,
+      "line_end": 5,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def subtract(a, b):\n    return a - b"
+    }
+  ],
+  "total_count": 2,
+  "language_counts": {
+    "Python": 2
+  }
+}

@@ -1,0 +1,5 @@
+[03:55:54 UTC] [UPLOAD] Repo URL accepted: https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git
+[03:55:54 UTC] [INGESTION] Pipeline started - input_type=repo, input=https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git
+[03:55:54 UTC] [INGESTION] Starting Git clone: https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git
+[03:55:54 UTC] [INGESTION] Cloning https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git (shallow, timeout=120s)...
+[03:55:56 UTC] [ERROR] [WinError 5] Access is denied: 'R:\\ntmr\\claude\\workspace\\886da727-20eb-4865-8ef1-dbae6c06253e\\input_project\\.git\\objects\\pack\\pack-7c1d02027e6066af8aec145cff8624c4b7a48d28.idx'

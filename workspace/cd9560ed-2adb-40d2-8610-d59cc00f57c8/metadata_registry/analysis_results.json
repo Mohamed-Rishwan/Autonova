@@ -1,0 +1,40 @@
+{
+  "job_id": "cd9560ed-2adb-40d2-8610-d59cc00f57c8",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "function_count": 4,
+  "class_count": 0,
+  "file_count": 4,
+  "language_counts": {
+    "C": 1,
+    "Java": 1,
+    "JavaScript": 1,
+    "Python": 1
+  },
+  "complexity": {
+    "calculator.c::factorial": 11,
+    "calculator.java::factorial": 11,
+    "calculator.js::factorial": 11,
+    "calculator.py::factorial": 8
+  },
+  "scan_result": {
+    "file_count": 4,
+    "languages": [
+      "Python",
+      "Java",
+      "C",
+      "JavaScript"
+    ],
+    "dependencies": {},
+    "entry_points": [],
+    "test_directories": [],
+    "source_directories": [],
+    "config_files": [],
+    "frameworks": [],
+    "build_systems": []
+  }
+}

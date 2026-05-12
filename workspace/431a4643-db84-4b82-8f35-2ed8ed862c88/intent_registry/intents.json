@@ -1,0 +1,95 @@
+{
+  "job_id": "431a4643-db84-4b82-8f35-2ed8ed862c88",
+  "intents": {
+    "process.c::main": {
+      "function_id": "process.c::main",
+      "purpose": "Read user input from standard input and print it back to the console",
+      "inputs": "String input from standard input (up to 49 characters expected due to fixed buffer size)",
+      "outputs": "The input string printed to standard output",
+      "edge_cases": [
+        "Input exceeding 50 characters (buffer overflow)",
+        "Empty input string",
+        "Input containing format specifiers (e.g., %s)",
+        "Input with leading/trailing whitespace"
+      ],
+      "side_effects": [
+        "Buffer overflow vulnerability due to use of gets()",
+        "Format string vulnerability due to unsafe printf usage"
+      ],
+      "failure_conditions": [
+        "Input string longer than 49 characters (causes stack overflow)",
+        "Input containing format specifiers that trigger undefined behavior",
+        "Input containing null bytes that terminate the string prematurely"
+      ],
+      "test_focus": [
+        "Buffer overflow scenarios with long input strings",
+        "Format string injection attempts",
+        "Empty/whitespace-only input handling",
+        "Input validation and sanitization"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "script.js::submitFeedback": {
+      "function_id": "script.js::submitFeedback",
+      "purpose": "Collect user feedback from form inputs and send it to a server via HTTP POST while displaying the feedback on the page",
+      "inputs": "User input from HTML elements with IDs 'name' and 'feedback'",
+      "outputs": "Updates DOM element with ID 'output' and sends HTTP POST request to 'http://localhost:8080'",
+      "edge_cases": [
+        "Missing HTML elements with IDs 'name', 'feedback', or 'output'",
+        "Empty input values",
+        "Server not running at 'http://localhost:8080'",
+        "Network errors during fetch request"
+      ],
+      "side_effects": [
+        "Modifies DOM content (innerHTML)",
+        "Makes HTTP POST request (network call)"
+      ],
+      "failure_conditions": [
+        "document.getElementById() returns null for any required element",
+        "Fetch request fails (network issues, server errors)",
+        "JSON.stringify() throws exception (unlikely but possible with circular references)",
+        "Server returns non-2xx status code"
+      ],
+      "test_focus": [
+        "DOM element existence validation",
+        "Input value extraction and display",
+        "Fetch request payload formatting",
+        "Error handling for missing elements",
+        "Network request success/failure scenarios"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "server.java::server.main": {
+      "function_id": "server.java::server.main",
+      "purpose": "Start a TCP server that listens on port 8080, accepts client connections, reads input, appends it to a file, and executes a Python script.",
+      "inputs": "Command-line arguments (not used in code), client socket connection, and client input string.",
+      "outputs": "None (side effects: writes to 'data.txt' and executes external Python process).",
+      "edge_cases": [
+        "No client connects (server blocks indefinitely on accept())",
+        "Client disconnects before sending data",
+        "File system permissions prevent writing to 'data.txt'",
+        "Python interpreter or 'sentiment' script not available",
+        "Port 8080 already in use"
+      ],
+      "side_effects": [
+        "File I/O (appends to 'data.txt')",
+        "Executes external Python process"
+      ],
+      "failure_conditions": [
+        "ServerSocket fails to bind to port 8080",
+        "Client sends null/empty input",
+        "FileWriter fails to open/append to file",
+        "Runtime.exec() fails to execute Python command",
+        "Incomplete command in Runtime.exec() (truncated 'sentiment' command)"
+      ],
+      "test_focus": [
+        "Server startup and port binding",
+        "Client connection handling",
+        "File append operation reliability",
+        "Python subprocess execution validation",
+        "Error handling for missing resources (file/script)"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

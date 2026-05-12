@@ -1,0 +1,402 @@
+[14:47:19 UTC] [UPLOAD] 3 files received (0 skipped), ingestion queued.
+[14:47:19 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[14:47:19 UTC] [INGESTION] Copying folder files to workspace...
+[14:47:19 UTC] [INGESTION] Folder ingestion complete: 3 files copied.
+[14:47:19 UTC] [INGESTION] Workspace ready - 3 files in input_project/
+[14:47:19 UTC] [INGESTION] Languages detected: ['Python']
+[14:47:19 UTC] [DEPENDENCY] Scanning project for dependencies...
+[14:47:19 UTC] [DEPENDENCY] Detected languages: ['Python']
+[14:47:19 UTC] [DEPENDENCY] Scanning Python dependencies...
+[14:47:25 UTC] [DEPENDENCY] Python: requirements.txt generated via pipreqs (1 packages)
+[14:47:25 UTC] [DEPENDENCY]   > Flask==3.1.3
+[14:47:25 UTC] [DEPENDENCY] Scan report saved: dependency_scan.json
+[14:47:25 UTC] [DEPENDENCY] Dependency scan complete.
+[14:47:25 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[14:47:25 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[14:47:25 UTC] [ANALYSIS] Languages detected: Python
+[14:47:25 UTC] [ANALYSIS] Extracted 8 functions and 1 classes from 3 files
+[14:47:25 UTC] [ANALYSIS] Running static analysis...
+[14:47:25 UTC] [ANALYSIS] Static analysis complete - 4 files, 0 frameworks, 1 build systems
+[14:47:25 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[14:47:25 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[14:47:25 UTC] [INTENT] Phase 3 - Intent Generation started...
+[14:47:25 UTC] [INTENT] Generating intent for 8 functions across 3 files (1 LLM call per file)
+[14:47:25 UTC] [INTENT] [1/3] Processing app_routes.py (1 functions)...
+[14:47:25 UTC] [RATE] qwen/qwen3-32b: est 2916 tokens (in~416, out~2500)
+[14:47:25 UTC] [RATE] qwen/qwen3-32b: reserved 2916 tokens. Window: 2916/6000 TPM
+[14:47:29 UTC] [RATE] qwen/qwen3-32b: actual 1017 tokens. Window: 1017/6000 TPM (17.0%)
+[14:47:29 UTC] [INTENT] [1/3] Got 1 intents from app_routes.py (1017 tokens)
+[14:47:29 UTC] [INTENT] [2/3] Processing auth_utils.py (2 functions)...
+[14:47:29 UTC] [RATE] qwen/qwen3-32b: est 3015 tokens (in~515, out~2500)
+[14:47:29 UTC] [RATE] qwen/qwen3-32b: reserved 3015 tokens. Window: 4032/6000 TPM
+[14:47:36 UTC] [RATE] qwen/qwen3-32b: actual 1207 tokens. Window: 2224/6000 TPM (37.1%)
+[14:47:36 UTC] [INTENT] [2/3] Got 2 intents from auth_utils.py (1207 tokens)
+[14:47:36 UTC] [INTENT] [3/3] Processing db_manager.py (5 functions)...
+[14:47:36 UTC] [RATE] qwen/qwen3-32b: est 3150 tokens (in~650, out~2500)
+[14:47:36 UTC] [RATE] qwen/qwen3-32b: reserved 3150 tokens. Window: 5374/6000 TPM
+[14:47:50 UTC] [RATE] qwen/qwen3-32b: per-minute rate limit (429). Waiting 60s before retry 1/4...
+[14:48:53 UTC] [RATE] qwen/qwen3-32b: actual 1723 tokens. Window: 0/6000 TPM (0.0%)
+[14:48:53 UTC] [INTENT] WARNING: LLM call failed for db_manager.py: 2 validation errors for FunctionIntent
+inputs
+  Input should be a valid string [type=string_type, input_value=[], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.9/v/string_type
+outputs
+  Input should be a valid string [type=string_type, input_value=[], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.9/v/string_type. Using fallback intents.
+[14:48:53 UTC] [INTENT] Phase 3 complete. Generated 8 intents. Saved to intent_registry/intents.json
+[14:48:53 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[14:48:53 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[14:48:53 UTC] [BEHAVIOR] Extracting behavior for 8 functions...
+[14:48:53 UTC] [BEHAVIOR] Progress: 8/8 functions analyzed
+[14:48:53 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 8 functions. Saved to behavior_registry/behaviors.json
+[14:48:53 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[14:48:54 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[14:48:54 UTC] [COMPARE] Comparing 8 functions (intents: 8, behaviors: 8)
+[14:48:54 UTC] [COMPARE] Phase 5 complete. Compared 8 functions. Mismatches: 3 (critical: 0, high: 3). Saved to mismatch_registry/mismatches.json
+[14:48:54 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[14:48:54 UTC] [TESTGEN] Test generation started (model: llama-3.1-8b-instant)...
+[14:48:54 UTC] [TESTGEN] Languages to test: ['Python']
+[14:48:54 UTC] [TESTGEN] [Python] Web framework detected: flask
+[14:48:54 UTC] [TESTGEN] Target: Python | Framework: pytest
+[14:48:54 UTC] [TESTGEN] Function-by-function mode: 8 functions to cover.
+[14:48:54 UTC] [TESTGEN] app_routes.py: 1 function(s)
+[14:48:54 UTC] [RATE] llama-3.1-8b-instant: est 3478 tokens (in~978, out~2500)
+[14:48:54 UTC] [RATE] llama-3.1-8b-instant: reserved 3478 tokens. Window: 3478/6000 TPM
+[14:48:55 UTC] [RATE] llama-3.1-8b-instant: actual 1186 tokens. Window: 1186/6000 TPM (19.8%)
+[14:48:55 UTC] [TESTGEN] app_routes.py batch (1 fns): 1186 tokens
+[14:48:55 UTC] [TESTGEN] auth_utils.py: 2 function(s)
+[14:48:55 UTC] [RATE] llama-3.1-8b-instant: est 3463 tokens (in~963, out~2500)
+[14:48:55 UTC] [RATE] llama-3.1-8b-instant: reserved 3463 tokens. Window: 4649/6000 TPM
+[14:49:07 UTC] [RATE] llama-3.1-8b-instant: actual 1092 tokens. Window: 2278/6000 TPM (38.0%)
+[14:49:07 UTC] [TESTGEN] auth_utils.py batch (1 fns): 1092 tokens
+[14:49:07 UTC] [RATE] llama-3.1-8b-instant: est 3410 tokens (in~910, out~2500)
+[14:49:07 UTC] [RATE] llama-3.1-8b-instant: reserved 3410 tokens. Window: 5688/6000 TPM
+[14:49:19 UTC] [RATE] llama-3.1-8b-instant: actual 1078 tokens. Window: 3356/6000 TPM (55.9%)
+[14:49:19 UTC] [TESTGEN] auth_utils.py batch (1 fns): 1078 tokens
+[14:49:19 UTC] [TESTGEN] db_manager.py: 5 function(s)
+[14:49:19 UTC] [RATE] llama-3.1-8b-instant: est 3284 tokens (in~784, out~2500)
+[14:49:19 UTC] [RATE] llama-3.1-8b-instant: 3356/6000 TPM (+3284 would reach 6640). THRESHOLD 5700 hit → waiting 60s...
+[14:50:19 UTC] [RATE] llama-3.1-8b-instant: reserved 3284 tokens. Window: 3284/6000 TPM
+[14:50:21 UTC] [RATE] llama-3.1-8b-instant: actual 999 tokens. Window: 999/6000 TPM (16.7%)
+[14:50:21 UTC] [TESTGEN] db_manager.py batch (1 fns): 999 tokens
+[14:50:21 UTC] [RATE] llama-3.1-8b-instant: est 3280 tokens (in~780, out~2500)
+[14:50:21 UTC] [RATE] llama-3.1-8b-instant: reserved 3280 tokens. Window: 4279/6000 TPM
+[14:50:23 UTC] [RATE] llama-3.1-8b-instant: actual 891 tokens. Window: 1890/6000 TPM (31.5%)
+[14:50:23 UTC] [TESTGEN] db_manager.py batch (1 fns): 891 tokens
+[14:50:23 UTC] [RATE] llama-3.1-8b-instant: est 3325 tokens (in~825, out~2500)
+[14:50:23 UTC] [RATE] llama-3.1-8b-instant: reserved 3325 tokens. Window: 5215/6000 TPM
+[14:50:25 UTC] [RATE] llama-3.1-8b-instant: actual 971 tokens. Window: 2861/6000 TPM (47.7%)
+[14:50:25 UTC] [TESTGEN] db_manager.py batch (1 fns): 971 tokens
+[14:50:25 UTC] [RATE] llama-3.1-8b-instant: est 3318 tokens (in~818, out~2500)
+[14:50:25 UTC] [RATE] llama-3.1-8b-instant: 2861/6000 TPM (+3318 would reach 6179). THRESHOLD 5700 hit → waiting 60s...
+[14:51:25 UTC] [RATE] llama-3.1-8b-instant: reserved 3318 tokens. Window: 3318/6000 TPM
+[14:51:27 UTC] [RATE] llama-3.1-8b-instant: actual 1125 tokens. Window: 1125/6000 TPM (18.8%)
+[14:51:27 UTC] [TESTGEN] db_manager.py batch (1 fns): 1125 tokens
+[14:51:27 UTC] [RATE] llama-3.1-8b-instant: est 3272 tokens (in~772, out~2500)
+[14:51:27 UTC] [RATE] llama-3.1-8b-instant: reserved 3272 tokens. Window: 4397/6000 TPM
+[14:51:29 UTC] [RATE] llama-3.1-8b-instant: actual 848 tokens. Window: 1973/6000 TPM (32.9%)
+[14:51:29 UTC] [TESTGEN] db_manager.py batch (1 fns): 848 tokens
+[14:51:29 UTC] [TESTGEN] Generated: tests/test_generated.py (258 lines, 39 test functions, 8 source functions covered)
+[14:51:29 UTC] [TESTGEN] Test mapping saved: test_mapping.json (8 entries)
+[14:51:29 UTC] [TESTGEN] [Python] 3 functions with intent mismatches included.
+[14:51:29 UTC] [TESTGEN] 39 test functions generated across 1 file(s)
+[14:51:29 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[14:51:29 UTC] [RUNNER] Test execution started...
+[14:51:30 UTC] [RUNNER] No tool profile. Using defaults.
+[14:51:30 UTC] [RUNNER] Language: Python | Framework: pytest
+[14:51:30 UTC] [DEPENDENCY] [Python] Preparing Python environment (pip install -r requirements.txt in Docker)
+[SETUP] Created tests\__init__.py for Python package import
+[14:51:30 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[14:51:30 UTC] [RUNNER] [Python] Running tests...
+[14:51:35 UTC] [RUNNER] [Python] >> ERROR tests/test_generated.py
+[14:51:35 UTC] [RUNNER] [Python] >> !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+[14:51:35 UTC] [RUNNER] [Python] >> 1 error in 0.77s
+[14:51:35 UTC] [RUNNER] [Python] >> Name                Stmts   Miss  Cover
+[14:51:35 UTC] [RUNNER] [Python] >> ---------------------------------------
+[14:51:35 UTC] [RUNNER] [Python] >> tests/__init__.py       0      0   100%
+[14:51:35 UTC] [RUNNER] [Python] >> ---------------------------------------
+[14:51:35 UTC] [RUNNER] [Python] >> TOTAL                   0      0   100%
+[14:51:35 UTC] [RUNNER] [Python] passed=0, failed=1, cov=100.0%
+[14:51:35 UTC] [RUNNER] Requirement already satisfied: werkzeug>=3.1.0 in /usr/local/lib/python3.12/site-packages (from Flask==3.1.3->-r requirements.txt (line 1)) (3.1.7)
+[14:51:35 UTC] [RUNNER] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[14:51:35 UTC] [RUNNER] [DEPENDENCY] Python dependency installation complete
+[14:51:35 UTC] [RUNNER] ==================================== ERRORS ====================================
+[14:51:35 UTC] [RUNNER] ___________________ ERROR collecting tests/test_generated.py ___________________
+[14:51:35 UTC] [RUNNER] /usr/local/lib/python3.12/site-packages/_pytest/python.py:507: in importtestmodule
+[14:51:35 UTC] [RUNNER]     mod = import_path(
+[14:51:35 UTC] [RUNNER] /usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:587: in import_path
+[14:51:35 UTC] [RUNNER]     importlib.import_module(module_name)
+[14:51:35 UTC] [RUNNER] /usr/local/lib/python3.12/importlib/__init__.py:90: in import_module
+[14:51:35 UTC] [RUNNER]     return _bootstrap._gcd_import(name[level:], package, level)
+[14:51:35 UTC] [RUNNER]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[14:51:35 UTC] [RUNNER] <frozen importlib._bootstrap>:1387: in _gcd_import
+[14:51:35 UTC] [RUNNER]     ???
+[14:51:35 UTC] [RUNNER] <frozen importlib._bootstrap>:1360: in _find_and_load
+[14:51:35 UTC] [RUNNER]     ???
+[14:51:35 UTC] [RUNNER] <frozen importlib._bootstrap>:1331: in _find_and_load_unlocked
+[14:51:35 UTC] [RUNNER]     ???
+[14:51:35 UTC] [RUNNER] <frozen importlib._bootstrap>:935: in _load_unlocked
+[14:51:35 UTC] [RUNNER]     ???
+[14:51:35 UTC] [RUNNER] /usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:188: in exec_module
+[14:51:35 UTC] [RUNNER]     source_stat, co = _rewrite_test(fn, self.config)
+[14:51:35 UTC] [RUNNER]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[14:51:35 UTC] [RUNNER] /usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:357: in _rewrite_test
+[14:51:35 UTC] [RUNNER]     tree = ast.parse(source, filename=strfn)
+[14:51:35 UTC] [RUNNER]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[14:51:35 UTC] [RUNNER] /usr/local/lib/python3.12/ast.py:52: in parse
+[14:51:35 UTC] [RUNNER]     return compile(source, filename, mode, flags,
+[14:51:35 UTC] [RUNNER] E     File "/app/tests/test_generated.py", line 118
+[14:51:35 UTC] [RUNNER] E       time.time = None
+[14:51:35 UTC] [RUNNER] E   IndentationError: unexpected indent
+[14:51:35 UTC] [RUNNER] =========================== short test summary info ============================
+[14:51:35 UTC] [RUNNER] ERROR tests/test_generated.py
+[14:51:35 UTC] [RUNNER] !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+[14:51:35 UTC] [RUNNER] 1 error in 0.77s
+[14:51:35 UTC] [RUNNER] Name                Stmts   Miss  Cover
+[14:51:35 UTC] [RUNNER] ---------------------------------------
+[14:51:35 UTC] [RUNNER] tests/__init__.py       0      0   100%
+[14:51:35 UTC] [RUNNER] ---------------------------------------
+[14:51:35 UTC] [RUNNER] TOTAL                   0      0   100%
+[14:51:35 UTC] [RUNNER] Results: passed=0, failed=1, total=1, coverage=100.0%, pass_rate=0.0%, failure_rate=100.0%, build=OK
+[14:51:35 UTC] [RUNNER] Saved: test_report.json
+[14:51:35 UTC] [RUNNER] Saved: coverage_report.json
+[14:51:35 UTC] [RUNNER] Thresholds NOT met (cov=100.0% < 95.0% or fail=100.0% > 5.0%). Entering improvement loop.
+[14:51:35 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[14:51:35 UTC] [IMPROVE] Improvement loop started (max 20 iterations).
+[14:51:35 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[14:51:35 UTC] [IMPROVE] Languages to improve: ['Python']
+[14:51:36 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[14:51:40 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[14:51:40 UTC] [IMPROVE] i1: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[14:51:40 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[14:51:40 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[14:51:40 UTC] [RATE] llama-3.1-8b-instant: est 5168 tokens (in~2668, out~2500)
+[14:51:40 UTC] [RATE] llama-3.1-8b-instant: 1973/6000 TPM (+5168 would reach 7141). THRESHOLD 5700 hit → waiting 60s...
+[14:52:40 UTC] [RATE] llama-3.1-8b-instant: reserved 5168 tokens. Window: 5168/6000 TPM
+[14:52:44 UTC] [RATE] llama-3.1-8b-instant: actual 3836 tokens. Window: 3836/6000 TPM (63.9%)
+[14:52:44 UTC] [REFACTOR] Groq response (3836 tokens, model=llama-3.1-8b-instant)
+[14:52:44 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:52:44 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:52:44 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[14:52:49 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=30.0%
+[14:52:49 UTC] [IMPROVE] i2: passed=0, failed=17, cov=30.0%, pass_rate=0.0%, fail=100.0%
+[14:52:49 UTC] [IMPROVE] Regression detected (score 15.0 vs best 50.0). Restoring best state: cov=100.0%, pass=0.0%
+[14:52:49 UTC] [IMPROVE] --- Iteration 3 (target: cov>=95.0%, fail<=5.0%) ---
+[14:52:53 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[14:52:53 UTC] [IMPROVE] i3: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[14:52:53 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[14:52:53 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[14:52:53 UTC] [RATE] llama-3.1-8b-instant: est 5246 tokens (in~2746, out~2500)
+[14:52:53 UTC] [RATE] llama-3.1-8b-instant: 3836/6000 TPM (+5246 would reach 9082). THRESHOLD 5700 hit → waiting 60s...
+[14:53:53 UTC] [RATE] llama-3.1-8b-instant: reserved 5246 tokens. Window: 5246/6000 TPM
+[14:53:58 UTC] [RATE] llama-3.1-8b-instant: actual 4007 tokens. Window: 4007/6000 TPM (66.8%)
+[14:53:58 UTC] [REFACTOR] Groq response (4007 tokens, model=llama-3.1-8b-instant)
+[14:53:58 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:53:58 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:53:58 UTC] [IMPROVE] --- Iteration 4 (target: cov>=95.0%, fail<=5.0%) ---
+[14:54:04 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=28.0%
+[14:54:04 UTC] [IMPROVE] i4: passed=0, failed=17, cov=28.0%, pass_rate=0.0%, fail=100.0%
+[14:54:04 UTC] [IMPROVE] Regression detected (score 14.0 vs best 50.0). Restoring best state: cov=100.0%, pass=0.0%
+[14:54:04 UTC] [IMPROVE] --- Iteration 5 (target: cov>=95.0%, fail<=5.0%) ---
+[14:54:08 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[14:54:08 UTC] [IMPROVE] i5: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[14:54:08 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[14:54:08 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[14:54:08 UTC] [RATE] llama-3.1-8b-instant: est 5246 tokens (in~2746, out~2500)
+[14:54:08 UTC] [RATE] llama-3.1-8b-instant: 4007/6000 TPM (+5246 would reach 9253). THRESHOLD 5700 hit → waiting 60s...
+[14:55:08 UTC] [RATE] llama-3.1-8b-instant: reserved 5246 tokens. Window: 5246/6000 TPM
+[14:55:13 UTC] [RATE] llama-3.1-8b-instant: actual 3916 tokens. Window: 3916/6000 TPM (65.3%)
+[14:55:13 UTC] [REFACTOR] Groq response (3916 tokens, model=llama-3.1-8b-instant)
+[14:55:13 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:55:13 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:55:13 UTC] [IMPROVE] --- Iteration 6 (target: cov>=95.0%, fail<=5.0%) ---
+[14:55:18 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=30.0%
+[14:55:18 UTC] [IMPROVE] i6: passed=0, failed=17, cov=30.0%, pass_rate=0.0%, fail=100.0%
+[14:55:18 UTC] [IMPROVE] Regression detected (score 15.0 vs best 50.0). Restoring best state: cov=100.0%, pass=0.0%
+[14:55:18 UTC] [IMPROVE] --- Iteration 7 (target: cov>=95.0%, fail<=5.0%) ---
+[14:55:22 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[14:55:22 UTC] [IMPROVE] i7: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[14:55:22 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[14:55:22 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[14:55:22 UTC] [RATE] llama-3.1-8b-instant: est 5246 tokens (in~2746, out~2500)
+[14:55:22 UTC] [RATE] llama-3.1-8b-instant: 3916/6000 TPM (+5246 would reach 9162). THRESHOLD 5700 hit → waiting 60s...
+[14:56:22 UTC] [RATE] llama-3.1-8b-instant: reserved 5246 tokens. Window: 5246/6000 TPM
+[14:56:26 UTC] [RATE] llama-3.1-8b-instant: actual 3990 tokens. Window: 3990/6000 TPM (66.5%)
+[14:56:26 UTC] [REFACTOR] Groq response (3990 tokens, model=llama-3.1-8b-instant)
+[14:56:26 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:56:26 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:56:26 UTC] [IMPROVE] --- Iteration 8 (target: cov>=95.0%, fail<=5.0%) ---
+[14:56:31 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=29.0%
+[14:56:31 UTC] [IMPROVE] i8: passed=0, failed=17, cov=29.0%, pass_rate=0.0%, fail=100.0%
+[14:56:31 UTC] [IMPROVE] Regression detected (score 14.5 vs best 50.0). Restoring best state: cov=100.0%, pass=0.0%
+[14:56:31 UTC] [IMPROVE] --- Iteration 9 (target: cov>=95.0%, fail<=5.0%) ---
+[14:56:35 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[14:56:35 UTC] [IMPROVE] i9: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[14:56:35 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[14:56:35 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[14:56:35 UTC] [RATE] llama-3.1-8b-instant: est 5246 tokens (in~2746, out~2500)
+[14:56:35 UTC] [RATE] llama-3.1-8b-instant: 3990/6000 TPM (+5246 would reach 9236). THRESHOLD 5700 hit → waiting 60s...
+[14:57:35 UTC] [RATE] llama-3.1-8b-instant: reserved 5246 tokens. Window: 5246/6000 TPM
+[14:57:40 UTC] [RATE] llama-3.1-8b-instant: actual 4013 tokens. Window: 4013/6000 TPM (66.9%)
+[14:57:40 UTC] [REFACTOR] Groq response (4013 tokens, model=llama-3.1-8b-instant)
+[14:57:40 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:57:40 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:57:40 UTC] [IMPROVE] --- Iteration 10 (target: cov>=95.0%, fail<=5.0%) ---
+[14:57:46 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=28.0%
+[14:57:46 UTC] [IMPROVE] i10: passed=0, failed=17, cov=28.0%, pass_rate=0.0%, fail=100.0%
+[14:57:46 UTC] [IMPROVE] Regression detected (score 14.0 vs best 50.0). Restoring best state: cov=100.0%, pass=0.0%
+[14:57:46 UTC] [IMPROVE] --- Iteration 11 (target: cov>=95.0%, fail<=5.0%) ---
+[14:57:50 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[14:57:50 UTC] [IMPROVE] i11: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[14:57:50 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[14:57:50 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[14:57:50 UTC] [RATE] llama-3.1-8b-instant: est 5246 tokens (in~2746, out~2500)
+[14:57:50 UTC] [RATE] llama-3.1-8b-instant: 4013/6000 TPM (+5246 would reach 9259). THRESHOLD 5700 hit → waiting 60s...
+[14:58:50 UTC] [RATE] llama-3.1-8b-instant: reserved 5246 tokens. Window: 5246/6000 TPM
+[14:58:54 UTC] [RATE] llama-3.1-8b-instant: actual 3990 tokens. Window: 3990/6000 TPM (66.5%)
+[14:58:54 UTC] [REFACTOR] Groq response (3990 tokens, model=llama-3.1-8b-instant)
+[14:58:54 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:58:54 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[14:58:54 UTC] [IMPROVE] --- Iteration 12 (target: cov>=95.0%, fail<=5.0%) ---
+[14:58:59 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=29.0%
+[14:58:59 UTC] [IMPROVE] i12: passed=0, failed=17, cov=29.0%, pass_rate=0.0%, fail=100.0%
+[14:58:59 UTC] [IMPROVE] Regression detected (score 14.5 vs best 50.0). Restoring best state: cov=100.0%, pass=0.0%
+[14:58:59 UTC] [IMPROVE] --- Iteration 13 (target: cov>=95.0%, fail<=5.0%) ---
+[14:59:03 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[14:59:03 UTC] [IMPROVE] i13: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[14:59:03 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[14:59:03 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[14:59:03 UTC] [RATE] llama-3.1-8b-instant: est 5246 tokens (in~2746, out~2500)
+[14:59:03 UTC] [RATE] llama-3.1-8b-instant: 3990/6000 TPM (+5246 would reach 9236). THRESHOLD 5700 hit → waiting 60s...
+[15:00:03 UTC] [RATE] llama-3.1-8b-instant: reserved 5246 tokens. Window: 5246/6000 TPM
+[15:00:08 UTC] [RATE] llama-3.1-8b-instant: actual 3990 tokens. Window: 3990/6000 TPM (66.5%)
+[15:00:08 UTC] [REFACTOR] Groq response (3990 tokens, model=llama-3.1-8b-instant)
+[15:00:08 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[15:00:08 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[15:00:08 UTC] [IMPROVE] --- Iteration 14 (target: cov>=95.0%, fail<=5.0%) ---
+[15:00:14 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=29.0%
+[15:00:14 UTC] [IMPROVE] i14: passed=0, failed=17, cov=29.0%, pass_rate=0.0%, fail=100.0%
+[15:00:14 UTC] [IMPROVE] Regression detected (score 14.5 vs best 50.0). Restoring best state: cov=100.0%, pass=0.0%
+[15:00:14 UTC] [IMPROVE] --- Iteration 15 (target: cov>=95.0%, fail<=5.0%) ---
+[15:00:18 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[15:00:18 UTC] [IMPROVE] i15: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[15:00:18 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[15:00:18 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[15:00:18 UTC] [RATE] llama-3.1-8b-instant: est 5246 tokens (in~2746, out~2500)
+[15:00:18 UTC] [RATE] llama-3.1-8b-instant: 3990/6000 TPM (+5246 would reach 9236). THRESHOLD 5700 hit → waiting 60s...
+[15:01:18 UTC] [RATE] llama-3.1-8b-instant: reserved 5246 tokens. Window: 5246/6000 TPM
+[15:01:21 UTC] [RATE] llama-3.1-8b-instant: actual 3899 tokens. Window: 3899/6000 TPM (65.0%)
+[15:01:21 UTC] [REFACTOR] Groq response (3899 tokens, model=llama-3.1-8b-instant)
+[15:01:21 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[15:01:21 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[15:01:21 UTC] [IMPROVE] --- Iteration 16 (target: cov>=95.0%, fail<=5.0%) ---
+[15:01:27 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=31.0%
+[15:01:27 UTC] [IMPROVE] i16: passed=0, failed=17, cov=31.0%, pass_rate=0.0%, fail=100.0%
+[15:01:27 UTC] [IMPROVE] Regression detected (score 15.5 vs best 50.0). Restoring best state: cov=100.0%, pass=0.0%
+[15:01:27 UTC] [IMPROVE] --- Iteration 17 (target: cov>=95.0%, fail<=5.0%) ---
+[15:01:31 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[15:01:31 UTC] [IMPROVE] i17: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[15:01:31 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[15:01:31 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[15:01:31 UTC] [RATE] llama-3.1-8b-instant: est 5246 tokens (in~2746, out~2500)
+[15:01:31 UTC] [RATE] llama-3.1-8b-instant: 3899/6000 TPM (+5246 would reach 9145). THRESHOLD 5700 hit → waiting 60s...
+[15:02:31 UTC] [RATE] llama-3.1-8b-instant: reserved 5246 tokens. Window: 5246/6000 TPM
+[15:02:35 UTC] [RATE] llama-3.1-8b-instant: actual 4012 tokens. Window: 4012/6000 TPM (66.9%)
+[15:02:35 UTC] [REFACTOR] Groq response (4012 tokens, model=llama-3.1-8b-instant)
+[15:02:35 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[15:02:35 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[15:02:35 UTC] [IMPROVE] --- Iteration 18 (target: cov>=95.0%, fail<=5.0%) ---
+[15:02:40 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=28.0%
+[15:02:40 UTC] [IMPROVE] i18: passed=0, failed=17, cov=28.0%, pass_rate=0.0%, fail=100.0%
+[15:02:40 UTC] [IMPROVE] Regression detected (score 14.0 vs best 50.0). Restoring best state: cov=100.0%, pass=0.0%
+[15:02:40 UTC] [IMPROVE] --- Iteration 19 (target: cov>=95.0%, fail<=5.0%) ---
+[15:02:44 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=100.0%
+[15:02:44 UTC] [IMPROVE] i19: passed=0, failed=1, cov=100.0%, pass_rate=0.0%, fail=100.0%
+[15:02:44 UTC] [IMPROVE] Fixing Python (failed=1, cov=100.0%)...
+[15:02:44 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=build_error
+[15:02:44 UTC] [RATE] llama-3.1-8b-instant: est 5246 tokens (in~2746, out~2500)
+[15:02:44 UTC] [RATE] llama-3.1-8b-instant: 4012/6000 TPM (+5246 would reach 9258). THRESHOLD 5700 hit → waiting 60s...
+[15:03:44 UTC] [RATE] llama-3.1-8b-instant: reserved 5246 tokens. Window: 5246/6000 TPM
+[15:03:47 UTC] [RATE] llama-3.1-8b-instant: actual 3905 tokens. Window: 3905/6000 TPM (65.1%)
+[15:03:47 UTC] [REFACTOR] Groq response (3905 tokens, model=llama-3.1-8b-instant)
+[15:03:47 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[15:03:47 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[15:03:47 UTC] [IMPROVE] --- Iteration 20 (target: cov>=95.0%, fail<=5.0%) ---
+[15:03:52 UTC] [IMPROVE] [Python] passed=0, failed=17, cov=30.0%
+[15:03:52 UTC] [IMPROVE] i20: passed=0, failed=17, cov=30.0%, pass_rate=0.0%, fail=100.0%
+[15:03:52 UTC] [IMPROVE] Safety limit (20 iterations) reached.
+[15:03:52 UTC] [IMPROVE] Loop ended in regressed state (score 15.0 vs best 50.0). Restoring best state mathematically.
+[15:03:52 UTC] [IMPROVE] Final state locked: coverage=100.0%, pass_rate=0.0%, improvement=0.0%
+[15:03:52 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[15:03:52 UTC] [SEC] Security analysis started (Groq LLM)...
+[15:03:52 UTC] [SEC] Scanning 4 files across 1 language(s): Python...
+[15:03:52 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[15:03:52 UTC] [SEC] Batch 1/1: 4 file(s)...
+[15:03:52 UTC] [RATE] openai/gpt-oss-120b: est 4576 tokens (in~2076, out~2500)
+[15:03:52 UTC] [RATE] openai/gpt-oss-120b: reserved 4576 tokens. Window: 4576/8000 TPM
+[15:03:58 UTC] [RATE] openai/gpt-oss-120b: actual 3624 tokens. Window: 3624/8000 TPM (45.3%)
+[15:03:58 UTC] [SEC] Batch 1 response (3624 tokens)
+[15:03:58 UTC] [SEC] Fix attempt 1/3: 5 issue(s) to fix...
+[15:03:58 UTC] [RATE] openai/gpt-oss-120b: est 4664 tokens (in~2164, out~2500)
+[15:03:58 UTC] [RATE] openai/gpt-oss-120b: 3624/8000 TPM (+4664 would reach 8288). THRESHOLD 7600 hit → waiting 60s...
+[15:04:58 UTC] [RATE] openai/gpt-oss-120b: reserved 4664 tokens. Window: 4664/8000 TPM
+[15:05:04 UTC] [RATE] openai/gpt-oss-120b: actual 4048 tokens. Window: 4048/8000 TPM (50.6%)
+[15:05:04 UTC] [SEC] Fix attempt 1 response (4048 tokens)
+[15:05:04 UTC] [SEC] Applied fixes to 3 file(s)
+[15:05:04 UTC] [SEC] Re-scanning after fix attempt 1...
+[15:05:04 UTC] [RATE] openai/gpt-oss-120b: est 5355 tokens (in~2855, out~2500)
+[15:05:04 UTC] [RATE] openai/gpt-oss-120b: 4048/8000 TPM (+5355 would reach 9403). THRESHOLD 7600 hit → waiting 60s...
+[15:06:04 UTC] [RATE] openai/gpt-oss-120b: reserved 5355 tokens. Window: 5355/8000 TPM
+[15:06:08 UTC] [RATE] openai/gpt-oss-120b: actual 4060 tokens. Window: 4060/8000 TPM (50.7%)
+[15:06:08 UTC] [SEC] Attempt 1: fixed 5, 2 remaining (was 5)
+[15:06:08 UTC] [SEC] Fix attempt 2/3: 2 issue(s) to fix...
+[15:06:08 UTC] [RATE] openai/gpt-oss-120b: est 5205 tokens (in~2705, out~2500)
+[15:06:08 UTC] [RATE] openai/gpt-oss-120b: 4060/8000 TPM (+5205 would reach 9265). THRESHOLD 7600 hit → waiting 60s...
+[15:07:08 UTC] [RATE] openai/gpt-oss-120b: reserved 5205 tokens. Window: 5205/8000 TPM
+[15:07:12 UTC] [RATE] openai/gpt-oss-120b: actual 3545 tokens. Window: 3545/8000 TPM (44.3%)
+[15:07:12 UTC] [SEC] Fix attempt 2 response (3545 tokens)
+[15:07:12 UTC] [SEC] Applied fixes to 1 file(s)
+[15:07:12 UTC] [SEC] Re-scanning after fix attempt 2...
+[15:07:12 UTC] [RATE] openai/gpt-oss-120b: est 5513 tokens (in~3013, out~2500)
+[15:07:12 UTC] [RATE] openai/gpt-oss-120b: 3545/8000 TPM (+5513 would reach 9058). THRESHOLD 7600 hit → waiting 60s...
+[15:08:12 UTC] [RATE] openai/gpt-oss-120b: reserved 5513 tokens. Window: 5513/8000 TPM
+[15:08:16 UTC] [RATE] openai/gpt-oss-120b: actual 3761 tokens. Window: 3761/8000 TPM (47.0%)
+[15:08:16 UTC] [SEC] Attempt 2: fixed 0, 1 remaining (was 2)
+[15:08:16 UTC] [SEC] No issues resolved this attempt. Stopping fix loop.
+[15:08:16 UTC] [SEC] Overall risk: SAFE
+[15:08:16 UTC] [SEC] Issues detected: 5 (fixed: 5, unfixed: 0)
+[15:08:16 UTC] [SEC] Detected 5 security issue(s). Fixed 5, 0 remaining.
+[15:08:16 UTC] [SEC] Report saved: security_report.json
+[15:08:16 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[15:08:16 UTC] [DEPLOY] Deployment readiness evaluation started...
+[15:08:16 UTC] [DEPLOY] Score: 75.0% -- CONDITIONAL
+[15:08:16 UTC] [DEPLOY]   [PASS] Code Coverage (20%): 100/100 -- Code coverage: 100.0%.
+[15:08:16 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- All 5 security issue(s) were auto-fixed.
+[15:08:16 UTC] [DEPLOY]   [PASS] Dependency Health (15%): 100/100 -- 1 dependencies declared across 1 language(s).
+[15:08:16 UTC] [DEPLOY]   [PASS] Code Quality / Build (20%): 100/100 -- Build completed successfully.
+[15:08:16 UTC] [DEPLOY]   [FAIL] Documentation Completeness (5%): 0/100 -- No README or documentation directory found.
+[15:08:16 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- 0/17 tests passing (0.0% pass rate, 100.0% failure rate).
+[15:08:16 UTC] [DEPLOY] Project may be deployed with caution (score 75.0%). Address before production release: Documentation Completeness, Test Stability. Review individual check details for remediation steps.
+[15:08:16 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[15:08:16 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[15:08:16 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[15:08:16 UTC] [DOCS] 3/8 functions need documentation.
+[15:08:16 UTC] [RATE] moonshotai/kimi-k2-instruct: est 2836 tokens (in~336, out~2500)
+[15:08:16 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 2836 tokens. Window: 2836/10000 TPM
+[15:08:18 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 603 tokens. Window: 603/10000 TPM (6.0%)
+[15:08:18 UTC] [DOCS] Python batch 1: 3/3 docs generated (603 tokens)
+[15:08:18 UTC] [RATE] moonshotai/kimi-k2-instruct: est 1136 tokens (in~136, out~1000)
+[15:08:18 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 1136 tokens. Window: 1739/10000 TPM
+[15:08:20 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 190 tokens. Window: 793/10000 TPM (7.9%)
+[15:08:20 UTC] [DOCS] Module docs generated for 3 modules (190 tokens).
+[15:08:20 UTC] [RATE] moonshotai/kimi-k2-instruct: est 584 tokens (in~84, out~500)
+[15:08:20 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 584 tokens. Window: 1377/10000 TPM
+[15:08:22 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 154 tokens. Window: 947/10000 TPM (9.5%)
+[15:08:22 UTC] [DOCS] Project summary generated (154 tokens).
+[15:08:22 UTC] [DOCS] Test documentation generated (2 test files documented).
+[15:08:22 UTC] [DOCS] Iteration summary generated (20 iterations).
+[15:08:22 UTC] [DOCS] Documentation generation complete. 3 functions, 3 modules documented.
+[15:08:22 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[15:08:22 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 78.8%
+[15:08:22 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[15:08:22 UTC] [REPORT] Final report generation started...

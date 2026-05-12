@@ -1,0 +1,24 @@
+{
+  "job_id": "68051861-c19d-4897-85aa-434c9b6a0732",
+  "languages": [
+    "Python"
+  ],
+  "function_count": 0,
+  "class_count": 0,
+  "file_count": 0,
+  "language_counts": {},
+  "complexity": {},
+  "scan_result": {
+    "file_count": 1,
+    "languages": [
+      "Python"
+    ],
+    "dependencies": {},
+    "entry_points": [],
+    "test_directories": [],
+    "source_directories": [],
+    "config_files": [],
+    "frameworks": [],
+    "build_systems": []
+  }
+}

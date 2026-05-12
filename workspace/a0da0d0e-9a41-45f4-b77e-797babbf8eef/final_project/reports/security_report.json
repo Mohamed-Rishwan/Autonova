@@ -1,0 +1,11 @@
+{
+  "job_id": "a0da0d0e-9a41-45f4-b77e-797babbf8eef",
+  "generated_at": "2026-05-12T04:00:29.770542+00:00",
+  "overall_risk": "safe",
+  "summary": "The examined code consists of simple game logic with no use of dangerous functions, external command execution, file handling, or hard\u2011coded secrets. No injection, authentication, or configuration weaknesses were found.",
+  "scanned_files": 3,
+  "issue_count": 0,
+  "fixed_count": 0,
+  "unfixed_count": 0,
+  "issues": []
+}

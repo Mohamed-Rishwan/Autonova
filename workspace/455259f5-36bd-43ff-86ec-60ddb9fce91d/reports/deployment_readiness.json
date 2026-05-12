@@ -1,0 +1,58 @@
+{
+  "job_id": "455259f5-36bd-43ff-86ec-60ddb9fce91d",
+  "generated_at": "2026-03-30T19:13:29.743384+00:00",
+  "overall_score": 62.5,
+  "verdict": "conditional",
+  "summary": "Project may be deployed with caution (score 62.5%). Address before production release: Code Quality / Build, Documentation Completeness. Review individual check details for remediation steps.",
+  "checks": [
+    {
+      "name": "Code Coverage",
+      "passed": true,
+      "score": 100.0,
+      "weight": 15.0,
+      "detail": "Code coverage: 100.0%."
+    },
+    {
+      "name": "Security Issues",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "No security issues detected."
+    },
+    {
+      "name": "Dependency Health",
+      "passed": true,
+      "score": 50.0,
+      "weight": 10.0,
+      "detail": "No dependency manifests detected (project may be self-contained)."
+    },
+    {
+      "name": "Code Quality / Build",
+      "passed": false,
+      "score": 0.0,
+      "weight": 20.0,
+      "detail": "Build failed or was not executed."
+    },
+    {
+      "name": "Documentation Completeness",
+      "passed": false,
+      "score": 0.0,
+      "weight": 10.0,
+      "detail": "No README or documentation directory found."
+    },
+    {
+      "name": "Test Stability",
+      "passed": true,
+      "score": 100.0,
+      "weight": 20.0,
+      "detail": "36/36 tests passing (100.0% pass rate, 0.0% failure rate)."
+    },
+    {
+      "name": "Configuration Files",
+      "passed": true,
+      "score": 50.0,
+      "weight": 5.0,
+      "detail": "No explicit config files detected."
+    }
+  ]
+}

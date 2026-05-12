@@ -1,0 +1,216 @@
+[04:58:32 UTC] [UPLOAD] 3 files received (0 skipped), ingestion queued.
+[04:58:32 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[04:58:32 UTC] [INGESTION] Copying folder files to workspace...
+[04:58:32 UTC] [INGESTION] Folder ingestion complete: 3 files copied.
+[04:58:32 UTC] [INGESTION] Workspace ready - 3 files in input_project/
+[04:58:32 UTC] [INGESTION] Languages detected: ['C']
+[04:58:32 UTC] [DEPENDENCY] Scanning project for dependencies...
+[04:58:32 UTC] [DEPENDENCY] Detected languages: ['C']
+[04:58:32 UTC] [DEPENDENCY] Checking C project...
+[04:58:32 UTC] [DEPENDENCY] C: 3 source files, 0 headers
+[04:58:32 UTC] [DEPENDENCY] C: No dependency installation needed. Compilation via gcc at test time.
+[04:58:32 UTC] [DEPENDENCY] Scan report saved: dependency_scan.json
+[04:58:32 UTC] [DEPENDENCY] Dependency scan complete.
+[04:58:32 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[04:58:33 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[04:58:33 UTC] [ANALYSIS] Languages detected: C
+[04:58:33 UTC] [ANALYSIS] Extracted 8 functions and 0 classes from 3 files
+[04:58:33 UTC] [ANALYSIS] Running static analysis...
+[04:58:33 UTC] [ANALYSIS] Static analysis complete - 3 files, 0 frameworks, 0 build systems
+[04:58:33 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[04:58:33 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[04:58:33 UTC] [INTENT] Phase 3 - Intent Generation started...
+[04:58:33 UTC] [INTENT] Generating intent for 8 functions across 3 files (1 LLM call per file)
+[04:58:33 UTC] [INTENT] [1/3] Processing app_routes.c (1 functions)...
+[04:58:33 UTC] [RATE] qwen/qwen3-32b: est 2903 tokens (in~403, out~2500)
+[04:58:33 UTC] [RATE] qwen/qwen3-32b: reserved 2903 tokens. Window: 2903/6000 TPM
+[04:58:39 UTC] [RATE] qwen/qwen3-32b: actual 1056 tokens. Window: 1056/6000 TPM (17.6%)
+[04:58:39 UTC] [INTENT] [1/3] Got 1 intents from app_routes.c (1056 tokens)
+[04:58:39 UTC] [INTENT] [2/3] Processing auth_utils.c (1 functions)...
+[04:58:39 UTC] [RATE] qwen/qwen3-32b: est 2906 tokens (in~406, out~2500)
+[04:58:39 UTC] [RATE] qwen/qwen3-32b: reserved 2906 tokens. Window: 3962/6000 TPM
+[04:58:44 UTC] [RATE] qwen/qwen3-32b: actual 1073 tokens. Window: 2129/6000 TPM (35.5%)
+[04:58:44 UTC] [INTENT] [2/3] Got 1 intents from auth_utils.c (1073 tokens)
+[04:58:44 UTC] [INTENT] [3/3] Processing db_manager.c (6 functions)...
+[04:58:44 UTC] [RATE] qwen/qwen3-32b: est 3632 tokens (in~1132, out~2500)
+[04:58:44 UTC] [RATE] qwen/qwen3-32b: 2129/6000 TPM (+3632 would reach 5761). THRESHOLD 5700 hit → waiting 60s...
+[04:59:44 UTC] [RATE] qwen/qwen3-32b: reserved 3632 tokens. Window: 3632/6000 TPM
+[04:59:48 UTC] [RATE] qwen/qwen3-32b: actual 2672 tokens. Window: 2672/6000 TPM (44.5%)
+[04:59:48 UTC] [INTENT] [3/3] Got 6 intents from db_manager.c (2672 tokens)
+[04:59:48 UTC] [INTENT] Phase 3 complete. Generated 8 intents. Saved to intent_registry/intents.json
+[04:59:48 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[04:59:48 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[04:59:48 UTC] [BEHAVIOR] Extracting behavior for 8 functions...
+[04:59:48 UTC] [BEHAVIOR] Progress: 8/8 functions analyzed
+[04:59:48 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 8 functions. Saved to behavior_registry/behaviors.json
+[04:59:48 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[04:59:48 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[04:59:48 UTC] [COMPARE] Comparing 8 functions (intents: 8, behaviors: 8)
+[04:59:48 UTC] [COMPARE] Phase 5 complete. Compared 8 functions. Mismatches: 7 (critical: 0, high: 7). Saved to mismatch_registry/mismatches.json
+[04:59:48 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[04:59:49 UTC] [TESTGEN] Test generation started (model: qwen/qwen3-32b)...
+[04:59:49 UTC] [TESTGEN] Languages to test: ['C']
+[04:59:49 UTC] [TESTGEN] Target: C | Framework: gcc_harness
+[04:59:49 UTC] [TESTGEN] Function-by-function mode: 8 functions to cover.
+[04:59:49 UTC] [TESTGEN] app_routes.c: 1 function(s) (per-file C mode)
+[04:59:49 UTC] [RATE] qwen/qwen3-32b: est 3402 tokens (in~902, out~2500)
+[04:59:49 UTC] [RATE] qwen/qwen3-32b: 2672/6000 TPM (+3402 would reach 6074). THRESHOLD 5700 hit → waiting 60s...
+[05:00:49 UTC] [RATE] qwen/qwen3-32b: reserved 3402 tokens. Window: 3402/6000 TPM
+[05:00:58 UTC] [RATE] qwen/qwen3-32b: actual 3330 tokens. Window: 3330/6000 TPM (55.5%)
+[05:00:58 UTC] [TESTGEN] app_routes.c batch (1 fns): 3330 tokens
+[05:00:58 UTC] [TESTGEN] auth_utils.c: 1 function(s) (per-file C mode)
+[05:00:58 UTC] [RATE] qwen/qwen3-32b: est 3286 tokens (in~786, out~2500)
+[05:00:58 UTC] [RATE] qwen/qwen3-32b: 3330/6000 TPM (+3286 would reach 6616). THRESHOLD 5700 hit → waiting 60s...
+[05:01:58 UTC] [RATE] qwen/qwen3-32b: reserved 3286 tokens. Window: 3286/6000 TPM
+[05:02:04 UTC] [RATE] qwen/qwen3-32b: actual 3237 tokens. Window: 3237/6000 TPM (53.9%)
+[05:02:04 UTC] [TESTGEN] auth_utils.c batch (1 fns): 3237 tokens
+[05:02:04 UTC] [TESTGEN] db_manager.c: 6 function(s) (per-file C mode)
+[05:02:04 UTC] [RATE] qwen/qwen3-32b: est 3376 tokens (in~876, out~2500)
+[05:02:04 UTC] [RATE] qwen/qwen3-32b: 3237/6000 TPM (+3376 would reach 6613). THRESHOLD 5700 hit → waiting 60s...
+[05:03:04 UTC] [RATE] qwen/qwen3-32b: reserved 3376 tokens. Window: 3376/6000 TPM
+[05:03:11 UTC] [RATE] qwen/qwen3-32b: actual 3311 tokens. Window: 3311/6000 TPM (55.2%)
+[05:03:11 UTC] [TESTGEN] db_manager.c batch (1 fns): 3311 tokens
+[05:03:11 UTC] [RATE] qwen/qwen3-32b: est 3379 tokens (in~879, out~2500)
+[05:03:11 UTC] [RATE] qwen/qwen3-32b: 3311/6000 TPM (+3379 would reach 6690). THRESHOLD 5700 hit → waiting 60s...
+[05:04:11 UTC] [RATE] qwen/qwen3-32b: reserved 3379 tokens. Window: 3379/6000 TPM
+[05:04:18 UTC] [RATE] qwen/qwen3-32b: actual 3311 tokens. Window: 3311/6000 TPM (55.2%)
+[05:04:18 UTC] [TESTGEN] db_manager.c batch (1 fns): 3311 tokens
+[05:04:18 UTC] [RATE] qwen/qwen3-32b: est 3395 tokens (in~895, out~2500)
+[05:04:18 UTC] [RATE] qwen/qwen3-32b: 3311/6000 TPM (+3395 would reach 6706). THRESHOLD 5700 hit → waiting 60s...
+[05:05:18 UTC] [RATE] qwen/qwen3-32b: reserved 3395 tokens. Window: 3395/6000 TPM
+[05:05:24 UTC] [RATE] qwen/qwen3-32b: actual 3329 tokens. Window: 3329/6000 TPM (55.5%)
+[05:05:24 UTC] [TESTGEN] db_manager.c batch (1 fns): 3329 tokens
+[05:05:24 UTC] [RATE] qwen/qwen3-32b: est 3394 tokens (in~894, out~2500)
+[05:05:24 UTC] [RATE] qwen/qwen3-32b: 3329/6000 TPM (+3394 would reach 6723). THRESHOLD 5700 hit → waiting 60s...
+[05:06:24 UTC] [RATE] qwen/qwen3-32b: reserved 3394 tokens. Window: 3394/6000 TPM
+[05:06:31 UTC] [RATE] qwen/qwen3-32b: actual 3328 tokens. Window: 3328/6000 TPM (55.5%)
+[05:06:31 UTC] [TESTGEN] db_manager.c batch (1 fns): 3328 tokens
+[05:06:31 UTC] [RATE] qwen/qwen3-32b: est 3379 tokens (in~879, out~2500)
+[05:06:31 UTC] [RATE] qwen/qwen3-32b: 3328/6000 TPM (+3379 would reach 6707). THRESHOLD 5700 hit → waiting 60s...
+[05:07:31 UTC] [RATE] qwen/qwen3-32b: reserved 3379 tokens. Window: 3379/6000 TPM
+[05:07:38 UTC] [RATE] qwen/qwen3-32b: actual 3304 tokens. Window: 3304/6000 TPM (55.1%)
+[05:07:38 UTC] [TESTGEN] db_manager.c batch (1 fns): 3304 tokens
+[05:07:38 UTC] [RATE] qwen/qwen3-32b: est 3352 tokens (in~852, out~2500)
+[05:07:38 UTC] [RATE] qwen/qwen3-32b: 3304/6000 TPM (+3352 would reach 6656). THRESHOLD 5700 hit → waiting 60s...
+[05:08:38 UTC] [RATE] qwen/qwen3-32b: reserved 3352 tokens. Window: 3352/6000 TPM
+[05:08:45 UTC] [RATE] qwen/qwen3-32b: actual 3281 tokens. Window: 3281/6000 TPM (54.7%)
+[05:08:45 UTC] [TESTGEN] db_manager.c batch (1 fns): 3281 tokens
+[05:08:45 UTC] [TESTGEN] Test mapping saved: test_mapping.json (8 entries)
+[05:08:45 UTC] [TESTGEN] 0 test functions generated across 0 file(s)
+[05:08:45 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[05:08:45 UTC] [RUNNER] Test execution started...
+[05:08:45 UTC] [RUNNER] No tool profile. Using defaults.
+[05:08:45 UTC] [RUNNER] Language: C | Framework: gcc_harness
+[05:08:45 UTC] [DEPENDENCY] [C] C compilation ready (gcc at test time)
+[05:08:46 UTC] [RUNNER] [C] Image: autonova-c-runner
+[05:08:46 UTC] [RUNNER] [C] Running tests...
+[05:08:47 UTC] [RUNNER] [C] WARNING: Docker produced empty output
+[05:08:47 UTC] [RUNNER] [C] passed=0, failed=0, cov=0.0%
+[05:08:47 UTC] [RUNNER] === C ===
+[05:08:47 UTC] [RUNNER] Results: passed=0, failed=0, total=0, coverage=0.0%, pass_rate=0.0%, failure_rate=0.0%, build=FAIL
+[05:08:47 UTC] [RUNNER] Saved: test_report.json
+[05:08:47 UTC] [RUNNER] Saved: coverage_report.json
+[05:08:47 UTC] [RUNNER] Thresholds NOT met (cov=0.0% < 95.0% or fail=0.0% > 5.0%). Entering improvement loop.
+[05:08:47 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[05:08:47 UTC] [IMPROVE] Improvement loop started (max 20 iterations).
+[05:08:47 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[05:08:47 UTC] [IMPROVE] Languages to improve: ['C']
+[05:08:47 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[05:08:48 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[05:08:48 UTC] [IMPROVE] i1: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[05:08:48 UTC] [IMPROVE] No tests found/executed (streak=1/2).
+[05:08:48 UTC] [IMPROVE] Fixing C (failed=0, cov=0.0%)...
+[05:08:48 UTC] [REFACTOR] Context: 3 source file(s), 0 test file(s), failure_type=unknown
+[05:08:48 UTC] [RATE] llama-3.3-70b-versatile: est 3827 tokens (in~1327, out~2500)
+[05:08:48 UTC] [RATE] llama-3.3-70b-versatile: reserved 3827 tokens. Window: 3827/12000 TPM
+[05:08:51 UTC] [RATE] llama-3.3-70b-versatile: actual 2200 tokens. Window: 2200/12000 TPM (18.3%)
+[05:08:51 UTC] [REFACTOR] Groq response (2200 tokens, model=llama-3.3-70b-versatile)
+[05:08:51 UTC] [REFACTOR] Parsed 3 file change(s): app_routes.c, auth_utils.c, db_manager.c
+[05:08:51 UTC] [IMPROVE] [C] Applied 3 file change(s): app_routes.c, auth_utils.c, db_manager.c
+[05:08:51 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[05:08:52 UTC] [IMPROVE] [C] passed=0, failed=0, cov=0.0%
+[05:08:52 UTC] [IMPROVE] i2: passed=0, failed=0, cov=0.0%, pass_rate=0.0%, fail=0.0%
+[05:08:52 UTC] [IMPROVE] Results unchanged from previous iteration (stagnation=1/2)
+[05:08:52 UTC] [IMPROVE] No tests found/executed (streak=2/2).
+[05:08:52 UTC] [IMPROVE] 2 consecutive zero-test iterations. Stopping.
+[05:08:52 UTC] [IMPROVE] Final state locked: coverage=0.0%, pass_rate=0.0%, improvement=0.0%
+[05:08:52 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[05:08:52 UTC] [SEC] Security analysis started (Groq LLM)...
+[05:08:52 UTC] [SEC] Scanning 3 files across 1 language(s): C...
+[05:08:52 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[05:08:52 UTC] [SEC] Batch 1/1: 3 file(s)...
+[05:08:52 UTC] [RATE] openai/gpt-oss-120b: est 3847 tokens (in~1347, out~2500)
+[05:08:52 UTC] [RATE] openai/gpt-oss-120b: reserved 3847 tokens. Window: 3847/8000 TPM
+[05:08:56 UTC] [RATE] openai/gpt-oss-120b: actual 2511 tokens. Window: 2511/8000 TPM (31.4%)
+[05:08:56 UTC] [SEC] Batch 1 response (2511 tokens)
+[05:08:56 UTC] [SEC] Fix attempt 1/3: 4 issue(s) to fix...
+[05:08:56 UTC] [RATE] openai/gpt-oss-120b: est 3735 tokens (in~1235, out~2500)
+[05:08:56 UTC] [RATE] openai/gpt-oss-120b: reserved 3735 tokens. Window: 6246/8000 TPM
+[05:09:04 UTC] [RATE] openai/gpt-oss-120b: actual 3209 tokens. Window: 5720/8000 TPM (71.5%)
+[05:09:04 UTC] [SEC] Fix attempt 1 response (3209 tokens)
+[05:09:04 UTC] [SEC] Applied fixes to 3 file(s)
+[05:09:04 UTC] [SEC] Re-scanning after fix attempt 1...
+[05:09:04 UTC] [RATE] openai/gpt-oss-120b: est 4556 tokens (in~2056, out~2500)
+[05:09:04 UTC] [RATE] openai/gpt-oss-120b: 5720/8000 TPM (+4556 would reach 10276). THRESHOLD 7600 hit → waiting 60s...
+[05:10:04 UTC] [RATE] openai/gpt-oss-120b: reserved 4556 tokens. Window: 4556/8000 TPM
+[05:10:10 UTC] [RATE] openai/gpt-oss-120b: actual 4027 tokens. Window: 4027/8000 TPM (50.3%)
+[05:10:10 UTC] [SEC] Attempt 1: fixed 4, 4 remaining (was 4)
+[05:10:10 UTC] [SEC] Fix attempt 2/3: 4 issue(s) to fix...
+[05:10:10 UTC] [RATE] openai/gpt-oss-120b: est 4404 tokens (in~1904, out~2500)
+[05:10:10 UTC] [RATE] openai/gpt-oss-120b: 4027/8000 TPM (+4404 would reach 8431). THRESHOLD 7600 hit → waiting 60s...
+[05:11:10 UTC] [RATE] openai/gpt-oss-120b: reserved 4404 tokens. Window: 4404/8000 TPM
+[05:11:16 UTC] [RATE] openai/gpt-oss-120b: actual 3916 tokens. Window: 3916/8000 TPM (48.9%)
+[05:11:16 UTC] [SEC] Fix attempt 2 response (3916 tokens)
+[05:11:16 UTC] [SEC] Applied fixes to 2 file(s)
+[05:11:16 UTC] [SEC] Re-scanning after fix attempt 2...
+[05:11:16 UTC] [RATE] openai/gpt-oss-120b: est 4941 tokens (in~2441, out~2500)
+[05:11:16 UTC] [RATE] openai/gpt-oss-120b: 3916/8000 TPM (+4941 would reach 8857). THRESHOLD 7600 hit → waiting 60s...
+[05:12:16 UTC] [RATE] openai/gpt-oss-120b: reserved 4941 tokens. Window: 4941/8000 TPM
+[05:12:22 UTC] [RATE] openai/gpt-oss-120b: actual 4275 tokens. Window: 4275/8000 TPM (53.4%)
+[05:12:22 UTC] [SEC] Attempt 2: fixed 0, 4 remaining (was 4)
+[05:12:22 UTC] [SEC] No issues resolved this attempt. Stopping fix loop.
+[05:12:22 UTC] [SEC] Overall risk: SAFE
+[05:12:22 UTC] [SEC] Issues detected: 4 (fixed: 4, unfixed: 0)
+[05:12:22 UTC] [SEC] Detected 4 security issue(s). Fixed 4, 0 remaining.
+[05:12:22 UTC] [SEC] Report saved: security_report.json
+[05:12:22 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[05:12:22 UTC] [DEPLOY] Deployment readiness evaluation started...
+[05:12:22 UTC] [DEPLOY] Score: 27.5% -- NOT_READY
+[05:12:22 UTC] [DEPLOY]   [FAIL] Code Coverage (20%): 0/100 -- Code coverage: 0.0%. Coverage not measured or no tests found.
+[05:12:22 UTC] [DEPLOY]   [PASS] Security Issues (20%): 100/100 -- All 4 security issue(s) were auto-fixed.
+[05:12:22 UTC] [DEPLOY]   [PASS] Dependency Health (15%): 50/100 -- No dependency manifests detected (project may be self-contained).
+[05:12:22 UTC] [DEPLOY]   [FAIL] Code Quality / Build (20%): 0/100 -- Build failed or was not executed.
+[05:12:22 UTC] [DEPLOY]   [FAIL] Documentation Completeness (5%): 0/100 -- No README or documentation directory found.
+[05:12:22 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- No tests were executed.
+[05:12:22 UTC] [DEPLOY] Project is not deployment-ready (score 27.5%). Critical gaps: Code Coverage, Code Quality / Build, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; fix build failures and ensure clean compilation; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.
+[05:12:22 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[05:12:22 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[05:12:22 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[05:12:22 UTC] [DOCS] 8/8 functions need documentation.
+[05:12:22 UTC] [RATE] moonshotai/kimi-k2-instruct: est 3870 tokens (in~1370, out~2500)
+[05:12:22 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 3870 tokens. Window: 3870/10000 TPM
+[05:12:27 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 2645 tokens. Window: 2645/10000 TPM (26.5%)
+[05:12:27 UTC] [DOCS] C batch 1: 8/8 docs generated (2645 tokens)
+[05:12:27 UTC] [RATE] moonshotai/kimi-k2-instruct: est 1126 tokens (in~126, out~1000)
+[05:12:27 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 1126 tokens. Window: 3771/10000 TPM
+[05:12:28 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 176 tokens. Window: 2821/10000 TPM (28.2%)
+[05:12:28 UTC] [DOCS] Module docs generated for 3 modules (176 tokens).
+[05:12:28 UTC] [RATE] moonshotai/kimi-k2-instruct: est 583 tokens (in~83, out~500)
+[05:12:28 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 583 tokens. Window: 3404/10000 TPM
+[05:12:30 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 165 tokens. Window: 2986/10000 TPM (29.9%)
+[05:12:30 UTC] [DOCS] Project summary generated (165 tokens).
+[05:12:30 UTC] [DOCS] Test documentation generated (1 test files documented).
+[05:12:30 UTC] [DOCS] Iteration summary generated (2 iterations).
+[05:12:30 UTC] [DOCS] Documentation generation complete. 8 functions, 3 modules documented.
+[05:12:30 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[05:12:30 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 31.2%
+[05:12:30 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[05:12:30 UTC] [REPORT] Final report generation started...
+[05:12:30 UTC] [REPORT] Final project assembled: final_project/
+[05:12:30 UTC] [REPORT] final_report.json generated.
+[05:12:36 UTC] [REPORT] PDF report generated: final_report.pdf
+[05:12:36 UTC] [REPORT] Handoff -> Phase 13 (Artifact Packaging)
+[05:12:36 UTC] [PACKAGE] Artifact packaging started...
+[05:12:36 UTC] [PACKAGE] Staged 27 files across 9 directories.
+[05:12:36 UTC] [PACKAGE] autonova_output.zip created (38.6 KB)
+[05:12:36 UTC] [PACKAGE] Job COMPLETED. Download autonova_output.zip ready.

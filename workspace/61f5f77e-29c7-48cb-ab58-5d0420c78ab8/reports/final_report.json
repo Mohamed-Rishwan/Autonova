@@ -1,0 +1,176 @@
+{
+  "job_id": "61f5f77e-29c7-48cb-ab58-5d0420c78ab8",
+  "generated_at": "2026-05-11T08:09:17.877510+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python",
+    "Java",
+    "C",
+    "JavaScript"
+  ],
+  "coverage_report": {
+    "coverage": 85.45,
+    "total_tests": 12,
+    "passed_tests": 11,
+    "failed_tests": 1,
+    "pass_rate": 91.67,
+    "failure_rate": 8.33
+  },
+  "failure_analysis": {
+    "failure_rate": 8.33,
+    "failed_tests": 1,
+    "iterations_run": 5
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 5,
+    "summary": "Detected 5 security issue(s). Fixed 5, 0 remaining."
+  },
+  "improvement_history": {
+    "total_iterations": 5,
+    "improvement_pct": 83.36,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 5,
+        "total": 5,
+        "coverage": 50.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 5,
+        "failed": 6,
+        "total": 11,
+        "coverage": 73.33,
+        "pass_rate": 45.45,
+        "failure_rate": 54.55,
+        "build_ok": false,
+        "improvement_pct": 45.93
+      },
+      {
+        "iteration": 3,
+        "passed": 9,
+        "failed": 2,
+        "total": 11,
+        "coverage": 83.75,
+        "pass_rate": 81.82,
+        "failure_rate": 18.18,
+        "build_ok": false,
+        "improvement_pct": 76.09
+      },
+      {
+        "iteration": 4,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "coverage": 84.44,
+        "pass_rate": 91.67,
+        "failure_rate": 8.33,
+        "build_ok": false,
+        "improvement_pct": 82.55
+      },
+      {
+        "iteration": 5,
+        "passed": 11,
+        "failed": 1,
+        "total": 12,
+        "coverage": 85.45,
+        "pass_rate": 91.67,
+        "failure_rate": 8.33,
+        "build_ok": false,
+        "improvement_pct": 83.36
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 93.75,
+    "verdict": "ready",
+    "summary": "Project is deployment-ready with a readiness score of 93.8%. All major quality gates have been passed.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Code coverage: 85.5%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "All 5 security issue(s) were auto-fixed."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "No dependency manifests detected (project is self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 75.0,
+        "weight": 20.0,
+        "detail": "Minor build warnings detected; tests executed successfully."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 5.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "11/12 tests passing (91.7% pass rate, 8.3% failure rate)."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 3,
+    "intents_generated": 3,
+    "behaviors_analyzed": 3,
+    "mismatches_detected": 3,
+    "mismatch_details": [
+      {
+        "function_id": "process.c::main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Input length > 50 characters (stack overflow), Malformed input with format specifiers, NULL input (unhandled edge case)), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "script.js::submitFeedback",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (Server returns non-2xx status code, Browser blocks CORS request, JSON.stringify() throws exception), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "server.java::server.main",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 5 failure conditions (IOException during socket operations, SecurityException when executing external process, FileNotFoundException for 'data.txt'), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

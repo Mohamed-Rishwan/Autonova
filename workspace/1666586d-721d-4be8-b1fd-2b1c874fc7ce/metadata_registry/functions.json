@@ -1,0 +1,36 @@
+{
+  "job_id": "1666586d-721d-4be8-b1fd-2b1c874fc7ce",
+  "functions": [
+    {
+      "function_id": "app.py::add",
+      "file_path": "app.py",
+      "language": "Python",
+      "name": "add",
+      "class_name": "",
+      "line_start": 1,
+      "line_end": 2,
+      "parameters": [
+        {
+          "name": "a",
+          "type_hint": "",
+          "default_value": ""
+        },
+        {
+          "name": "b",
+          "type_hint": "",
+          "default_value": ""
+        }
+      ],
+      "return_type": "",
+      "docstring": "",
+      "decorators": [],
+      "is_async": false,
+      "is_static": false,
+      "source_snippet": "def add(a,b):\n    return a-b"
+    }
+  ],
+  "total_count": 1,
+  "language_counts": {
+    "Python": 1
+  }
+}

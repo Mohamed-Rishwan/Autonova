@@ -1,0 +1,185 @@
+{
+  "job_id": "c0e953f1-01e9-41e8-b764-e0114aefbcb2",
+  "generated_at": "2026-04-06T16:03:50.151754+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python"
+  ],
+  "coverage_report": {
+    "coverage": 36.0,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "pass_rate": 0.0,
+    "failure_rate": 100.0
+  },
+  "failure_analysis": {
+    "failure_rate": 100.0,
+    "failed_tests": 1,
+    "iterations_run": 2
+  },
+  "security_summary": {
+    "overall_risk": "high",
+    "issue_count": 4,
+    "summary": "Detected 4 security issue(s). Fixed 0, 4 remaining."
+  },
+  "improvement_history": {
+    "total_iterations": 2,
+    "improvement_pct": 0.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 1,
+        "total": 1,
+        "coverage": 36.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 0,
+        "failed": 1,
+        "total": 1,
+        "coverage": 8.0,
+        "pass_rate": 0.0,
+        "failure_rate": 100.0,
+        "build_ok": false,
+        "improvement_pct": 0.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 28.75,
+    "verdict": "not_ready",
+    "summary": "Project is not deployment-ready (score 28.8%). Critical gaps: Code Coverage, Security Issues, Code Quality / Build, Test Stability. Recommended actions: increase test coverage to at least 80%; resolve critical/high security findings; fix build failures and ensure clean compilation; fix failing tests to achieve >= 95% pass rate.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Code coverage: 36.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": false,
+        "score": 50.0,
+        "weight": 20.0,
+        "detail": "1 high-severity issue(s) -- review before deploying."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "1 dependencies declared across 1 language(s)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Build failed or was not executed."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 5.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "0/1 tests passing (0.0% pass rate, 100.0% failure rate)."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 8,
+    "intents_generated": 8,
+    "behaviors_analyzed": 8,
+    "mismatches_detected": 3,
+    "mismatch_details": [
+      {
+        "function_id": "app_routes.py::calculate_average",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (Empty input list causing division by zero, Input JSON parsing failure, Non-numeric elements in the numbers list), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "auth_utils.py::create_session_token",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Invalid user_id format, Time resolution limitations, User_id exceeding length constraints), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "auth_utils.py::validate_and_hash_password",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Password length < 8 characters, Password contains no digits, Non-string input types), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.__init__",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.close_connection",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.get_user_status",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.open_connection",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      }
+    ]
+  }
+}

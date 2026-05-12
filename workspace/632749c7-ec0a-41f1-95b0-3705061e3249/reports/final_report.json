@@ -1,0 +1,236 @@
+{
+  "job_id": "632749c7-ec0a-41f1-95b0-3705061e3249",
+  "generated_at": "2026-04-02T13:32:17.865986+00:00",
+  "input_type": "folder",
+  "input_name": "uploaded_folder",
+  "languages": [
+    "Python"
+  ],
+  "coverage_report": {
+    "coverage": 82.0,
+    "total_tests": 21,
+    "passed_tests": 21,
+    "failed_tests": 0,
+    "pass_rate": 100.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 6
+  },
+  "security_summary": {
+    "overall_risk": "low",
+    "issue_count": 4,
+    "summary": "Detected 4 security issue(s). Fixed 3, 1 remaining."
+  },
+  "improvement_history": {
+    "total_iterations": 6,
+    "improvement_pct": 60.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 38,
+        "failed": 22,
+        "total": 60,
+        "coverage": 88.0,
+        "pass_rate": 63.33,
+        "failure_rate": 36.67,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 22,
+        "failed": 9,
+        "total": 31,
+        "coverage": 92.0,
+        "pass_rate": 70.97,
+        "failure_rate": 29.03,
+        "build_ok": true,
+        "improvement_pct": 25.83
+      },
+      {
+        "iteration": 3,
+        "passed": 22,
+        "failed": 3,
+        "total": 25,
+        "coverage": 94.0,
+        "pass_rate": 88.0,
+        "failure_rate": 12.0,
+        "build_ok": true,
+        "improvement_pct": 60.37
+      },
+      {
+        "iteration": 4,
+        "passed": 22,
+        "failed": 1,
+        "total": 23,
+        "coverage": 94.0,
+        "pass_rate": 95.65,
+        "failure_rate": 4.35,
+        "build_ok": true,
+        "improvement_pct": 72.88
+      },
+      {
+        "iteration": 5,
+        "passed": 21,
+        "failed": 0,
+        "total": 21,
+        "coverage": 82.0,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 60.0
+      },
+      {
+        "iteration": 6,
+        "passed": 21,
+        "failed": 0,
+        "total": 21,
+        "coverage": 82.0,
+        "pass_rate": 100.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 60.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 76.25,
+    "verdict": "conditional",
+    "summary": "Project may be deployed with caution (score 68.8%). Address before production release: Security Issues, Documentation Completeness. Review individual check details for remediation steps.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": true,
+        "score": 75.0,
+        "weight": 15.0,
+        "detail": "Code coverage: 82.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": false,
+        "score": 50.0,
+        "weight": 20.0,
+        "detail": "1 high-severity issue(s) -- review before deploying."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 50.0,
+        "weight": 10.0,
+        "detail": "No dependency manifests detected (project may be self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Build completed successfully."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 10.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "21/21 tests passing (100.0% pass rate, 0.0% failure rate)."
+      },
+      {
+        "name": "Configuration Files",
+        "passed": true,
+        "score": 50.0,
+        "weight": 5.0,
+        "detail": "No explicit config files detected."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 8,
+    "intents_generated": 8,
+    "behaviors_analyzed": 8,
+    "mismatches_detected": 3,
+    "mismatch_details": [
+      {
+        "function_id": "app_routes.py::calculate_average",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 4 failure conditions (Invalid JSON format in request, Request missing JSON payload, Non-iterable value for 'numbers'), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "auth_utils.py::create_session_token",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Missing user_id parameter, Invalid user_id format, Time function unavailable), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "auth_utils.py::validate_and_hash_password",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Password length < 8 characters, Password contains no digits, Non-string input types), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.__init__",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.close_connection",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.get_user_status",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      },
+      {
+        "function_id": "db_manager.py::DatabaseManager.open_connection",
+        "comparison_status": "match",
+        "has_mismatch": false,
+        "mismatch_type": "",
+        "severity": "low",
+        "explanation": "Intent and behavior appear consistent.",
+        "suggested_fix": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "job_id": "c0e953f1-01e9-41e8-b764-e0114aefbcb2",
+  "generated_at": "2026-04-06T16:03:43.796832+00:00",
+  "overall_risk": "high",
+  "summary": "Detected 4 security issue(s). Fixed 0, 4 remaining.",
+  "scanned_files": 4,
+  "issue_count": 4,
+  "fixed_count": 0,
+  "unfixed_count": 4,
+  "issues": [
+    {
+      "severity": "medium",
+      "category": "insecure_cryptography",
+      "title": "Password hashing without salt",
+      "explanation": "validate_and_hash_password hashes passwords using plain SHA-256 without a per\u2011user salt or a slow KDF. Stored hashes are vulnerable to rainbow\u2011table and brute\u2011force attacks, allowing an attacker who obtains the hash database to recover user passwords.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "fix_explanation": "Replace the simple SHA\u2011256 hash with a dedicated password\u2011hashing library such as bcrypt, Argon2 or PBKDF2. Generate a random salt for each password, store the salt alongside the hash, and use a work factor that makes brute\u2011force expensive.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    },
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Predictable session token generation",
+      "explanation": "create_session_token builds a token solely from the supplied user_id and the current Unix timestamp. No randomness or cryptographic signing is used, and the function does not validate the user_id type or length. An attacker can guess or forge valid session tokens, leading to session hijacking or privilege escalation.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "fix_explanation": "Generate session tokens using a cryptographically secure random generator (e.g., secrets.token_urlsafe) and include a server\u2011side signature or HMAC. Validate the user_id type and enforce length limits. Store the token server\u2011side (or use JWT with proper signing) and set an expiration time.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Missing validation of JSON payload in average endpoint",
+      "explanation": "The /api/v1/math/average route trusts the \"numbers\" field from the request body without checking its type or contents. Supplying a non\u2011list, extremely large list, or non\u2011numeric items can cause unhandled exceptions, high CPU/memory usage, or information leakage via stack traces, resulting in a denial\u2011of\u2011service vector.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "fix_explanation": "Validate that data is a dict, that \"numbers\" exists, is a list, and that each element is an int or float. Impose a reasonable size limit on the list. Return a 400 Bad Request with a clear error message when validation fails. Optionally, wrap the logic in a try/except block to avoid leaking internal errors.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    },
+    {
+      "severity": "low",
+      "category": "misconfiguration",
+      "title": "Unauthenticated public API endpoint",
+      "explanation": "The average calculation endpoint is exposed without any authentication or rate\u2011limiting, allowing anyone to invoke it repeatedly. While the operation is harmless, unrestricted access can be abused for resource exhaustion or as a foothold for further attacks.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "fix_explanation": "Add authentication (e.g., token\u2011based) and/or rate limiting (Flask\u2011Limiter) to the route. Ensure only authorized users can access the endpoint, and configure limits to mitigate abuse.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    }
+  ]
+}

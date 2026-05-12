@@ -1,0 +1,271 @@
+{
+  "job_id": "4ea00c34-a318-49b9-bd81-15b7d7ac6b54",
+  "intents": {
+    "calculator.c::add": {
+      "function_id": "calculator.c::add",
+      "purpose": "Perform integer addition",
+      "inputs": "Two integer values",
+      "outputs": "The sum of the input integers",
+      "edge_cases": [
+        "Integer overflow",
+        "Negative numbers",
+        "Zero input"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Integer overflow",
+        "Invalid input type"
+      ],
+      "test_focus": [
+        "Valid integer inputs",
+        "Edge cases like overflow and underflow",
+        "Input validation"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.c::subtract": {
+      "function_id": "calculator.c::subtract",
+      "purpose": "Perform integer subtraction",
+      "inputs": "Two integer values",
+      "outputs": "The difference of the input integers",
+      "edge_cases": [
+        "Integer underflow",
+        "Negative numbers",
+        "Zero input"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Integer underflow",
+        "Invalid input type"
+      ],
+      "test_focus": [
+        "Valid integer inputs",
+        "Edge cases like underflow",
+        "Input validation"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.c::multiply": {
+      "function_id": "calculator.c::multiply",
+      "purpose": "Perform integer multiplication",
+      "inputs": "Two integer values",
+      "outputs": "The product of the input integers",
+      "edge_cases": [
+        "Integer overflow",
+        "Zero input",
+        "Negative numbers"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Integer overflow",
+        "Invalid input type"
+      ],
+      "test_focus": [
+        "Valid integer inputs",
+        "Edge cases like overflow",
+        "Input validation"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "Calculator.java::Calculator.add": {
+      "function_id": "Calculator.java::Calculator.add",
+      "purpose": "Perform integer addition",
+      "inputs": "Two integer values",
+      "outputs": "The sum of the input integers",
+      "edge_cases": [
+        "Integer overflow",
+        "Negative numbers",
+        "Zero input"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Integer overflow",
+        "Null input"
+      ],
+      "test_focus": [
+        "Valid integer inputs",
+        "Edge cases",
+        "Overflow conditions"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "Calculator.java::Calculator.subtract": {
+      "function_id": "Calculator.java::Calculator.subtract",
+      "purpose": "Perform integer subtraction",
+      "inputs": "Two integer values",
+      "outputs": "The difference of the input integers",
+      "edge_cases": [
+        "Integer underflow",
+        "Negative numbers",
+        "Zero input"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Integer underflow",
+        "Null input"
+      ],
+      "test_focus": [
+        "Valid integer inputs",
+        "Edge cases",
+        "Underflow conditions"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "Calculator.java::Calculator.multiply": {
+      "function_id": "Calculator.java::Calculator.multiply",
+      "purpose": "Perform integer multiplication",
+      "inputs": "Two integer values",
+      "outputs": "The product of the input integers",
+      "edge_cases": [
+        "Integer overflow",
+        "Zero input",
+        "Negative numbers"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Integer overflow",
+        "Null input"
+      ],
+      "test_focus": [
+        "Valid integer inputs",
+        "Edge cases",
+        "Overflow conditions"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.js::add": {
+      "function_id": "calculator.js::add",
+      "purpose": "Perform arithmetic addition of two numbers",
+      "inputs": "Two numbers, a and b",
+      "outputs": "The sum of a and b",
+      "edge_cases": [
+        "Non-numeric inputs",
+        "Overflow or underflow",
+        "NaN or Infinity inputs"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Non-numeric inputs",
+        "Overflow or underflow"
+      ],
+      "test_focus": [
+        "Valid numeric inputs",
+        "Non-numeric inputs",
+        "Edge cases like NaN, Infinity, and zero"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.js::subtract": {
+      "function_id": "calculator.js::subtract",
+      "purpose": "Perform arithmetic subtraction of two numbers",
+      "inputs": "Two numbers, a and b",
+      "outputs": "The difference of a and b",
+      "edge_cases": [
+        "Non-numeric inputs",
+        "Overflow or underflow",
+        "NaN or Infinity inputs"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Non-numeric inputs",
+        "Overflow or underflow"
+      ],
+      "test_focus": [
+        "Valid numeric inputs",
+        "Non-numeric inputs",
+        "Edge cases like NaN, Infinity, and zero"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.js::multiply": {
+      "function_id": "calculator.js::multiply",
+      "purpose": "Perform arithmetic multiplication of two numbers",
+      "inputs": "Two numbers, a and b",
+      "outputs": "The product of a and b",
+      "edge_cases": [
+        "Non-numeric inputs",
+        "Overflow or underflow",
+        "NaN or Infinity inputs",
+        "Multiplication by zero"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Non-numeric inputs",
+        "Overflow or underflow"
+      ],
+      "test_focus": [
+        "Valid numeric inputs",
+        "Non-numeric inputs",
+        "Edge cases like NaN, Infinity, and zero"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.py::add": {
+      "function_id": "calculator.py::add",
+      "purpose": "Perform arithmetic addition of two numbers",
+      "inputs": "Two numeric values",
+      "outputs": "The sum of the two input numbers",
+      "edge_cases": [
+        "Non-numeric input",
+        "Overflow for large numbers",
+        "NaN or infinity input"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Type error for non-numeric input",
+        "Overflow error for large numbers"
+      ],
+      "test_focus": [
+        "Valid numeric input",
+        "Non-numeric input",
+        "Edge cases like zero, negative numbers, and large numbers"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.py::subtract": {
+      "function_id": "calculator.py::subtract",
+      "purpose": "Perform arithmetic subtraction of two numbers",
+      "inputs": "Two numeric values",
+      "outputs": "The difference of the two input numbers",
+      "edge_cases": [
+        "Non-numeric input",
+        "Overflow for large numbers",
+        "NaN or infinity input"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Type error for non-numeric input",
+        "Overflow error for large numbers"
+      ],
+      "test_focus": [
+        "Valid numeric input",
+        "Non-numeric input",
+        "Edge cases like zero, negative numbers, and large numbers"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    },
+    "calculator.py::multiply": {
+      "function_id": "calculator.py::multiply",
+      "purpose": "Perform arithmetic multiplication of two numbers",
+      "inputs": "Two numeric values",
+      "outputs": "The product of the two input numbers",
+      "edge_cases": [
+        "Non-numeric input",
+        "Overflow for large numbers",
+        "NaN or infinity input",
+        "Multiplication by zero"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Type error for non-numeric input",
+        "Overflow error for large numbers"
+      ],
+      "test_focus": [
+        "Valid numeric input",
+        "Non-numeric input",
+        "Edge cases like zero, negative numbers, and large numbers"
+      ],
+      "model_used": "llama-3.3-70b-versatile"
+    }
+  }
+}

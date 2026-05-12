@@ -1,0 +1,3 @@
+PolyglotBench is a minimal, dependency-free performance-testing toolkit written in Python, Java, C, and JavaScript.  
+Each language folder contains a self-contained benchmark harness that compiles (or runs) directly with the stock toolchain—no build system or external libraries required.  
+The project is intentionally modular: pick a language directory, run the source file with the interpreter/compiler, and view console output for timing results.

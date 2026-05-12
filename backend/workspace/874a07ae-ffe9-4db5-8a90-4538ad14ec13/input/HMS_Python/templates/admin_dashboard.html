@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<a href="{{ url_for('add_doctor') }}" class="btn btn-primary mb-3">Add Doctor</a>  <!-- Kept Add Doctor button -->
+
+<h3>Doctors</h3>
+<table class="table">
+    <thead><tr><th>ID</th><th>Name</th><th>Specialist</th></tr></thead>
+    <tbody>
+        {% for doctor in doctors %}
+        <tr><td>{{ doctor.id }}</td><td>{{ doctor.name }}</td><td>{{ doctor.specialist }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Patients</h3>
+<table class="table">
+    <thead><tr><th>ID</th><th>Fullname</th></tr></thead>
+    <tbody>
+        {% for patient in patients %}
+        <tr><td>{{ patient.id }}</td><td>{{ patient.fullname or patient.email }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Appointments</h3>
+<table class="table">
+    <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>
+        {% for appt in appointments %}
+        <tr><td>{{ appt.id }}</td><td>{{ appt.patient.fullname or appt.patient.email }}</td><td>{{ appt.doctor.name }}</td><td>{{ appt.date }}</td><td>{{ appt.status }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

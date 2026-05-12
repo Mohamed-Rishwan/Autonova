@@ -1,0 +1,6 @@
+{
+  "calculator.c": "Implements basic arithmetic operations (add, subtract, multiply, divide) in C.",
+  "Calculator.java": "Provides standard arithmetic operations (add, subtract, multiply, divide) in Java.",
+  "calculator.js": "Exposes basic arithmetic functions (add, subtract, multiply, divide) for JavaScript environments.",
+  "calculator.py": "Offers simple arithmetic operations (add, subtract, multiply, divide) as a Python module."
+}

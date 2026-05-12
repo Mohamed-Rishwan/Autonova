@@ -1,0 +1,50 @@
+{
+  "job_id": "a97d75b9-0a83-4285-a155-a354e89aae6f",
+  "generated_at": "2026-04-08T18:28:47.747706+00:00",
+  "overall_risk": "critical",
+  "summary": "Detected 3 security issue(s). Fixed 0, 3 remaining.",
+  "scanned_files": 12,
+  "issue_count": 3,
+  "fixed_count": 0,
+  "unfixed_count": 3,
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "injection",
+      "title": "Command injection via unsanitized Runtime.exec",
+      "explanation": "The Java server code concatenates raw client input into a command string passed to Runtime.getRuntime().exec(\"python sentiment.py \" + input). An attacker can supply input containing additional arguments or shell metacharacters (e.g., \"; rm -rf /\"), causing arbitrary commands to be executed on the host, leading to full system compromise.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Validate and sanitize the input before using it. Prefer ProcessBuilder with a list of arguments so the input is passed as a separate parameter, e.g., new ProcessBuilder(\"python\",\"sentiment.py\",input). Implement a whitelist of allowed characters or length checks, and avoid invoking a shell altogether.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    },
+    {
+      "severity": "high",
+      "category": "injection",
+      "title": "DOM\u2011based XSS via innerHTML concatenation",
+      "explanation": "script.js builds HTML with outputDiv.innerHTML = \"User: \" + name + \"<br>\" + feedback; where name and feedback come directly from DOM inputs supplied by the user. If an attacker enters a value containing HTML or script tags, it will be rendered and executed in the browser, enabling cross\u2011site scripting attacks.",
+      "affected_files": [
+        "script.js"
+      ],
+      "fix_explanation": "Do not use innerHTML with untrusted data. Either set textContent for plain text or properly escape/encode the values before inserting them into HTML. For example, use outputDiv.textContent = `User: ${name}\\n${feedback}` or a sanitization library to strip/encode HTML entities.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    },
+    {
+      "severity": "low",
+      "category": "exposure",
+      "title": "Sensitive error details printed to console",
+      "explanation": "The server catches exceptions and prints e.getMessage() directly, which may reveal internal information such as file paths, stack traces, or configuration details to an attacker who can view console output or logs.",
+      "affected_files": [
+        "server.java",
+        "src/main/java/server.java"
+      ],
+      "fix_explanation": "Log errors using a logging framework at an appropriate level and avoid echoing raw exception messages to standard output. Provide generic error messages to users while retaining detailed logs for administrators.",
+      "fixed": false,
+      "fix_applied": "Could not auto-fix."
+    }
+  ]
+}

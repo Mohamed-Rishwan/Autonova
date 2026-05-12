@@ -1,0 +1,110 @@
+[
+  {
+    "function_id": "Calculator.java::Calculator.add",
+    "file_path": "Calculator.java",
+    "language": "Java",
+    "name": "add",
+    "class_name": "Calculator",
+    "line_start": 1,
+    "line_end": 9,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "int",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "int",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "public class Calculator {\n    public int add(int a, int b) { return a + b; }\n    public int subtract(int a, int b) { return a - b; }\n    public int multiply(int a, int b) { return a * b; }\n    public double divide(double a, double b) {\n        if (b == 0) throw new ArithmeticException(\"Cannot divide by zero\");\n        return a / b;\n    }\n}"
+  },
+  {
+    "function_id": "Calculator.java::Calculator.subtract",
+    "file_path": "Calculator.java",
+    "language": "Java",
+    "name": "subtract",
+    "class_name": "Calculator",
+    "line_start": 2,
+    "line_end": 9,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "int",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "int",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "    public int add(int a, int b) { return a + b; }\n    public int subtract(int a, int b) { return a - b; }\n    public int multiply(int a, int b) { return a * b; }\n    public double divide(double a, double b) {\n        if (b == 0) throw new ArithmeticException(\"Cannot divide by zero\");\n        return a / b;\n    }\n}"
+  },
+  {
+    "function_id": "Calculator.java::Calculator.multiply",
+    "file_path": "Calculator.java",
+    "language": "Java",
+    "name": "multiply",
+    "class_name": "Calculator",
+    "line_start": 3,
+    "line_end": 9,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "int",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "int",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "    public int subtract(int a, int b) { return a - b; }\n    public int multiply(int a, int b) { return a * b; }\n    public double divide(double a, double b) {\n        if (b == 0) throw new ArithmeticException(\"Cannot divide by zero\");\n        return a / b;\n    }\n}"
+  },
+  {
+    "function_id": "Calculator.java::Calculator.divide",
+    "file_path": "Calculator.java",
+    "language": "Java",
+    "name": "divide",
+    "class_name": "Calculator",
+    "line_start": 4,
+    "line_end": 9,
+    "parameters": [
+      {
+        "name": "a",
+        "type_hint": "double",
+        "default_value": ""
+      },
+      {
+        "name": "b",
+        "type_hint": "double",
+        "default_value": ""
+      }
+    ],
+    "return_type": "",
+    "docstring": "",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "    public int multiply(int a, int b) { return a * b; }\n    public double divide(double a, double b) {\n        if (b == 0) throw new ArithmeticException(\"Cannot divide by zero\");\n        return a / b;\n    }\n}"
+  }
+]

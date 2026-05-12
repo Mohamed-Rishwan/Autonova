@@ -1,0 +1,73 @@
+{
+  "job_id": "25b47676-a95f-4e22-8573-7432a7c26190",
+  "generated_at": "2026-04-05T15:08:16.635414+00:00",
+  "overall_risk": "safe",
+  "summary": "Detected 5 security issue(s). Fixed 5, 0 remaining.",
+  "scanned_files": 4,
+  "issue_count": 5,
+  "fixed_count": 5,
+  "unfixed_count": 0,
+  "issues": [
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Use of fast unsalted SHA-256 for password hashing",
+      "explanation": "validate_and_hash_password hashes passwords with a single SHA-256 call and no salt. SHA-256 is designed for speed, making brute\u2011force and rainbow\u2011table attacks feasible, and the lack of a per\u2011password salt allows identical passwords to produce identical hashes, further weakening security.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "fix_explanation": "Replace the raw SHA-256 call with a dedicated password\u2011hashing library such as bcrypt, Argon2 or PBKDF2. Generate a unique salt for each password (the library does this automatically), store the full hash (including salt and parameters) and use the library\u2019s verify function during login.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "high",
+      "category": "authentication",
+      "title": "Predictable session token generation without secret or randomness",
+      "explanation": "create_session_token builds a token from the user_id and the current timestamp only (e.g., SESSION_123_1700000000). An attacker can guess valid tokens for any user by iterating timestamps, leading to session hijacking.",
+      "affected_files": [
+        "auth_utils.py"
+      ],
+      "fix_explanation": "Generate tokens using a cryptographically secure random source (e.g., secrets.token_urlsafe). Optionally sign the token with a server\u2011side secret (HMAC) or use a proven library/framework session manager. Validate the token on each request and store/revoke it securely.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "unsafe_input",
+      "title": "Missing validation for empty or non\u2011iterable input in average endpoint",
+      "explanation": "calculate_average assumes the JSON field \"numbers\" is a non\u2011empty iterable of numbers. Supplying an empty list triggers division by zero, and non\u2011iterable values raise TypeError, resulting in 500 errors that can be used for denial\u2011of\u2011service or information leakage.",
+      "affected_files": [
+        "app_routes.py"
+      ],
+      "fix_explanation": "Validate that data is present, that \"numbers\" exists, is a list (or other iterable), contains at least one numeric element, and that each element is a number. Return a 400 Bad Request with a clear error message when validation fails. Perform the division only after these checks.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "medium",
+      "category": "authentication",
+      "title": "User deactivation function lacks authorization checks",
+      "explanation": "DatabaseManager.deactivate_user directly changes a user's status without verifying the caller's identity or privileges. Any code with access to the manager could deactivate arbitrary accounts, leading to privilege abuse.",
+      "affected_files": [
+        "db_manager.py"
+      ],
+      "fix_explanation": "Introduce an authentication/authorization layer. Pass the requesting user's role or token to deactivate_user and verify that the caller has admin rights before modifying the users dict. Raise an exception or return an error if the check fails.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    },
+    {
+      "severity": "low",
+      "category": "exposure",
+      "title": "Unhandled exceptions may leak internal details",
+      "explanation": "Both the Flask route and utility functions do not catch unexpected exceptions (e.g., request.get_json() returning None). Flask will return a default 500 response with a stack trace when debug mode is enabled, potentially exposing implementation details.",
+      "affected_files": [
+        "app_routes.py",
+        "auth_utils.py"
+      ],
+      "fix_explanation": "Wrap risky operations in try/except blocks, log the error internally, and return generic error responses (e.g., 400 or 500 with a non\u2011revealing message). Ensure Flask's DEBUG flag is disabled in production.",
+      "fixed": true,
+      "fix_applied": "Auto-fixed according to the explanation."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "job_id": "790b2c59-f9fe-40b9-8b6c-7f635180fa2f",
+  "behaviors": {
+    "calculator.c::factorial": {
+      "function_id": "calculator.c::factorial",
+      "operators": [
+        "/",
+        "==",
+        "<",
+        "+",
+        "*"
+      ],
+      "return_statements": [
+        "return 0;",
+        "return result;"
+      ],
+      "control_flow": [
+        "for",
+        "if"
+      ],
+      "dependency_calls": [
+        "factorial"
+      ],
+      "variables_used": [
+        "result",
+        "i"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return 0;; return result;. Control flow: for, if. Operators: /, ==, <, +, *. Calls: factorial"
+    },
+    "calculator.java::factorial": {
+      "function_id": "calculator.java::factorial",
+      "operators": [
+        "/",
+        "==",
+        "<",
+        "+",
+        "*"
+      ],
+      "return_statements": [
+        "return 0;",
+        "return result;"
+      ],
+      "control_flow": [
+        "for",
+        "if"
+      ],
+      "dependency_calls": [
+        "factorial"
+      ],
+      "variables_used": [
+        "result",
+        "i"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return 0;; return result;. Control flow: for, if. Operators: /, ==, <, +, *. Calls: factorial"
+    },
+    "calculator.js::factorial": {
+      "function_id": "calculator.js::factorial",
+      "operators": [
+        "/",
+        "==",
+        "<",
+        "+",
+        "*"
+      ],
+      "return_statements": [
+        "return 0;",
+        "return result;"
+      ],
+      "control_flow": [
+        "for",
+        "if"
+      ],
+      "dependency_calls": [
+        "factorial"
+      ],
+      "variables_used": [
+        "result",
+        "i"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return 0;; return result;. Control flow: for, if. Operators: /, ==, <, +, *. Calls: factorial"
+    },
+    "calculator.py::factorial": {
+      "function_id": "calculator.py::factorial",
+      "operators": [
+        "=="
+      ],
+      "return_statements": [
+        "return 0",
+        "return result"
+      ],
+      "control_flow": [
+        "if",
+        "for"
+      ],
+      "dependency_calls": [
+        "range"
+      ],
+      "variables_used": [
+        "i",
+        "n",
+        "range",
+        "result"
+      ],
+      "raises": [],
+      "actual_summary": "Returns: return 0; return result. Control flow: if, for. Operators: ==. Calls: range"
+    }
+  }
+}

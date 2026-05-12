@@ -1,0 +1,18 @@
+[
+  {
+    "function_id": "app_routes.py::calculate_average",
+    "file_path": "app_routes.py",
+    "language": "Python",
+    "name": "calculate_average",
+    "class_name": "",
+    "line_start": 6,
+    "line_end": 25,
+    "parameters": [],
+    "return_type": "",
+    "docstring": "INTENT: \n    Receives a list of numbers in JSON format and returns the mean average.\n    Expected Input: {\"numbers\": [10, 20, 30]}",
+    "decorators": [],
+    "is_async": false,
+    "is_static": false,
+    "source_snippet": "def calculate_average():\n    \"\"\"\n    INTENT: \n    Receives a list of numbers in JSON format and returns the mean average.\n    Expected Input: {\"numbers\": [10, 20, 30]}\n    \"\"\"\n    data = request.get_json()\n    \n\n    numbers = data.get(\"numbers\")\n\n    total = 0\n    for n in numbers:\n        total += n\n\n\n    avg = total / len(numbers)\n\n\n    return jsonify({\"average\": avg})"
+  }
+]

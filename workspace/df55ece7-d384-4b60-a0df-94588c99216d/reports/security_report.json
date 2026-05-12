@@ -1,0 +1,9 @@
+{
+  "job_id": "df55ece7-d384-4b60-a0df-94588c99216d",
+  "generated_at": "2026-03-30T19:39:45.310163+00:00",
+  "overall_risk": "safe",
+  "summary": "Batch 1 scan failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kk3vksh6fxdrw3y0pvaw4gj7` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99165, Requested 1735. Please try again in 12m57.599999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+  "scanned_files": 2,
+  "issue_count": 0,
+  "issues": []
+}

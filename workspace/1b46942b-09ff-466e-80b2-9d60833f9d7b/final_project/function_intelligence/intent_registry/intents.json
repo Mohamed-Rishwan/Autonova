@@ -1,0 +1,193 @@
+{
+  "job_id": "1b46942b-09ff-466e-80b2-9d60833f9d7b",
+  "intents": {
+    "app_routes.py::calculate_average": {
+      "function_id": "app_routes.py::calculate_average",
+      "purpose": "Calculate the arithmetic mean of a list of numbers provided in a JSON payload",
+      "inputs": "JSON object containing a 'numbers' key with a list of numeric values (e.g., {'numbers': [10, 20, 30]})",
+      "outputs": "JSON object containing the calculated average (e.g., {'average': 20.0})",
+      "edge_cases": [
+        "Empty list in 'numbers' key (division by zero)",
+        "Non-numeric values in the numbers list",
+        "Missing 'numbers' key in input JSON",
+        "Non-list value for 'numbers' key"
+      ],
+      "side_effects": [
+        "Relies on Flask's request context (requires HTTP request)",
+        "Returns JSON response (uses Flask's jsonify)"
+      ],
+      "failure_conditions": [
+        "Input JSON parsing failure (malformed JSON)",
+        "Division by zero when numbers list is empty",
+        "Non-iterable value for 'numbers' key",
+        "Non-numeric elements in the numbers list"
+      ],
+      "test_focus": [
+        "Valid numeric list input",
+        "Empty numbers list",
+        "Non-numeric values in list",
+        "Missing 'numbers' key",
+        "Non-list value for 'numbers' key",
+        "Large number ranges for precision testing"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "auth_utils.py::validate_and_hash_password": {
+      "function_id": "auth_utils.py::validate_and_hash_password",
+      "purpose": "Validate password meets security requirements and return SHA-256 hash",
+      "inputs": "String password input to be validated and hashed",
+      "outputs": "Hexdigest SHA-256 hash string if valid, None if validation fails",
+      "edge_cases": [
+        "Password exactly 8 characters long",
+        "Password with digits in non-consecutive positions",
+        "Password containing special characters",
+        "Empty string input"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Password shorter than 8 characters",
+        "Password missing numeric digit",
+        "Non-string input types"
+      ],
+      "test_focus": [
+        "Validation rule enforcement",
+        "Hashing algorithm correctness",
+        "Edge case password handling"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "auth_utils.py::create_session_token": {
+      "function_id": "auth_utils.py::create_session_token",
+      "purpose": "Generate unique session token combining user identifier and timestamp",
+      "inputs": "User identifier (string or integer) to include in token",
+      "outputs": "Formatted string containing 'SESSION_{user_id}_{timestamp}'",
+      "edge_cases": [
+        "User ID containing special characters",
+        "User ID as empty string",
+        "User ID with leading/trailing whitespace"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Invalid user_id format",
+        "User_id containing invalid characters",
+        "Timestamp generation failure"
+      ],
+      "test_focus": [
+        "Token format validation",
+        "Timestamp uniqueness verification",
+        "User ID sanitization"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.__init__": {
+      "function_id": "db_manager.py::DatabaseManager.__init__",
+      "purpose": "Initialize DatabaseManager instance with default connection state and user data",
+      "inputs": "None (constructor)",
+      "outputs": "None (sets initial state)",
+      "edge_cases": [
+        "Initialization with modified default values",
+        "Multiple instance creation"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Invalid initial data structure",
+        "Memory allocation failure"
+      ],
+      "test_focus": [
+        "Initial state verification",
+        "Default user data validation"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.open_connection": {
+      "function_id": "db_manager.py::DatabaseManager.open_connection",
+      "purpose": "Establish database connection",
+      "inputs": "None",
+      "outputs": "String 'Connection Success'",
+      "edge_cases": [
+        "Opening connection when already open",
+        "Concurrent connection attempts"
+      ],
+      "side_effects": [
+        "Modifies internal connection state"
+      ],
+      "failure_conditions": [
+        "Connection already open",
+        "Underlying DB system failure"
+      ],
+      "test_focus": [
+        "Connection state verification",
+        "Return value validation"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.get_user_status": {
+      "function_id": "db_manager.py::DatabaseManager.get_user_status",
+      "purpose": "Retrieve user status from database",
+      "inputs": "Username (string)",
+      "outputs": "User status string or None if not found",
+      "edge_cases": [
+        "Non-existent username",
+        "Connection not open",
+        "Case-sensitive username matching"
+      ],
+      "side_effects": [],
+      "failure_conditions": [
+        "Connection not open",
+        "Invalid username parameter"
+      ],
+      "test_focus": [
+        "Connection state validation",
+        "Dictionary lookup behavior",
+        "Edge case usernames"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.deactivate_user": {
+      "function_id": "db_manager.py::DatabaseManager.deactivate_user",
+      "purpose": "Update user status to inactive",
+      "inputs": "Username (string)",
+      "outputs": "Boolean True",
+      "edge_cases": [
+        "Non-existent username",
+        "Already inactive user",
+        "Case-sensitive username matching"
+      ],
+      "side_effects": [
+        "Modifies user status in internal dictionary"
+      ],
+      "failure_conditions": [
+        "Username not in users dictionary",
+        "Invalid username parameter"
+      ],
+      "test_focus": [
+        "State modification verification",
+        "Return value validation",
+        "Edge case usernames"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    },
+    "db_manager.py::DatabaseManager.close_connection": {
+      "function_id": "db_manager.py::DatabaseManager.close_connection",
+      "purpose": "Terminate database connection",
+      "inputs": "None",
+      "outputs": "None",
+      "edge_cases": [
+        "Closing connection when already closed",
+        "Concurrent close attempts"
+      ],
+      "side_effects": [
+        "Modifies internal connection state"
+      ],
+      "failure_conditions": [
+        "Connection already closed",
+        "Underlying DB system failure"
+      ],
+      "test_focus": [
+        "Connection state verification",
+        "Idempotent behavior testing"
+      ],
+      "model_used": "qwen/qwen3-32b"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "job_id": "a0da0d0e-9a41-45f4-b77e-797babbf8eef",
+  "generated_at": "2026-05-12T03:59:58.876900+00:00",
+  "total_mappings": 5,
+  "mappings": {
+    "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui": {
+      "source_file": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "function_name": "update_ui",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result": {
+      "source_file": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "function_name": "show_final_result",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::play": {
+      "source_file": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "function_name": "play",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game": {
+      "source_file": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "function_name": "restart_game",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "ADVANCED PROJECT (Rock Paper Scissor).py::start_game": {
+      "source_file": "ADVANCED PROJECT (Rock Paper Scissor).py",
+      "function_name": "start_game",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    }
+  }
+}

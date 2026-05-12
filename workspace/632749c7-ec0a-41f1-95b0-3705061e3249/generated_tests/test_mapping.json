@@ -1,0 +1,55 @@
+{
+  "job_id": "632749c7-ec0a-41f1-95b0-3705061e3249",
+  "generated_at": "2026-04-02T13:27:35.992089+00:00",
+  "total_mappings": 8,
+  "mappings": {
+    "app_routes.py::calculate_average": {
+      "source_file": "app_routes.py",
+      "function_name": "calculate_average",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "auth_utils.py::validate_and_hash_password": {
+      "source_file": "auth_utils.py",
+      "function_name": "validate_and_hash_password",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "auth_utils.py::create_session_token": {
+      "source_file": "auth_utils.py",
+      "function_name": "create_session_token",
+      "class_name": "",
+      "test_file": "tests/test_generated.py"
+    },
+    "db_manager.py::DatabaseManager.__init__": {
+      "source_file": "db_manager.py",
+      "function_name": "__init__",
+      "class_name": "DatabaseManager",
+      "test_file": "tests/test_generated.py"
+    },
+    "db_manager.py::DatabaseManager.open_connection": {
+      "source_file": "db_manager.py",
+      "function_name": "open_connection",
+      "class_name": "DatabaseManager",
+      "test_file": "tests/test_generated.py"
+    },
+    "db_manager.py::DatabaseManager.get_user_status": {
+      "source_file": "db_manager.py",
+      "function_name": "get_user_status",
+      "class_name": "DatabaseManager",
+      "test_file": "tests/test_generated.py"
+    },
+    "db_manager.py::DatabaseManager.deactivate_user": {
+      "source_file": "db_manager.py",
+      "function_name": "deactivate_user",
+      "class_name": "DatabaseManager",
+      "test_file": "tests/test_generated.py"
+    },
+    "db_manager.py::DatabaseManager.close_connection": {
+      "source_file": "db_manager.py",
+      "function_name": "close_connection",
+      "class_name": "DatabaseManager",
+      "test_file": "tests/test_generated.py"
+    }
+  }
+}

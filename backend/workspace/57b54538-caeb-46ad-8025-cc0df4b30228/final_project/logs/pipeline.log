@@ -1,0 +1,96 @@
+[01:55:35 UTC] [UPLOAD] 18 files received, ingestion queued.
+[01:55:35 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[01:55:35 UTC] [INGESTION] Copying folder files to workspace...
+[01:55:35 UTC] [INGESTION] Folder ingestion complete: 18 files copied.
+[01:55:35 UTC] [INGESTION] Workspace ready - 18 files in extracted_project/
+[01:55:35 UTC] [INGESTION] Handoff -> SCANNING (Phase 3)
+[01:55:35 UTC] [SCAN] Project understanding started...
+[01:55:35 UTC] [SCAN] Languages detected: Python
+[01:55:35 UTC] [SCAN] Build systems: pip
+[01:55:35 UTC] [SCAN] Frameworks: Flask
+[01:55:35 UTC] [SCAN] Entry points: 1 found
+[01:55:35 UTC] [SCAN] Test directories: none
+[01:55:35 UTC] [SCAN] Dependencies: 5 packages detected
+[01:55:35 UTC] [SCAN] Handoff -> ANALYZING (Phase 4)
+[01:55:35 UTC] [TOOLS] Tool detection started...
+[01:55:35 UTC] [TOOLS] Primary language: Python
+[01:55:35 UTC] [TOOLS] Docker image: autonova-python-runner
+[01:55:35 UTC] [TOOLS] Python: test=pytest, coverage=coverage.py, build=pip, test_files=0
+[01:55:35 UTC] [TOOLS] Handoff -> RUNNING_TESTS (Phase 5 - Baseline)
+[01:55:35 UTC] [EXEC] Baseline execution started...
+[01:55:35 UTC] [EXEC] Using image: autonova-python-runner
+[01:55:35 UTC] [EXEC] Language: Python  |  Image: autonova-python-runner
+[01:55:35 UTC] [EXEC] Command: pip install pytest coverage 2>&1 | tail -1; ([ -f requirements.txt ] && pip install -r requirements....
+[01:55:35 UTC] [EXEC] Starting Docker container...
+[01:55:42 UTC] [EXEC] [notice] To update, run: pip install --upgrade pip
+[01:55:42 UTC] [EXEC] Successfully installed blinker-1.9.0 click-8.3.1 flask-3.1.3 flask-login-0.6.3 flask-sqlalchemy-3.1.1 flask-wtf-1.2.2 greenlet-3.3.2 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.3 sqlalchemy-2.0.48 typing-extensions-4.15.0 werkzeug-3.1.6 wtforms-3.2.1
+[01:55:42 UTC] [EXEC] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[01:55:42 UTC] [EXEC] [notice] A new release of pip is available: 25.0.1 -> 26.0.1
+[01:55:42 UTC] [EXEC] [notice] To update, run: pip install --upgrade pip
+[01:55:42 UTC] [EXEC] no tests ran in 0.10s
+[01:55:42 UTC] [EXEC] /usr/local/lib/python3.12/site-packages/coverage/control.py:958: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.13.4/messages.html#warning-no-data-collected
+[01:55:42 UTC] [EXEC]   self._warn("No data was collected.", slug="no-data-collected")
+[01:55:42 UTC] [EXEC] ---COVERAGE-REPORT---
+[01:55:42 UTC] [EXEC] No data to report.
+[01:55:42 UTC] [EXEC] No data to report.
+[01:55:42 UTC] [EXEC] Baseline: passed=0, failed=0, coverage=0.0%, build=FAIL
+[01:55:42 UTC] [EXEC] Baseline complete -> GENERATING_TESTS (Phase 6)
+[01:55:42 UTC] [AI] Test generation started (Groq llama-3.3-70b-versatile)...
+[01:55:42 UTC] [AI] Target: Python | Framework: pytest
+[01:55:42 UTC] [AI] Sending 3 source files (7,488 chars) + 0 existing tests to Groq...
+[01:55:42 UTC] [RATE] Estimated 4587 tokens (input ~2087, output budget 2500). Window used: 0/12000
+[01:55:49 UTC] [RATE] Actual tokens used: 4074. Window total: 4074/12000
+[01:55:49 UTC] [AI] Response received (4074 tokens used)
+[01:55:49 UTC] [AI] Generated: tests/test_generated.py (233 lines, 10,321 chars)
+[01:55:49 UTC] [AI] Test generation complete -> IMPROVING (Phase 7)
+[01:55:49 UTC] [IMPROVE] Improvement loop started (max 3 iterations).
+[01:55:49 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[01:55:49 UTC] [EXEC] Using image: autonova-python-runner
+[01:55:49 UTC] [IMPROVE] --- Iteration 1/3 ---
+[01:55:58 UTC] [IMPROVE] i1: passed=0, failed=1, cov=29.8%, pass_rate=0.0%
+[01:55:58 UTC] [IMPROVE] Calling Groq for code improvements (iteration 1)...
+[01:55:58 UTC] [RATE] Estimated 4920 tokens (input ~2420, output budget 2500). Window used: 4074/12000
+[01:56:03 UTC] [RATE] Actual tokens used: 4322. Window total: 8396/12000
+[01:56:03 UTC] [IMPROVE] Groq response (4322 tokens)
+[01:56:03 UTC] [IMPROVE] Applied changes to 5 file(s): tests/test_generated.py, app.py, requirements.txt, models.py, forms.py
+[01:56:03 UTC] [IMPROVE] --- Iteration 2/3 ---
+[01:56:03 UTC] [IMPROVE] i2: passed=0, failed=0, cov=29.8%, pass_rate=0.0%
+[01:56:03 UTC] [IMPROVE] Calling Groq for code improvements (iteration 2)...
+[01:56:03 UTC] [RATE] Estimated 4611 tokens (input ~2111, output budget 2500). Window used: 8396/12000
+[01:56:03 UTC] [RATE] Token budget 8396/12000 used. Waiting 41s for rate-limit window reset...
+[01:56:49 UTC] [RATE] Actual tokens used: 3955. Window total: 3955/12000
+[01:56:49 UTC] [IMPROVE] Groq response (3955 tokens)
+[01:56:49 UTC] [IMPROVE] Applied changes to 3 file(s): app.py, forms.py, models.py
+[01:56:49 UTC] [IMPROVE] --- Iteration 3/3 ---
+[01:56:58 UTC] [IMPROVE] i3: passed=0, failed=1, cov=4.4%, pass_rate=0.0%
+[01:56:58 UTC] [IMPROVE] Max iterations (3) reached.
+[01:56:58 UTC] [IMPROVE] Final: coverage=4.44%, pass_rate=0.0%, improvement=1.78%
+[01:56:58 UTC] [IMPROVE] -> SECURITY_ANALYSIS (Phase 8)
+[01:56:58 UTC] [SEC] Security analysis started (Groq llama-3.3-70b-versatile)...
+[01:56:58 UTC] [SEC] Scanning 4 files (Python)...
+[01:56:58 UTC] [SEC] Split into 1 batch(es) to respect 12k TPM limit.
+[01:56:58 UTC] [SEC] Batch 1/1: 4 file(s)...
+[01:56:58 UTC] [RATE] Estimated 5554 tokens (input ~3054, output budget 2500). Window used: 3955/12000
+[01:57:00 UTC] [RATE] Actual tokens used: 3215. Window total: 7170/12000
+[01:57:00 UTC] [SEC] Batch 1 response (3215 tokens)
+[01:57:00 UTC] [SEC] Overall risk: MEDIUM
+[01:57:00 UTC] [SEC] Issues found: 4
+[01:57:00 UTC] [SEC]   high: 1
+[01:57:00 UTC] [SEC]   low: 1
+[01:57:00 UTC] [SEC]   medium: 2
+[01:57:00 UTC] [SEC] The application has several security vulnerabilities, including a hardcoded SECRET_KEY, unvalidated user input, and insecure file paths. These vulnerabilities could be exploited by attackers to compromise the security of the application. It is recommended to address these issues to ensure the security of the application.
+[01:57:00 UTC] [SEC] Report saved: security_report.json
+[01:57:00 UTC] [SEC] -> READINESS_CHECK (Phase 9)
+[01:57:00 UTC] [READY] Deployment readiness check started...
+[01:57:00 UTC] [READY] Score: 42.5% — NOT_READY
+[01:57:00 UTC] [READY]   [PASS] Build Success: 100/100 — Build completed successfully.
+[01:57:00 UTC] [READY]   [FAIL] Test Stability: 0/100 — 0/1 tests passing (0.0% pass rate, 100.0% failure rate).
+[01:57:00 UTC] [READY]   [FAIL] Code Coverage: 0/100 — Code coverage: 4.4%.
+[01:57:00 UTC] [READY]   [FAIL] Security Status: 50/100 — 1 high-severity issue(s) — review before deploying.
+[01:57:00 UTC] [READY]   [FAIL] Documentation: 0/100 — No README or documentation directory found.
+[01:57:00 UTC] [READY]   [PASS] Dependencies Defined: 100/100 — 5 dependencies declared across 1 language(s).
+[01:57:00 UTC] [READY]   [PASS] Configuration Files: 50/100 — No explicit config files detected.
+[01:57:00 UTC] [READY] Project is not deployment-ready (score 42.5%). Critical gaps: Test Stability, Code Coverage, Security Status, Documentation.
+[01:57:00 UTC] [READY] Report saved: readiness_report.json
+[01:57:00 UTC] [READY] -> REPORTING (Phase 10)
+[01:57:00 UTC] [REPORT] Report generation started...

@@ -1,0 +1,158 @@
+{
+  "job_id": "a0da0d0e-9a41-45f4-b77e-797babbf8eef",
+  "generated_at": "2026-05-12T04:00:34.850193+00:00",
+  "input_type": "repo",
+  "input_name": "https://github.com/Mohamed-Rishwan/Rock-Paper-Scissor.git",
+  "languages": [
+    "Python"
+  ],
+  "coverage_report": {
+    "coverage": 0.0,
+    "total_tests": 0,
+    "passed_tests": 0,
+    "failed_tests": 0,
+    "pass_rate": 0.0,
+    "failure_rate": 0.0
+  },
+  "failure_analysis": {
+    "failure_rate": 0.0,
+    "failed_tests": 0,
+    "iterations_run": 2
+  },
+  "security_summary": {
+    "overall_risk": "safe",
+    "issue_count": 0,
+    "summary": "The examined code consists of simple game logic with no use of dangerous functions, external command execution, file handling, or hard\u2011coded secrets. No injection, authentication, or configuration weaknesses were found."
+  },
+  "improvement_history": {
+    "total_iterations": 2,
+    "improvement_pct": 0.0,
+    "functions_improved": 0,
+    "iterations": [
+      {
+        "iteration": 1,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      },
+      {
+        "iteration": 2,
+        "passed": 0,
+        "failed": 0,
+        "total": 0,
+        "coverage": 0.0,
+        "pass_rate": 0.0,
+        "failure_rate": 0.0,
+        "build_ok": true,
+        "improvement_pct": 0.0
+      }
+    ]
+  },
+  "deployment_score": {
+    "overall_score": 58.75,
+    "verdict": "not_ready",
+    "summary": "Project is not deployment-ready (score 58.8%). Critical gaps: Code Coverage, Test Stability. Recommended actions: increase test coverage to at least 80%; fix failing tests to achieve >= 95% pass rate.",
+    "checks": [
+      {
+        "name": "Code Coverage",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "Code coverage: 0.0%."
+      },
+      {
+        "name": "Security Issues",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "No security issues detected."
+      },
+      {
+        "name": "Dependency Health",
+        "passed": true,
+        "score": 100.0,
+        "weight": 15.0,
+        "detail": "No dependency manifests detected (project is self-contained)."
+      },
+      {
+        "name": "Code Quality / Build",
+        "passed": true,
+        "score": 100.0,
+        "weight": 20.0,
+        "detail": "Build succeeded."
+      },
+      {
+        "name": "Documentation Completeness",
+        "passed": true,
+        "score": 75.0,
+        "weight": 5.0,
+        "detail": "Autonova-generated documentation available (project_documentation.md)."
+      },
+      {
+        "name": "Test Stability",
+        "passed": false,
+        "score": 0.0,
+        "weight": 20.0,
+        "detail": "No tests were executed."
+      }
+    ]
+  },
+  "function_intelligence": {
+    "functions_extracted": 5,
+    "intents_generated": 5,
+    "behaviors_analyzed": 5,
+    "mismatches_detected": 5,
+    "mismatch_details": [
+      {
+        "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::play",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (player_choice not in valid choices, Computer choice generation fails, Incomplete conditional logic for outcome determination), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::restart_game",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (UI elements not properly initialized, Global variables not accessible, Packing/unpacking UI frames fails), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::show_final_result",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Scores not calculated properly before calling, result_text widget not initialized), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::start_game",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 3 failure conditions (Rounds parameter not a valid positive integer, UI frames not properly initialized, update_ui() fails after start_game()), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      },
+      {
+        "function_id": "ADVANCED PROJECT (Rock Paper Scissor).py::update_ui",
+        "comparison_status": "mismatch",
+        "has_mismatch": true,
+        "mismatch_type": "missing_error_handling",
+        "severity": "high",
+        "explanation": "Intent specifies 2 failure conditions (Global variables (valid_rounds, scores) not defined, UI widgets not properly initialized), but the implementation has no error handling (no try/except, no raises).",
+        "suggested_fix": "Add try/except blocks or validation checks to handle the documented failure conditions."
+      }
+    ]
+  }
+}

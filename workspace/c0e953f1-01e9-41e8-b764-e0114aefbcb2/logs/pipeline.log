@@ -1,0 +1,246 @@
+[15:53:20 UTC] [UPLOAD] 3 files received (0 skipped), ingestion queued.
+[15:53:20 UTC] [INGESTION] Pipeline started - input_type=folder, input=uploaded_folder
+[15:53:20 UTC] [INGESTION] Copying folder files to workspace...
+[15:53:20 UTC] [INGESTION] Folder ingestion complete: 3 files copied.
+[15:53:20 UTC] [INGESTION] Workspace ready - 3 files in input_project/
+[15:53:20 UTC] [INGESTION] Languages detected: ['Python']
+[15:53:20 UTC] [DEPENDENCY] Scanning project for dependencies...
+[15:53:20 UTC] [DEPENDENCY] Detected languages: ['Python']
+[15:53:20 UTC] [DEPENDENCY] Scanning Python dependencies...
+[15:53:31 UTC] [DEPENDENCY] Python: requirements.txt generated via pipreqs (1 packages)
+[15:53:31 UTC] [DEPENDENCY]   > Flask==3.1.3
+[15:53:31 UTC] [DEPENDENCY] Scan report saved: dependency_scan.json
+[15:53:31 UTC] [DEPENDENCY] Dependency scan complete.
+[15:53:31 UTC] [INGESTION] Handoff -> ANALYZING (Phase 2)
+[15:53:31 UTC] [ANALYSIS] Phase 2 - Code Analysis started...
+[15:53:31 UTC] [ANALYSIS] Languages detected: Python
+[15:53:31 UTC] [ANALYSIS] Extracted 8 functions and 1 classes from 3 files
+[15:53:31 UTC] [ANALYSIS] Running static analysis...
+[15:53:31 UTC] [ANALYSIS] Static analysis complete - 4 files, 0 frameworks, 1 build systems
+[15:53:31 UTC] [ANALYSIS] Phase 2 complete. All results saved to metadata_registry/
+[15:53:31 UTC] [ANALYSIS] Handoff -> Phase 3 (Intent Generation)
+[15:53:31 UTC] [INTENT] Phase 3 - Intent Generation started...
+[15:53:31 UTC] [INTENT] Generating intent for 8 functions across 3 files (1 LLM call per file)
+[15:53:31 UTC] [INTENT] [1/3] Processing app_routes.py (1 functions)...
+[15:53:31 UTC] [RATE] qwen/qwen3-32b: est 2916 tokens (in~416, out~2500)
+[15:53:31 UTC] [RATE] qwen/qwen3-32b: reserved 2916 tokens. Window: 2916/6000 TPM
+[15:53:38 UTC] [RATE] qwen/qwen3-32b: actual 1057 tokens. Window: 1057/6000 TPM (17.6%)
+[15:53:38 UTC] [INTENT] [1/3] Got 1 intents from app_routes.py (1057 tokens)
+[15:53:38 UTC] [INTENT] [2/3] Processing auth_utils.py (2 functions)...
+[15:53:38 UTC] [RATE] qwen/qwen3-32b: est 3015 tokens (in~515, out~2500)
+[15:53:38 UTC] [RATE] qwen/qwen3-32b: reserved 3015 tokens. Window: 4072/6000 TPM
+[15:53:44 UTC] [RATE] qwen/qwen3-32b: actual 1210 tokens. Window: 2267/6000 TPM (37.8%)
+[15:53:44 UTC] [INTENT] [2/3] Got 2 intents from auth_utils.py (1210 tokens)
+[15:53:44 UTC] [INTENT] [3/3] Processing db_manager.py (5 functions)...
+[15:53:44 UTC] [RATE] qwen/qwen3-32b: est 3150 tokens (in~650, out~2500)
+[15:53:44 UTC] [RATE] qwen/qwen3-32b: reserved 3150 tokens. Window: 5417/6000 TPM
+[15:53:58 UTC] [RATE] qwen/qwen3-32b: actual 1596 tokens. Window: 3863/6000 TPM (64.4%)
+[15:53:58 UTC] [INTENT] [3/3] Got 5 intents from db_manager.py (1596 tokens)
+[15:53:58 UTC] [INTENT] Phase 3 complete. Generated 8 intents. Saved to intent_registry/intents.json
+[15:53:58 UTC] [INTENT] Handoff -> Phase 4 (Behavior Extraction)
+[15:53:58 UTC] [BEHAVIOR] Phase 4 - Behavior Extraction started...
+[15:53:58 UTC] [BEHAVIOR] Extracting behavior for 8 functions...
+[15:53:58 UTC] [BEHAVIOR] Progress: 8/8 functions analyzed
+[15:53:58 UTC] [BEHAVIOR] Phase 4 complete. Extracted behavior for 8 functions. Saved to behavior_registry/behaviors.json
+[15:53:58 UTC] [BEHAVIOR] Handoff -> Phase 5 (Intent vs Behavior Comparison)
+[15:53:58 UTC] [COMPARE] Phase 5 - Intent vs Behavior Comparison started...
+[15:53:58 UTC] [COMPARE] Comparing 8 functions (intents: 8, behaviors: 8)
+[15:53:58 UTC] [COMPARE] Phase 5 complete. Compared 8 functions. Mismatches: 3 (critical: 0, high: 3). Saved to mismatch_registry/mismatches.json
+[15:53:58 UTC] [COMPARE] Handoff -> Phase 6 (Test Generation)
+[15:53:58 UTC] [TESTGEN] Test generation started (model: qwen/qwen3-32b)...
+[15:53:58 UTC] [TESTGEN] Languages to test: ['Python']
+[15:53:58 UTC] [TESTGEN] [Python] Web framework detected: flask
+[15:53:58 UTC] [TESTGEN] Target: Python | Framework: pytest
+[15:53:58 UTC] [TESTGEN] Function-by-function mode: 8 functions to cover.
+[15:53:58 UTC] [TESTGEN] app_routes.py: 1 function(s)
+[15:53:58 UTC] [RATE] qwen/qwen3-32b: est 3599 tokens (in~1099, out~2500)
+[15:53:58 UTC] [RATE] qwen/qwen3-32b: 3863/6000 TPM (+3599 would reach 7462). THRESHOLD 5700 hit → waiting 60s...
+[15:54:58 UTC] [RATE] qwen/qwen3-32b: reserved 3599 tokens. Window: 3599/6000 TPM
+[15:55:06 UTC] [RATE] qwen/qwen3-32b: actual 3521 tokens. Window: 3521/6000 TPM (58.7%)
+[15:55:06 UTC] [TESTGEN] app_routes.py batch (1 fns): 3521 tokens
+[15:55:06 UTC] [TESTGEN] auth_utils.py: 2 function(s)
+[15:55:06 UTC] [RATE] qwen/qwen3-32b: est 3587 tokens (in~1087, out~2500)
+[15:55:06 UTC] [RATE] qwen/qwen3-32b: 3521/6000 TPM (+3587 would reach 7108). THRESHOLD 5700 hit → waiting 60s...
+[15:56:06 UTC] [RATE] qwen/qwen3-32b: reserved 3587 tokens. Window: 3587/6000 TPM
+[15:56:12 UTC] [RATE] qwen/qwen3-32b: actual 3494 tokens. Window: 3494/6000 TPM (58.2%)
+[15:56:12 UTC] [TESTGEN] auth_utils.py batch (1 fns): 3494 tokens
+[15:56:12 UTC] [RATE] qwen/qwen3-32b: est 3539 tokens (in~1039, out~2500)
+[15:56:12 UTC] [RATE] qwen/qwen3-32b: 3494/6000 TPM (+3539 would reach 7033). THRESHOLD 5700 hit → waiting 60s...
+[15:57:12 UTC] [RATE] qwen/qwen3-32b: reserved 3539 tokens. Window: 3539/6000 TPM
+[15:57:19 UTC] [RATE] qwen/qwen3-32b: actual 3377 tokens. Window: 3377/6000 TPM (56.3%)
+[15:57:19 UTC] [TESTGEN] auth_utils.py batch (1 fns): 3377 tokens
+[15:57:19 UTC] [TESTGEN] db_manager.py: 5 function(s)
+[15:57:19 UTC] [RATE] qwen/qwen3-32b: est 3408 tokens (in~908, out~2500)
+[15:57:19 UTC] [RATE] qwen/qwen3-32b: 3377/6000 TPM (+3408 would reach 6785). THRESHOLD 5700 hit → waiting 60s...
+[15:58:19 UTC] [RATE] qwen/qwen3-32b: reserved 3408 tokens. Window: 3408/6000 TPM
+[15:58:24 UTC] [RATE] qwen/qwen3-32b: actual 2647 tokens. Window: 2647/6000 TPM (44.1%)
+[15:58:24 UTC] [TESTGEN] db_manager.py batch (1 fns): 2647 tokens
+[15:58:24 UTC] [RATE] qwen/qwen3-32b: est 3405 tokens (in~905, out~2500)
+[15:58:24 UTC] [RATE] qwen/qwen3-32b: 2647/6000 TPM (+3405 would reach 6052). THRESHOLD 5700 hit → waiting 60s...
+[15:59:24 UTC] [RATE] qwen/qwen3-32b: reserved 3405 tokens. Window: 3405/6000 TPM
+[15:59:34 UTC] [RATE] qwen/qwen3-32b: actual 3328 tokens. Window: 3328/6000 TPM (55.5%)
+[15:59:34 UTC] [TESTGEN] db_manager.py batch (1 fns): 3328 tokens
+[15:59:34 UTC] [RATE] qwen/qwen3-32b: est 3450 tokens (in~950, out~2500)
+[15:59:34 UTC] [RATE] qwen/qwen3-32b: 3328/6000 TPM (+3450 would reach 6778). THRESHOLD 5700 hit → waiting 60s...
+[16:00:34 UTC] [RATE] qwen/qwen3-32b: reserved 3450 tokens. Window: 3450/6000 TPM
+[16:00:42 UTC] [RATE] qwen/qwen3-32b: actual 3372 tokens. Window: 3372/6000 TPM (56.2%)
+[16:00:42 UTC] [TESTGEN] db_manager.py batch (1 fns): 3372 tokens
+[16:00:42 UTC] [RATE] qwen/qwen3-32b: est 3443 tokens (in~943, out~2500)
+[16:00:42 UTC] [RATE] qwen/qwen3-32b: 3372/6000 TPM (+3443 would reach 6815). THRESHOLD 5700 hit → waiting 60s...
+[16:01:42 UTC] [RATE] qwen/qwen3-32b: reserved 3443 tokens. Window: 3443/6000 TPM
+[16:01:49 UTC] [RATE] qwen/qwen3-32b: actual 3166 tokens. Window: 3166/6000 TPM (52.8%)
+[16:01:49 UTC] [TESTGEN] db_manager.py batch (1 fns): 3166 tokens
+[16:01:49 UTC] [RATE] qwen/qwen3-32b: est 3397 tokens (in~897, out~2500)
+[16:01:49 UTC] [RATE] qwen/qwen3-32b: 3166/6000 TPM (+3397 would reach 6563). THRESHOLD 5700 hit → waiting 60s...
+[16:02:49 UTC] [RATE] qwen/qwen3-32b: reserved 3397 tokens. Window: 3397/6000 TPM
+[16:02:56 UTC] [RATE] qwen/qwen3-32b: actual 3322 tokens. Window: 3322/6000 TPM (55.4%)
+[16:02:56 UTC] [TESTGEN] db_manager.py batch (1 fns): 3322 tokens
+[16:02:56 UTC] [TESTGEN] Generated: tests/test_generated.py (119 lines, 16 test functions, 8 source functions covered)
+[16:02:56 UTC] [TESTGEN] Test mapping saved: test_mapping.json (8 entries)
+[16:02:56 UTC] [TESTGEN] [Python] 3 functions with intent mismatches included.
+[16:02:56 UTC] [TESTGEN] 16 test functions generated across 1 file(s)
+[16:02:56 UTC] [TESTGEN] Handoff -> Phase 7 (Test Execution)
+[16:02:56 UTC] [RUNNER] Test execution started...
+[16:02:57 UTC] [RUNNER] No tool profile. Using defaults.
+[16:02:57 UTC] [RUNNER] Language: Python | Framework: pytest
+[16:02:57 UTC] [DEPENDENCY] [Python] Preparing Python environment (pip install -r requirements.txt in Docker)
+[SETUP] Created tests\__init__.py for Python package import
+[16:02:57 UTC] [RUNNER] [Python] Image: autonova-python-runner
+[16:02:57 UTC] [RUNNER] [Python] Running tests...
+[16:03:01 UTC] [RUNNER] [Python] >> ---------------------------------------------
+[16:03:01 UTC] [RUNNER] [Python] >> app_routes.py                13      8    38%
+[16:03:01 UTC] [RUNNER] [Python] >> auth_utils.py                10      6    40%
+[16:03:01 UTC] [RUNNER] [Python] >> db_manager.py                14      8    43%
+[16:03:01 UTC] [RUNNER] [Python] >> tests/__init__.py             0      0   100%
+[16:03:01 UTC] [RUNNER] [Python] >> tests/test_generated.py      89     59    34%
+[16:03:01 UTC] [RUNNER] [Python] >> ---------------------------------------------
+[16:03:01 UTC] [RUNNER] [Python] >> TOTAL                       126     81    36%
+[16:03:01 UTC] [RUNNER] [Python] passed=0, failed=1, cov=36.0%
+[16:03:01 UTC] [RUNNER] === Python ===
+[16:03:01 UTC] [RUNNER] [DEPENDENCY] Installing Python dependencies...
+[16:03:01 UTC] [RUNNER] Requirement already satisfied: Flask==3.1.3 in /usr/local/lib/python3.12/site-packages (from -r requirements.txt (line 1)) (3.1.3)
+[16:03:01 UTC] [RUNNER] Requirement already satisfied: blinker>=1.9.0 in /usr/local/lib/python3.12/site-packages (from Flask==3.1.3->-r requirements.txt (line 1)) (1.9.0)
+[16:03:01 UTC] [RUNNER] Requirement already satisfied: click>=8.1.3 in /usr/local/lib/python3.12/site-packages (from Flask==3.1.3->-r requirements.txt (line 1)) (8.3.1)
+[16:03:01 UTC] [RUNNER] Requirement already satisfied: itsdangerous>=2.2.0 in /usr/local/lib/python3.12/site-packages (from Flask==3.1.3->-r requirements.txt (line 1)) (2.2.0)
+[16:03:01 UTC] [RUNNER] Requirement already satisfied: jinja2>=3.1.2 in /usr/local/lib/python3.12/site-packages (from Flask==3.1.3->-r requirements.txt (line 1)) (3.1.6)
+[16:03:01 UTC] [RUNNER] Requirement already satisfied: markupsafe>=2.1.1 in /usr/local/lib/python3.12/site-packages (from Flask==3.1.3->-r requirements.txt (line 1)) (3.0.3)
+[16:03:01 UTC] [RUNNER] Requirement already satisfied: werkzeug>=3.1.0 in /usr/local/lib/python3.12/site-packages (from Flask==3.1.3->-r requirements.txt (line 1)) (3.1.7)
+[16:03:01 UTC] [RUNNER] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[16:03:01 UTC] [RUNNER] [DEPENDENCY] Python dependency installation complete
+[16:03:01 UTC] [RUNNER] ==================================== ERRORS ====================================
+[16:03:01 UTC] [RUNNER] ___________________ ERROR collecting tests/test_generated.py ___________________
+[16:03:01 UTC] [RUNNER] In test_deactivate_user_existing: function uses no argument 'username'
+[16:03:01 UTC] [RUNNER] =========================== short test summary info ============================
+[16:03:01 UTC] [RUNNER] ERROR tests/test_generated.py - Failed: In test_deactivate_user_existing: fun...
+[16:03:01 UTC] [RUNNER] !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+[16:03:01 UTC] [RUNNER] 1 error in 1.05s
+[16:03:01 UTC] [RUNNER] Name                      Stmts   Miss  Cover
+[16:03:01 UTC] [RUNNER] ---------------------------------------------
+[16:03:01 UTC] [RUNNER] app_routes.py                13      8    38%
+[16:03:01 UTC] [RUNNER] auth_utils.py                10      6    40%
+[16:03:01 UTC] [RUNNER] db_manager.py                14      8    43%
+[16:03:01 UTC] [RUNNER] tests/__init__.py             0      0   100%
+[16:03:01 UTC] [RUNNER] tests/test_generated.py      89     59    34%
+[16:03:01 UTC] [RUNNER] ---------------------------------------------
+[16:03:01 UTC] [RUNNER] TOTAL                       126     81    36%
+[16:03:01 UTC] [RUNNER] Results: passed=0, failed=1, total=1, coverage=36.0%, pass_rate=0.0%, failure_rate=100.0%, build=OK
+[16:03:01 UTC] [RUNNER] Saved: test_report.json
+[16:03:01 UTC] [RUNNER] Saved: coverage_report.json
+[16:03:01 UTC] [RUNNER] Thresholds NOT met (cov=36.0% < 95.0% or fail=100.0% > 5.0%). Entering improvement loop.
+[16:03:01 UTC] [RUNNER] Handoff -> Phase 8 (Improvement Loop)
+[16:03:01 UTC] [IMPROVE] Improvement loop started (max 20 iterations).
+[16:03:01 UTC] [IMPROVE] Targets: coverage >= 95.0%, failure rate <= 5.0%
+[16:03:01 UTC] [IMPROVE] Languages to improve: ['Python']
+[16:03:02 UTC] [IMPROVE] --- Iteration 1 (target: cov>=95.0%, fail<=5.0%) ---
+[16:03:04 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=36.0%
+[16:03:04 UTC] [IMPROVE] i1: passed=0, failed=1, cov=36.0%, pass_rate=0.0%, fail=100.0%
+[16:03:04 UTC] [IMPROVE] Fixing Python (failed=1, cov=36.0%)...
+[16:03:04 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=unknown
+[16:03:04 UTC] [RATE] llama-3.3-70b-versatile: est 5159 tokens (in~2659, out~2500)
+[16:03:04 UTC] [RATE] llama-3.3-70b-versatile: reserved 5159 tokens. Window: 5159/12000 TPM
+[16:03:09 UTC] [RATE] llama-3.3-70b-versatile: actual 3999 tokens. Window: 3999/12000 TPM (33.3%)
+[16:03:09 UTC] [REFACTOR] Groq response (3999 tokens, model=llama-3.3-70b-versatile)
+[16:03:09 UTC] [REFACTOR] Parsed 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[16:03:09 UTC] [IMPROVE] [Python] Applied 4 file change(s): app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[16:03:09 UTC] [IMPROVE] --- Iteration 2 (target: cov>=95.0%, fail<=5.0%) ---
+[16:03:12 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=8.0%
+[16:03:12 UTC] [IMPROVE] i2: passed=0, failed=1, cov=8.0%, pass_rate=0.0%, fail=100.0%
+[16:03:12 UTC] [IMPROVE] Results unchanged from previous iteration (stagnation=1/2)
+[16:03:12 UTC] [IMPROVE] Fixing Python (failed=1, cov=8.0%)...
+[16:03:12 UTC] [REFACTOR] Context: 3 source file(s), 1 test file(s), failure_type=import_error
+[16:03:12 UTC] [RATE] llama-3.3-70b-versatile: est 5520 tokens (in~3020, out~2500)
+[16:03:12 UTC] [RATE] llama-3.3-70b-versatile: reserved 5520 tokens. Window: 9519/12000 TPM
+[16:03:16 UTC] [RATE] llama-3.3-70b-versatile: actual 4319 tokens. Window: 8318/12000 TPM (69.3%)
+[16:03:16 UTC] [REFACTOR] Groq response (4319 tokens, model=llama-3.3-70b-versatile)
+[16:03:16 UTC] [REFACTOR] Parsed 5 file change(s): requirements.txt, app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[16:03:16 UTC] [IMPROVE] [Python] Applied 5 file change(s): requirements.txt, app_routes.py, auth_utils.py, db_manager.py, tests/test_generated.py
+[16:03:16 UTC] [IMPROVE] --- Iteration 3 (target: cov>=95.0%, fail<=5.0%) ---
+[16:03:22 UTC] [IMPROVE] [Python] passed=0, failed=1, cov=8.0%
+[16:03:22 UTC] [IMPROVE] i3: passed=0, failed=1, cov=8.0%, pass_rate=0.0%, fail=100.0%
+[16:03:22 UTC] [IMPROVE] Results unchanged from previous iteration (stagnation=2/2)
+[16:03:22 UTC] [IMPROVE] Stagnation: results identical for 2 consecutive iterations despite code changes. Stopping to save API tokens.
+[16:03:22 UTC] [IMPROVE] Loop ended in regressed state (score 4.0 vs best 18.0). Restoring best state mathematically.
+[16:03:22 UTC] [IMPROVE] Final state locked: coverage=36.0%, pass_rate=0.0%, improvement=0.0%
+[16:03:22 UTC] [IMPROVE] Handoff -> Phase 9 (Security Analysis)
+[16:03:22 UTC] [SEC] Security analysis started (Groq LLM)...
+[16:03:22 UTC] [SEC] Scanning 4 files across 1 language(s): Python...
+[16:03:22 UTC] [SEC] Split into 1 batch(es) to respect rate limit.
+[16:03:22 UTC] [SEC] Batch 1/1: 4 file(s)...
+[16:03:22 UTC] [RATE] openai/gpt-oss-120b: est 4532 tokens (in~2032, out~2500)
+[16:03:22 UTC] [RATE] openai/gpt-oss-120b: reserved 4532 tokens. Window: 4532/8000 TPM
+[16:03:26 UTC] [RATE] openai/gpt-oss-120b: actual 3026 tokens. Window: 3026/8000 TPM (37.8%)
+[16:03:26 UTC] [SEC] Batch 1 response (3026 tokens)
+[16:03:26 UTC] [SEC] Fix attempt 1/3: 4 issue(s) to fix...
+[16:03:26 UTC] [RATE] openai/gpt-oss-120b: est 4505 tokens (in~2005, out~2500)
+[16:03:26 UTC] [RATE] openai/gpt-oss-120b: reserved 4505 tokens. Window: 7531/8000 TPM
+[16:03:43 UTC] [RATE] openai/gpt-oss-120b: actual 4360 tokens. Window: 7386/8000 TPM (92.3%)
+[16:03:43 UTC] [SEC] Fix attempt 1 response (4360 tokens)
+[16:03:43 UTC] [SEC] No fixes generated in attempt 1.
+[16:03:43 UTC] [SEC] Overall risk: HIGH
+[16:03:43 UTC] [SEC] Issues detected: 4 (fixed: 0, unfixed: 4)
+[16:03:43 UTC] [SEC]   high: 1
+[16:03:43 UTC] [SEC]   low: 1
+[16:03:43 UTC] [SEC]   medium: 2
+[16:03:43 UTC] [SEC] Detected 4 security issue(s). Fixed 0, 4 remaining.
+[16:03:43 UTC] [SEC] Report saved: security_report.json
+[16:03:43 UTC] [SEC] Handoff -> Phase 10 (Deployment Readiness)
+[16:03:43 UTC] [DEPLOY] Deployment readiness evaluation started...
+[16:03:43 UTC] [DEPLOY] Score: 25.0% -- NOT_READY
+[16:03:43 UTC] [DEPLOY]   [FAIL] Code Coverage (20%): 0/100 -- Code coverage: 36.0%.
+[16:03:43 UTC] [DEPLOY]   [FAIL] Security Issues (20%): 50/100 -- 1 high-severity issue(s) -- review before deploying.
+[16:03:43 UTC] [DEPLOY]   [PASS] Dependency Health (15%): 100/100 -- 1 dependencies declared across 1 language(s).
+[16:03:43 UTC] [DEPLOY]   [FAIL] Code Quality / Build (20%): 0/100 -- Build failed or was not executed.
+[16:03:43 UTC] [DEPLOY]   [FAIL] Documentation Completeness (5%): 0/100 -- No README or documentation directory found.
+[16:03:43 UTC] [DEPLOY]   [FAIL] Test Stability (20%): 0/100 -- 0/1 tests passing (0.0% pass rate, 100.0% failure rate).
+[16:03:43 UTC] [DEPLOY] Project is not deployment-ready (score 25.0%). Critical gaps: Code Coverage, Security Issues, Code Quality / Build, Documentation Completeness, Test Stability. Recommended actions: increase test coverage to at least 80%; resolve critical/high security findings; fix build failures and ensure clean compilation; add a README with setup and usage instructions; fix failing tests to achieve >= 95% pass rate.
+[16:03:43 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[16:03:43 UTC] [DEPLOY] Handoff -> Phase 11 (Documentation Generation)
+[16:03:43 UTC] [DOCS] Documentation generation started (model: moonshotai/kimi-k2-instruct)...
+[16:03:43 UTC] [DOCS] 3/8 functions need documentation.
+[16:03:43 UTC] [RATE] moonshotai/kimi-k2-instruct: est 2836 tokens (in~336, out~2500)
+[16:03:43 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 2836 tokens. Window: 2836/10000 TPM
+[16:03:46 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 607 tokens. Window: 607/10000 TPM (6.1%)
+[16:03:46 UTC] [DOCS] Python batch 1: 3/3 docs generated (607 tokens)
+[16:03:46 UTC] [RATE] moonshotai/kimi-k2-instruct: est 1136 tokens (in~136, out~1000)
+[16:03:46 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 1136 tokens. Window: 1743/10000 TPM
+[16:03:48 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 192 tokens. Window: 799/10000 TPM (8.0%)
+[16:03:48 UTC] [DOCS] Module docs generated for 3 modules (192 tokens).
+[16:03:48 UTC] [RATE] moonshotai/kimi-k2-instruct: est 584 tokens (in~84, out~500)
+[16:03:48 UTC] [RATE] moonshotai/kimi-k2-instruct: reserved 584 tokens. Window: 1383/10000 TPM
+[16:03:49 UTC] [RATE] moonshotai/kimi-k2-instruct: actual 157 tokens. Window: 956/10000 TPM (9.6%)
+[16:03:49 UTC] [DOCS] Project summary generated (157 tokens).
+[16:03:49 UTC] [DOCS] Test documentation generated (2 test files documented).
+[16:03:49 UTC] [DOCS] Iteration summary generated (2 iterations).
+[16:03:49 UTC] [DOCS] Documentation generation complete. 3 functions, 3 modules documented.
+[16:03:49 UTC] [DEPLOY] Report saved: deployment_readiness.json
+[16:03:49 UTC] [DEPLOY] Documentation score updated: 75/100 (Autonova docs generated). New deployment score: 28.8%
+[16:03:49 UTC] [DOCS] Handoff -> Phase 12 (Final Report)
+[16:03:50 UTC] [REPORT] Final report generation started...
+[16:03:50 UTC] [REPORT] Final project assembled: final_project/
+[16:03:50 UTC] [REPORT] final_report.json generated.
+[16:03:53 UTC] [REPORT] PDF report generated: final_report.pdf
+[16:03:53 UTC] [REPORT] Handoff -> Phase 13 (Artifact Packaging)
+[16:03:53 UTC] [PACKAGE] Artifact packaging started...
+[16:03:53 UTC] [PACKAGE] Staged 42 files across 9 directories.
+[16:03:54 UTC] [PACKAGE] autonova_output.zip created (50.3 KB)
+[16:03:54 UTC] [PACKAGE] Job COMPLETED. Download autonova_output.zip ready.

@@ -1,0 +1,6 @@
+{
+  "calculator.c": "Lightweight C extension providing a fast factorial implementation.",
+  "calculator.java": "Java backend exposing a factorial method for cross-language interoperability.",
+  "calculator.js": "JavaScript module exporting a factorial function for browser and Node.js use.",
+  "calculator.py": "Pure-Python factorial utility with optional C-accelerated fallback."
+}

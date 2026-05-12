@@ -1,0 +1,58 @@
+{
+  "job_id": "98f133f4-9232-4f56-9e16-cbde84752894",
+  "generated_at": "2026-04-02T14:07:35.634117+00:00",
+  "overall_score": 56.25,
+  "verdict": "not_ready",
+  "summary": "Project is not deployment-ready (score 48.8%). Critical gaps: Code Quality / Build, Documentation Completeness. Recommended actions: fix build failures and ensure clean compilation; add a README with setup and usage instructions.",
+  "checks": [
+    {
+      "name": "Code Coverage",
+      "passed": true,
+      "score": 75.0,
+      "weight": 15.0,
+      "detail": "Code coverage: 85.0%."
+    },
+    {
+      "name": "Security Issues",
+      "passed": true,
+      "score": 75.0,
+      "weight": 20.0,
+      "detail": "2 medium-severity issue(s) -- low deployment risk."
+    },
+    {
+      "name": "Dependency Health",
+      "passed": true,
+      "score": 50.0,
+      "weight": 10.0,
+      "detail": "No dependency manifests detected (project may be self-contained)."
+    },
+    {
+      "name": "Code Quality / Build",
+      "passed": false,
+      "score": 0.0,
+      "weight": 20.0,
+      "detail": "Build failed or was not executed."
+    },
+    {
+      "name": "Documentation Completeness",
+      "passed": true,
+      "score": 75.0,
+      "weight": 10.0,
+      "detail": "Autonova-generated documentation available (project_documentation.md)."
+    },
+    {
+      "name": "Test Stability",
+      "passed": true,
+      "score": 75.0,
+      "weight": 20.0,
+      "detail": "14/15 tests passing (93.3% pass rate, 6.7% failure rate)."
+    },
+    {
+      "name": "Configuration Files",
+      "passed": true,
+      "score": 50.0,
+      "weight": 5.0,
+      "detail": "No explicit config files detected."
+    }
+  ]
+}
